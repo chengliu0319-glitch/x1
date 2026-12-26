@@ -7,11 +7,15 @@ const norm=s=>String(s||'').normalize('NFKC').replace(/臺/g,'台').replace(/\s/
 const N=s=>parseFloat(String(s||'').replace(/,/g,''))||0;
 const roc=s=>{s=String(s||'').replace(/\D/g,'');if(s.length<5)return 0;const y=+s.slice(0,-4)+1911,m=+s.slice(-4,-2),d=+s.slice(-2);return m>0&&m<13&&d>0&&d<32&&y>1911&&y<2100?y*1e4+m*100+d:0};
 function csv(t){const R=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}else if(x==='"')q=true;else if(x===','){r.push(c);c=''}else if(x==='\n'){r.push(c.replace(/\r$/,''));R.push(r);r=[];c=''}else c+=x}if(c||r.length){r.push(c);R.push(r)}return R}
-/* 一列:[編號,日期,門牌,類型,坪數(不含車位),每坪萬,總價萬,屋齡,房,土地坪,旗標] 旗標 1=特殊交易 2=車位沒拆價 */
+/* 一列:0編號 1日期 2門牌 3類型 4坪數(不含車位) 5每坪萬(扣車位) 6總價萬 7屋齡 8房 9土地坪 10旗標(1特殊交易 2車位沒拆價)
+   11車位坪 12車位總價萬 13車位數 14車位(平/機) 15樓別 16樓高 17格局 18主建物坪 19電梯(1有0無-1沒寫) 20分區 21備註(特殊交易才留) */
+const CNN='零一二三四五六七八九';
+const cn=t=>{t=String(t||'').replace(/[層樓]/g,'');if(/^\d+$/.test(t))return +t;if(!/^[零一二三四五六七八九十]+$/.test(t))return 0;const[a,b]=t.split('十');return b===undefined?CNN.indexOf(t):(a?CNN.indexOf(a):1)*10+(b?CNN.indexOf(b):0)};
+const flr=t=>{const a=String(t||'').split(/[,，、]/).map(x=>x.trim()).filter(Boolean);if(/^全/.test(a[0]||''))return'整棟';const n=a.map(x=>x.startsWith('地下')?'B'+(cn(x.slice(2))||1):cn(x)).filter(Boolean);return!n.length?'':n.length>1?n[0]+'-'+n[n.length-1]:String(n[0])};
 function parse(text,name){
   const R=csv(text.replace(/^\ufeff/,'')),H=R[0]||[],I=k=>H.findIndex(h=>h.startsWith(k));
   if(!H.includes('鄉鎮市區')||I('建物移轉總面積')<0)throw new Error('這不是實價登錄的買賣檔。');
-  const f=Object.fromEntries(Object.entries({di:'鄉鎮市區',tg:'交易標的',ad:'土地位置',la:'土地移轉總面積',dt:'交易年月日',ty:'建物型態',bu:'建築完成',bl:'建物移轉總面積',rm:'建物現況格局-房',to:'總價元',pa:'車位移轉總面積',pp:'車位總價',no:'備註',id:'編號'}).map(([k,v])=>[k,I(v)]));
+  const f=Object.fromEntries(Object.entries({di:'鄉鎮市區',tg:'交易標的',ad:'土地位置',la:'土地移轉總面積',dt:'交易年月日',ty:'建物型態',bu:'建築完成',bl:'建物移轉總面積',rm:'建物現況格局-房',to:'總價元',pa:'車位移轉總面積',pp:'車位總價',no:'備註',id:'編號',nb:'交易筆棟數',fl:'移轉層次',tf:'總樓層數',ha:'建物現況格局-廳',ba:'建物現況格局-衛',pt:'車位類別',mn:'主建物面積',el:'電梯',z1:'都市土地使用分區',z2:'非都市土地使用編定'}).map(([k,v])=>[k,I(v)]));
   let city='';for(const r of R.slice(2,60)){const a=norm(r[f.ad]);city=Object.values(CITY).find(c=>a.startsWith(c))||'';if(city)break}
   if(!city)city=CITY[(String(name||'').match(/([a-zA-Z])_lvr/)||[])[1]?.toUpperCase()]||'';
   if(!city)throw new Error('看不出是哪個縣市的檔案。');
@@ -20,11 +24,11 @@ function parse(text,name){
     const di=norm(r[f.di]),d=roc(r[f.dt]),to=N(r[f.to]),tg=r[f.tg]||'';if(!/[\u4e00-\u9fff]/.test(di)||!d||to<1e5||tg.startsWith('車位'))continue;
     const bl=N(r[f.bl])/P,la=N(r[f.la])/P,pa=N(r[f.pa])/P,pp=N(r[f.pp]);let fl=BAD.test(r[f.no]||'')?1:0,ty,sz,un;
     if(tg.startsWith('土地')){ty='土地';sz=la;un=to/la}
-    else{ty=(TY.find(([k])=>(r[f.ty]||'').includes(k))||[0,'其他'])[1];if(pp>0&&bl-pa>1){sz=bl-pa;un=(to-pp)/sz}else{sz=bl;un=to/bl;if(tg.includes('車位'))fl|=2}}
+    else{ty=(TY.find(([k])=>(r[f.ty]||'').includes(k))||[0,'其他'])[1];if(pp>0&&bl-pa>1){sz=bl-pa;un=(to-pp)/sz}else{sz=bl;un=to/bl;if(tg.includes('車位')||pa>0||pp>0)fl|=2}}
     if(!(sz>=.5)||!(un>100&&un<2e7))continue;
     let a=norm(r[f.ad]);for(const p of[city,di])if(a.startsWith(p))a=a.slice(p.length);
     const b=roc(r[f.bu]),x=v=>Math.round(v*10)/10;
-    (out[di]=out[di]||[]).push([r[f.id]||a+d+to,d,a,ty,x(sz),x(un/1e4),Math.round(to/1e4),b?Math.floor(d/1e4)-Math.floor(b/1e4):-1,N(r[f.rm]),x(la),fl]);n++}
+    (out[di]=out[di]||[]).push([r[f.id]||a+d+to,d,a,ty,x(sz),x(un/1e4),Math.round(to/1e4),b?Math.floor(d/1e4)-Math.floor(b/1e4):-1,N(r[f.rm]),x(la),fl,x(pa),Math.round(pp/1e4),tg.includes('車位')||pa>0||pp>0?Math.max(1,N((r[f.nb]||'').match(/車位(\d+)/)?.[1])):0,/平面/.test(r[f.pt]||'')?'平':/機械|塔/.test(r[f.pt]||'')?'機':'',flr(r[f.fl]),cn(r[f.tf]),ty==='土地'?'':[N(r[f.rm]),N(r[f.ha]),N(r[f.ba])].join('/'),x(N(r[f.mn])/P),r[f.el]==='有'?1:r[f.el]==='無'?0:-1,(r[f.z1]||r[f.z2]||'').trim().slice(0,12),fl&1?(r[f.no]||'').trim().slice(0,28):'']);n++}
   if(!n)throw new Error('檔案裡沒有可以用的資料。');
   return{city,out,n}}
 const read=async f=>{const b=await f.arrayBuffer(),h=new Uint8Array(b,0,Math.min(2,b.byteLength));if(h[0]===80&&h[1]===75)throw new Error('這是壓縮檔，先解壓縮再選裡面的 csv。');try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){return new TextDecoder('big5').decode(b)}};
