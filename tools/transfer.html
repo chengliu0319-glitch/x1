@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400；500；700&family=Noto+Serif+TC:wght@600；700&family=cwTeXKai&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../global/style.css">
-<link rel="stylesheet" href="tools.css?v=2">
+<link rel="stylesheet" href="tools.css?v=3">
 </head>
 <body><div class="page">
 <header class="top"><a class="home" href="../">何文正</a><a class="back" href="./">← 工具列表</a></header>
@@ -51,7 +51,7 @@
 </main>
 <footer><p>試算只供參考，實際金額以稅單、地政事務所和個案狀況為準。</p><p><a class="btn" href="../#contact">跟我聯絡</a></p><p class="copy">© 2026 何文正</p></footer>
 </div>
-<script src="tools.js?v=2"></script>
+<script src="tools.js?v=3"></script>
 <script>
 function regFee(){var d=T.w('decl')||T.w('land');return (d+T.w('house'))*0.001+80*2;}
 function eDed(y,sp,k){return (y==='2027'?14920000:13330000)+(sp?5530000:0)+k*560000+1380000;}
@@ -72,7 +72,7 @@ function calc(){
  var s=ht+lvS+deed+stamp+reg;
  var all=[g,i,s],min=Math.min.apply(null,all);
  function box(t,tot,rows,later,k){return '<div class="result'+(tot===min?' best':'')+'"><h3>'+t+(tot===min?'（現在繳最少）':'')+'</h3><div class="big">'+T.wan(tot)+'</div><table class="rows">'+rows+'<tr class="sum"><td>現在要繳</td><td>'+T.money(tot)+'</td></tr></table><p class="msg">'+later+'</p></div>';}
- var h=box('贈與',g,T.row('贈與稅',gt,'贈與總額先扣掉受贈人繳的土增稅、契稅，再扣免稅額')+T.row('土地增值稅',lvG,'孩子繳，不能用自用住宅稅率')+T.row('契稅',deed,'房屋評定現值 × 6%')+T.row('印花稅',stamp)+T.row('登記規費、書狀費',reg),
+ var h=box('贈與',g,T.row('贈與稅',gt,'已先扣掉孩子繳的土增稅、契稅和免稅額')+T.row('土地增值稅',lvG,'孩子繳，不能用自用住宅稅率')+T.row('契稅',deed,'房屋評定現值 × 6%')+T.row('印花稅',stamp)+T.row('登記規費、書狀費',reg),
   '日後孩子再賣：持有期間從受贈那天重新算，取得成本用受贈時的公告現值，通常比市價低很多，房地合一稅會比較重。')
  +box('繼承',i,T.row('多繳的遺產稅',et,'這間房子加進遺產後，多出來的遺產稅')+T.row('土地增值稅',0,'繼承不課')+T.row('契稅',0,'繼承不課')+T.row('登記規費、書狀費',reg),
   '日後孩子再賣：持有期間可以加上父母持有的時間；取得成本用繼承時的公告現值。繼承登記要在 6 個月內辦。')
