@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>各國買房資訊 | 何文正</title>
+<meta name="description" content="何文正整理給台灣與亞洲華人的海外買房資訊:日本、馬來西亞、泰國的外國人購屋規定、稅費、貸款、匯款、居留與分區比較,每項附出處。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&family=cwTeXKai&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg-base:#f3ede3;--bg-app:#fbf7f0;--glass:rgba(251,247,240,.72);
+  --ink:#2f2620;--ink-2:#6d5d4d;--inverse:#fbf7f0;--accent:#6b4a30;
+  --grad-text:linear-gradient(90deg,#3a2c20 0%,#7a5636 100%);
+  --grad-hero:radial-gradient(circle at 50% 0%,rgba(214,180,132,.22) 0%,rgba(251,247,240,0) 70%);
+  --line:1px solid rgba(107,74,48,.08);--line-2:1px solid rgba(107,74,48,.16);
+  --sh-sm:0 4px 12px rgba(84,61,38,.05);--sh-md:0 12px 32px rgba(84,61,38,.09);
+  --r-sm:12px;--r-md:20px;--r-full:9999px;
+  --f-head:'Noto Serif TC',serif;--f-sign:'cwTeXKai','Noto Serif TC',serif;--f-body:'Noto Sans TC',sans-serif;
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg-base:#1c1712;--bg-app:#241d17;--glass:rgba(48,39,31,.72);
+  --ink:#f1e8dc;--ink-2:#c9b8a4;--inverse:#241d17;--accent:#d9b88f;
+  --grad-text:linear-gradient(90deg,#f1e8dc 0%,#d9b88f 100%);
+  --grad-hero:radial-gradient(circle at 50% 0%,rgba(214,180,132,.12) 0%,rgba(36,29,23,0) 70%);
+  --line:1px solid rgba(217,184,143,.12);--line-2:1px solid rgba(217,184,143,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;font-size:16px;scroll-padding-top:16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--f-body);background:var(--bg-base);color:var(--ink);line-height:1.7;display:flex;justify-content:center;min-height:100vh;overflow-x:clip}
+a{color:inherit}
+.app{width:100%;max-width:460px;background:var(--bg-app);background-image:var(--grad-hero);min-height:100vh;box-shadow:0 0 40px rgba(84,61,38,.045)}
+section{padding:3rem 1.5rem}
+.note{margin:1rem 1.5rem 0;padding:.75rem 1rem;border:1px dashed rgba(107,74,48,.35);border-radius:var(--r-sm);font-size:.8rem;color:var(--ink-2)}
+.title{font-family:var(--f-head);font-size:1.5rem;font-weight:700;letter-spacing:-.02em}
+.sub{font-size:.875rem;color:var(--ink-2);margin:.25rem 0 1.5rem}
+h3{font-family:var(--f-head);font-size:1.125rem;font-weight:600;margin:2rem 0 .75rem}
+p{font-size:.95rem;color:var(--ink-2)}
+.card{background:var(--glass);border:var(--line);border-radius:var(--r-md);padding:1.25rem 1.5rem;box-shadow:var(--sh-sm)}
+.intro{font-size:.95rem;line-height:1.9;color:var(--ink-2)}
+.countries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
+.country{display:flex;flex-direction:column;gap:.35rem;padding:1.25rem 1rem;text-decoration:none;text-align:center;align-items:center}
+.country b{font-family:var(--f-head);font-size:1.05rem}
+.country span{font-size:.8rem;color:var(--ink-2)}
+.country.on{border:var(--line-2);background:var(--bg-app)}
+.country.wide{grid-column:1/-1}
+.tag{display:inline-block;font-size:.72rem;padding:.1rem .6rem;border-radius:var(--r-full);background:rgba(107,74,48,.08);color:var(--accent);font-style:normal}
+.hero{text-align:center;padding-top:3.5rem}
+.hero svg{width:100%;height:auto;display:block;margin:0 auto 1.5rem;border-radius:var(--r-md)}
+.hero h2{font-family:var(--f-sign);font-weight:400;font-size:2.6rem;letter-spacing:.08em;line-height:1.2;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .en{font-family:var(--f-head);font-size:.9rem;color:var(--ink-2);letter-spacing:.05em;margin:.35rem 0 1rem}
+.date{font-size:.78rem;color:var(--ink-2)}
+.keys{display:grid;gap:.75rem}
+.key{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.9rem;align-items:start}
+.key .n{font-family:var(--f-head);font-weight:700;font-size:1.35rem;color:var(--accent);line-height:1.2;min-width:4.6rem}
+.key p{font-size:.88rem}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;padding:.55rem .4rem;border-bottom:var(--line);vertical-align:top}
+th{font-family:var(--f-head);font-weight:600;font-size:.8rem;color:var(--ink-2)}
+td.v{font-weight:500;white-space:nowrap}
+.list{list-style:none;display:grid;gap:.4rem}
+.list li{font-size:.88rem;color:var(--ink-2);padding-left:1rem;position:relative}
+.list li::before{content:"";position:absolute;left:0;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.6}
+.list li b{color:var(--ink);font-weight:500}
+ol.must{list-style:none;counter-reset:m;display:grid;gap:.65rem}
+ol.must li{counter-increment:m;display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.5rem;font-size:.9rem;color:var(--ink-2)}
+ol.must li::before{content:counter(m);font-family:var(--f-head);font-weight:700;color:var(--accent);font-size:1.05rem}
+ol.must b{color:var(--ink);font-weight:500}
+.src{font-size:.78rem;color:var(--ink-2);display:grid;gap:.35rem;list-style:none}
+.src a{text-decoration:underline;text-underline-offset:2px}
+.disc{font-size:.8rem;color:var(--ink-2);line-height:1.8}
+.cta{display:flex;gap:.75rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.8rem 1.6rem;border-radius:var(--r-full);font-size:.95rem;font-weight:500;text-decoration:none}
+.btn.p{background:var(--accent);color:var(--inverse);box-shadow:var(--sh-md)}
+.btn.s{background:var(--glass);border:var(--line-2)}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:var(--r-sm)}
+.divider{height:1px;margin:0 1.5rem;background:rgba(107,74,48,.14)}
+.tiers{display:grid;gap:.75rem}
+.tier h4{font-family:var(--f-head);font-size:1rem;margin-bottom:.4rem;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.tier h4 small{font-family:var(--f-body);font-weight:400;font-size:.8rem;color:var(--ink-2)}
+.tier ul{list-style:none;display:grid;gap:.4rem}
+.tier li{font-size:.88rem;color:var(--ink-2);padding-left:1rem;position:relative}
+.tier li::before{content:"";position:absolute;left:0;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.6}
+.cost{display:grid;gap:.5rem}
+.bar{display:grid;grid-template-columns:6.5rem minmax(0,1fr) 4.5rem;gap:.5rem;align-items:center;font-size:.82rem}
+.bar i{display:block;height:10px;border-radius:var(--r-full);background:linear-gradient(90deg,#e3cead,#8a5a34)}
+.bar span:last-child{text-align:right;font-weight:500}
+.back{display:inline-block;margin:1rem 1.5rem 0;font-size:.85rem;color:var(--ink-2);text-decoration:none}
+footer{padding:2rem 1.5rem 3rem;text-align:center;border-top:var(--line);font-size:.75rem;color:var(--ink-2);font-family:var(--f-head)}
+</style>
+</head>
+<body>
+<div class="app">
+
+<a class="back" href="../">← 回到何文正首頁</a>
+
+<!-- ===== 總覽 ===== -->
+<section id="global">
+  <h2 class="title">Global Property</h2>
+  <div class="sub">各國買房資訊</div>
+  <div class="card intro">
+    想在海外置產,最怕的不是房價,而是看不懂當地規定。我把各國對外國人買房的門檻、稅費、貸款、居留條件和常見陷阱,整理成一國一篇的重點,每一項都附官方或可靠出處與資料日期,讓你出發前就先把風險看清楚。
+  </div>
+  <div class="countries">
+    <a class="card country wide on" href="#guide"><b>亞洲華人海外買房注意事項</b><span>限制、稅、匯款、詐騙、居留一次看</span><em class="tag">總整理</em></a>
+    <a class="card country on" href="#japan"><b>日本</b><span>2026 新制、稅費、生活習慣</span><em class="tag">已整理</em></a>
+    <a class="card country on" href="#malaysia"><b>馬來西亞</b><span>門檻、稅費、第二家園</span><em class="tag">已整理</em></a>
+    <a class="card country on" href="#thailand"><b>泰國</b><span>公寓 49% 配額、分區比較</span><em class="tag">已整理</em></a>
+    <div class="card country"><b>越南</b><span>50 年持有、30% 上限</span><em class="tag">規劃中</em></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== 注意事項頁 ===== -->
+<section id="guide">
+  <h2 class="title">出發前先懂這五件事</h2>
+  <div class="sub">亞洲華人海外買房注意事項 · 資料整理:2026 年 12 月</div>
+  <ol class="must card">
+    <li><span><b>先查能不能買。</b>泰國、菲律賓外國人不能擁有土地;越南只能持有 50 年;澳洲 2025/4/1 到 2029/6/30 禁止外國人買中古屋;加拿大禁令正延長到 2029 年。</span></li>
+    <li><span><b>兩邊的稅都要算。</b>新加坡外國人額外印花稅 60%、英國非居民加 2%;日本、美國賣屋時買方先預扣 10.21%、15%。回台灣,海外租金與賣屋利得都算海外所得。</span></li>
+    <li><span><b>當地貸款很難。</b>多數人用現金或台灣房屋增貸,銀行會審查資金用途。</span></li>
+    <li><span><b>匯款留紀錄。</b>新臺幣 50 萬元以上要填申報書;個人一年結匯上限 1,000 萬美元;單筆 50 萬美元以上要附合約。</span></li>
+    <li><span><b>買房不等於居留。</b>只有馬來西亞第二家園、阿聯酋與希臘黃金簽證等少數計畫和房產掛鉤。</span></li>
+  </ol>
+
+  <h3>各國外國人購屋限制一覽</h3>
+  <div class="card" style="padding:.5rem 1rem">
+    <table>
+      <thead><tr><th>國家</th><th>能買什麼</th><th>重點限制</th></tr></thead>
+      <tbody id="rules"></tbody>
+    </table>
+  </div>
+
+  <h3>回台灣要申報的稅</h3>
+  <div class="keys">
+    <div class="card key"><div class="n">100萬</div><p>一戶一年海外所得達新臺幣 100 萬元,要全數計入最低稅負;海外租金、賣屋利得都算。</p></div>
+    <div class="card key"><div class="n">750萬</div><p>基本所得額扣除額,超過部分以 20% 計算基本稅額。</p></div>
+  </div>
+  <p style="font-size:.8rem;margin-top:.6rem">買屋合約、付款與匯款紀錄要一直保存,賣屋時才能證明成本。</p>
+
+  <h3>常見陷阱</h3>
+  <ul class="list card">
+    <li><b>保證租金、包租回報</b>:回報常已算進房價,或只保證前幾年。</li>
+    <li><b>預售屋爛尾</b>:先查開發商交屋紀錄,款項要進履約保證帳戶。</li>
+    <li><b>人頭持有</b>:泰國土地、馬來保留地用人頭買是違法的,產權也不是你的。</li>
+    <li><b>匯率與轉手</b>:房價漲了換回台幣可能還是虧;外國人配額滿的大樓不好賣。</li>
+    <li><b>找合法業者</b>:台灣賣海外房產的業者要是合法經紀業,簽約前要給中文譯本,不能收帶看費。</li>
+  </ul>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== 日本頁 ===== -->
+<section class="hero" id="japan">
+  <svg viewBox="0 0 400 170" role="img" aria-label="日本城市與富士山插圖">
+    <defs><linearGradient id="jsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ead9c0"/><stop offset="1" stop-color="#f7eee0"/></linearGradient></defs>
+    <rect width="400" height="170" fill="url(#jsky)"/>
+    <circle cx="92" cy="52" r="22" fill="#d98c6a" opacity=".75"/>
+    <path d="M150 140 L230 48 L310 140 Z" fill="#b58d66" opacity=".5"/>
+    <path d="M214 66 L230 48 L246 66 L238 62 L230 70 L222 62 Z" fill="#fbf7f0" opacity=".9"/>
+    <g fill="#7a5636">
+      <rect x="20" y="108" width="30" height="62"/><rect x="56" y="92" width="24" height="78"/><rect x="86" y="118" width="36" height="52"/>
+      <rect x="300" y="100" width="28" height="70"/><rect x="334" y="116" width="36" height="54"/><rect x="374" y="96" width="26" height="74"/>
+    </g>
+    <g fill="#8a3d2b">
+      <rect x="180" y="118" width="6" height="52"/><rect x="214" y="118" width="6" height="52"/>
+      <rect x="170" y="110" width="60" height="7" rx="2"/><rect x="176" y="122" width="48" height="4"/>
+    </g>
+  </svg>
+  <h2>日本</h2>
+  <div class="en">Japan Property Guide</div>
+  <p>外國人可以完整擁有土地和建物,是台灣人最熟悉的海外置產地。但 2026 年起申報與登記變嚴,房貸難借、利率上升,公寓修繕金也常在幾年後調漲。</p>
+  <div class="date">資料整理:2026 年 12 月</div>
+</section>
+
+<section style="padding-top:0">
+  <h3>先看這五個數字</h3>
+  <div class="keys">
+    <div class="card key"><div class="n">20 日</div><p>2026/4/1 起非居住者買日本房子,不論自住或投資,取得後 20 日內都要向財務大臣申報,仲介可代辦。</p></div>
+    <div class="card key"><div class="n">10.21%</div><p>非居住者賣屋時,買方先預扣售價的 10.21%(買來自住且 1 億日圓以下除外)。</p></div>
+    <div class="card key"><div class="n">5 年</div><p>持有超過 5 年(以出售年度 1 月 1 日計)才適用長期稅率 20.315%,短期是 39.63%。</p></div>
+    <div class="card key"><div class="n">1.50%</div><p>日本央行 2026/12 把政策利率升到約 1.50%,31 年來最高,浮動房貸月付會跟著漲。</p></div>
+    <div class="card key"><div class="n">3,000萬</div><p>經營管理簽證 2025/10 起資本金門檻 3,000 萬日圓。買房本身不給任何簽證。</p></div>
+  </div>
+
+  <h3>東京分區比較</h3>
+  <div class="card" style="padding:.5rem 1rem">
+    <table>
+      <thead><tr><th>分類</th><th>地區</th><th>重點</th></tr></thead>
+      <tbody>
+        <tr><td class="v">治安好高價</td><td>港區麻布、廣尾;千代田番町;澀谷松濤</td><td>都心頂級住宅地段</td></tr>
+        <tr><td class="v">治安好高價</td><td>文京區、目黒區、世田谷成城</td><td>文京區犯罪件數 23 區最少</td></tr>
+        <tr><td class="v">市中心鬧區</td><td>新宿、澀谷、銀座、池袋</td><td>機能最好,但吵、人多</td></tr>
+        <tr><td class="v">要注意</td><td>新宿歌舞伎町</td><td>拉客與敲竹槓,不適合自住</td></tr>
+        <tr><td class="v">要注意</td><td>墨田、江東、足立、葛飾、江戶川</td><td>零米地帶淹水風險,買高樓層、查災害地圖</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.8rem;margin-top:.6rem">大阪:中之島、上本町治安好;梅田、難波是鬧區;西成區愛鄰地區生活環境要注意。</p>
+
+  <h3>稅費一覽</h3>
+  <div class="card" style="padding:.5rem 1rem">
+    <table>
+      <thead><tr><th>項目</th><th>稅率</th><th>說明</th></tr></thead>
+      <tbody id="jtax"></tbody>
+    </table>
+  </div>
+  <p style="font-size:.8rem;margin-top:.6rem">多項住宅減稅到 2027/3/31 到期,要看 2027 年度稅制改正是否延長。</p>
+
+  <h3>公寓每月持有成本</h3>
+  <div class="keys">
+    <div class="card key"><div class="n">1.15萬</div><p>全國平均每戶每月管理費 11,503 日圓(國交省 2023 年度調查)。</p></div>
+    <div class="card key"><div class="n">335</div><p>國交省建議修繕積立金每㎡ 每月約 335 日圓,60㎡ 約 2 萬日圓;新建案常是「前低後高」,之後會漲。</p></div>
+  </div>
+
+  <h3>出手前一定要查</h3>
+  <ul class="list card">
+    <li><b>Hazard Map</b>:仲介依法要說明物件在水害地圖上的位置,地震、液化資訊另外查。</li>
+    <li><b>新舊耐震</b>:1981/5/31 以前的舊耐震建物便宜,但貸款、轉售常不利。</li>
+    <li><b>借地權、再建築不可</b>:便宜得不尋常的物件,先問是不是這兩種。</li>
+    <li><b>修繕計畫</b>:看長期修繕計畫、修繕金餘額與欠繳狀況。</li>
+    <li><b>民宿限制</b>:一年最多 180 天;大阪特區民泊 2026/5/29 起停止受理新申請。</li>
+  </ul>
+
+  <h3>民俗風情與生活</h3>
+  <ul class="list card">
+    <li><b>垃圾分類</b>:依區公所規定分類,收集日早上 8 點前拿出去,大型垃圾要預約付費。</li>
+    <li><b>公寓噪音</b>:夜間避免洗衣、吸塵;裝修前要向管理組合申請。</li>
+    <li><b>搬家打招呼</b>:搬入時帶小禮品向左右鄰居打招呼。</li>
+    <li><b>租屋慣例</b>:禮金(不退)、敷金(押金)、首都圈常見 2 年一次更新料。</li>
+    <li><b>風水</b>:有「鬼門」(東北方)概念,但對房價影響遠小於台灣。</li>
+    <li><b>生活細節</b>:室內脫鞋、不收小費、現金仍常用、外國人可用簽名代替印章。</li>
+  </ul>
+
+  <div class="cta">
+    <a class="btn p" href="../#contact">預約海外置產諮詢</a>
+    <a class="btn s" href="#global">看其他國家</a>
+  </div>
+
+  <h3>資料出處</h3>
+  <ul class="src" id="src"></ul>
+  <p class="disc" style="margin-top:1rem">本頁為一般資訊整理,不構成法律或稅務意見。各國規定會變動,實際購買前請以當地律師、稅務專家與主管機關最新公告為準。</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== 馬來西亞頁 ===== -->
+<section class="hero" id="malaysia">
+  <svg viewBox="0 0 400 170" role="img" aria-label="熱帶城市天際線插圖">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9d6b8"/><stop offset="1" stop-color="#f6ecdc"/></linearGradient></defs>
+    <rect width="400" height="170" fill="url(#sky)"/>
+    <circle cx="300" cy="58" r="26" fill="#f0c98e" opacity=".8"/>
+    <g fill="#b58d66" opacity=".55">
+      <rect x="20" y="100" width="34" height="70"/><rect x="60" y="80" width="26" height="90"/><rect x="92" y="110" width="40" height="60"/>
+      <rect x="250" y="95" width="30" height="75"/><rect x="286" y="112" width="44" height="58"/><rect x="336" y="88" width="28" height="82"/><rect x="368" y="108" width="32" height="62"/>
+    </g>
+    <g fill="#7a5636">
+      <path d="M160 170V70l8-14 8 14v100z"/><path d="M196 170V64l9-16 9 16v106z"/>
+      <rect x="138" y="120" width="18" height="50"/><rect x="222" y="104" width="22" height="66"/>
+    </g>
+    <g fill="#5e7a4f" opacity=".85">
+      <path d="M10 170c6-26 14-36 22-40-6 10-8 24-6 40z"/><path d="M372 170c4-22 12-32 20-36-5 9-7 22-5 36z"/>
+    </g>
+  </svg>
+  <h2>馬來西亞</h2>
+  <div class="en">Malaysia Property Guide</div>
+  <p>永久地契、華人社區成熟、生活成本親民,是台灣人海外置產的熱門選擇。但每一州門檻不同,2026 年起外國人稅費也大幅提高。</p>
+  <div class="date">資料整理:2026 年 12 月</div>
+</section>
+
+<section style="padding-top:0">
+  <h3>先看這五個數字</h3>
+  <div class="keys">
+    <div class="card key"><div class="n">RM100萬</div><p>吉隆坡多數物件的外國人最低購買價;雪蘭莪是 RM200 萬,檳城島上透天 RM300 萬。</p></div>
+    <div class="card key"><div class="n">8%</div><p>2026 年 1 月 1 日起外國人過戶印花稅,從 4% 加倍,新屋、二手屋都適用。</p></div>
+    <div class="card key"><div class="n">30%</div><p>外國人持有前 5 年賣房的不動產利得稅,第 6 年起仍有 10%。</p></div>
+    <div class="card key"><div class="n">數個月</div><p>每筆外國人購屋都要州政府批准,價錢到門檻也不保證會過。</p></div>
+    <div class="card key"><div class="n">10 年</div><p>以第二家園(MM2H)身分買的房子,10 年內不能賣,只能換更貴的。</p></div>
+  </div>
+
+  <h3>各州外國人最低購買價</h3>
+  <div class="card" style="padding:.5rem 1rem">
+    <table>
+      <thead><tr><th>州/地區</th><th>最低價</th><th>重點</th></tr></thead>
+      <tbody>
+        <tr><td>吉隆坡</td><td class="v">RM100萬</td><td>多為高樓公寓</td></tr>
+        <tr><td>雪蘭莪</td><td class="v">RM200萬</td><td>部分區不能買獨立透天、法拍屋、農地</td></tr>
+        <tr><td>柔佛</td><td class="v">RM100萬</td><td>另收州批准費 3%(最低 RM3 萬)</td></tr>
+        <tr><td>檳城島</td><td class="v">RM100萬起</td><td>公寓 RM100 萬/透天 RM300 萬</td></tr>
+        <tr><td>檳城對岸</td><td class="v">RM50萬起</td><td>公寓 RM50 萬/透天 RM100 萬</td></tr>
+        <tr><td>砂拉越</td><td class="v">RM50萬起</td><td>古晉 RM60 萬,限混合區</td></tr>
+        <tr><td>沙巴</td><td class="v">RM60萬起</td><td>公寓 RM60 萬/透天 RM100 萬</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.8rem;margin-top:.6rem">外國人不能買:馬來保留地、土著配額單位、低價與中低價房。</p>
+
+  <h3>買一間 RM100 萬公寓,稅費大約多少</h3>
+  <div class="card cost">
+    <div class="bar"><span>過戶印花稅</span><i style="width:100%"></i><span>RM8萬</span></div>
+    <div class="bar"><span>律師費(概算)</span><i style="width:14%"></i><span>RM1.1萬</span></div>
+    <div class="bar"><span>州批准費</span><i style="width:6%;opacity:.35"></i><span>依州而定</span></div>
+    <p style="font-size:.8rem;margin-top:.4rem">不含貸款相關費用,合計約房價的 9% 以上。外國人貸款一般 6 到 8 成,年期最長 30 年或到 65 歲。</p>
+  </div>
+
+  <h3>第二家園 MM2H 三個級別</h3>
+  <div class="tiers">
+    <div class="card tier"><h4>銀卡 Silver<small>簽證 5 年</small></h4><ul><li>定存 USD 15 萬</li><li>須購屋 RM60 萬以上</li></ul></div>
+    <div class="card tier"><h4>金卡 Gold<small>簽證 15 年</small></h4><ul><li>定存 USD 50 萬</li><li>須購屋 RM100 萬以上</li></ul></div>
+    <div class="card tier"><h4>白金卡 Platinum<small>簽證 20 年</small></h4><ul><li>定存 USD 100 萬</li><li>須購屋 RM200 萬以上,可工作經商</li></ul></div>
+  </div>
+  <p style="font-size:.8rem;margin-top:.6rem">共同條件:年滿 25 歲、透過持牌代辦申請、每年累積停留 90 天;定存第 2 年起最多可提領 50% 用於買房等用途。</p>
+
+  <h3>出手前一定要查</h3>
+  <ul class="list card">
+    <li><b>新建案先查 TEDUH</b>:馬來西亞住房部平台,可查開發商執照、銷售許可、工程進度與爛尾紀錄。</li>
+    <li><b>二手屋做產權查詢</b>:由律師到土地局確認所有人、地契種類、剩餘年期、有無抵押或限制。</li>
+    <li><b>錢只匯律師或建案專戶</b>:不匯給個人,不相信「保證租金回報」。</li>
+    <li><b>不用人頭買</b>:借當地人名義買土著單位或便宜房是違法的,產權也不是你的。</li>
+  </ul>
+
+  <h3>民俗風情與生活</h3>
+  <ul class="list card">
+    <li><b>多元族群</b>:馬來人約 58%、華人約 22%、印度裔約 6.5%;伊斯蘭教是國教。</li>
+    <li><b>華人社區</b>:檳城、吉隆坡、怡保、新山用華語、福建話、廣東話都很好溝通。</li>
+    <li><b>生活禮儀</b>:進門脫鞋,用右手遞東西;送馬來朋友的禮物避開酒與豬、狗相關物品。</li>
+    <li><b>居住習慣</b>:不少公寓限制養狗;齋戒月與開齋節前後辦事、交屋容易延後。</li>
+    <li><b>風水</b>:很多建案跳過 4、13、14 樓,門牌與座向是華人二手屋議價重點。</li>
+  </ul>
+
+  <h3>華人去馬來西亞買房,我最常提醒的事</h3>
+  <ol class="must card">
+    <li><span><b>門檻看州,不看國家。</b>同樣 RM100 萬,吉隆坡能買,雪蘭莪不行。</span></li>
+    <li><span><b>總價先加 9% 以上。</b>8% 印花稅加律師費、批准費,入手成本明顯變高。</span></li>
+    <li><span><b>適合長期持有。</b>前 5 年賣出要繳 30% 利得稅,轉手對象也有門檻限制。</span></li>
+    <li><span><b>律師要找自己的。</b>合約與產權都是英文或馬來文,不要只用開發商指定的。</span></li>
+    <li><span><b>租金回報保守估。</b>非居民租金所得在當地要繳 30%,台灣端海外所得也要申報。</span></li>
+  </ol>
+
+  <div class="cta">
+    <a class="btn p" href="../#contact">預約海外置產諮詢</a>
+    <a class="btn s" href="#global">看其他國家</a>
+  </div>
+
+  <h3>資料出處(馬來西亞)</h3>
+  <ul class="src">
+    <li><a href="https://zagdim.com/en/malaysia/malaysia-foreign-buyer-price-thresholds/">各州門檻整理(Zagdim,2026/12 更新;檳城數字經檳城土地局確認)</a></li>
+    <li><a href="https://www.iproperty.com.my/guides/foreigners-buying-property-malaysia-complete-guide/">外國人購屋指南(iProperty,2026/2)</a></li>
+    <li><a href="https://assets.kpmg.com/content/dam/kpmg/my/pdf/budget2026-tl-stamp-duty.pdf">2026 預算案印花稅(KPMG 馬來西亞)</a></li>
+    <li><a href="https://www.hasil.gov.my/en/rpgt/real-property-gains-tax-rpgt-rates/">不動產利得稅稅率(馬來西亞內陸稅收局)</a></li>
+    <li><a href="https://motac.gov.my/images/4_SYARAT-SYARAT_KELAYAKAN_BAHARU_PENYERTAAN_PROGRAM_MM2H_SETAKAT_22_JULAI_2024_-_ENGLISH.pdf">MM2H 現行條件(馬來西亞觀光部,2024/7/22)</a></li>
+    <li><a href="https://www.malaymail.com/news/malaysia/2026/09/07/housing-ministry-check-teduh-to-check-project-developer-information-before-buying-property/234317">TEDUH 查核平台(Malay Mail,2026/9)</a></li>
+    <li><a href="https://www.dosm.gov.my/portal-main/release-content/demographic-statistic-malaysia-q12026">人口族群統計(馬來西亞統計局,2026 Q1)</a></li>
+  </ul>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== 泰國頁 ===== -->
+<section class="hero" id="thailand">
+  <svg viewBox="0 0 400 170" role="img" aria-label="泰國寺廟與河岸插圖">
+    <defs><linearGradient id="tsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd5b2"/><stop offset="1" stop-color="#f7eddd"/></linearGradient></defs>
+    <rect width="400" height="170" fill="url(#tsky)"/>
+    <circle cx="320" cy="50" r="24" fill="#f0c98e" opacity=".8"/>
+    <g fill="#b58d66" opacity=".55"><rect x="250" y="96" width="26" height="74"/><rect x="282" y="110" width="40" height="60"/><rect x="330" y="86" width="30" height="84"/><rect x="366" y="104" width="34" height="66"/></g>
+    <g fill="#8a5a34">
+      <path d="M120 150 L140 60 L160 150 Z"/><path d="M134 70 L140 30 L146 70 Z"/>
+      <rect x="90" y="120" width="100" height="30"/><path d="M84 122 L140 96 L196 122 Z"/>
+    </g>
+    <rect x="0" y="150" width="400" height="20" fill="#9fb3a3" opacity=".6"/>
+  </svg>
+  <h2>泰國</h2>
+  <div class="en">Thailand Property Guide</div>
+  <p>外國人只能買公寓,每棟外國人持有面積最多 49%;土地原則上不能擁有,2026 年政府大規模查緝人頭代持。曼谷庫存多,現在是買方市場。</p>
+  <div class="date">資料整理:2026 年 12 月</div>
+</section>
+
+<section style="padding-top:0">
+  <h3>先看這五個數字</h3>
+  <div class="keys">
+    <div class="card key"><div class="n">49%</div><p>每棟公寓外國人合計持有面積上限;放寬到 75% 仍只是提案。</p></div>
+    <div class="card key"><div class="n">5萬美元</div><p>每筆匯款 5 萬美元以上要銀行開外匯交易單(FET),過戶時要出示;錢必須從國外以外幣匯入。</p></div>
+    <div class="card key"><div class="n">2,360 筆</div><p>土地廳 2026 年查出的人頭代持土地,價值 140.1 億泰銖,將強制出售。</p></div>
+    <div class="card key"><div class="n">3.3%</div><p>持有未滿 5 年出售要繳特種營業稅;過戶登記費另計 2%。</p></div>
+    <div class="card key"><div class="n">35萬戶</div><p>大曼谷未售公寓,要 5 到 6 年消化,租金與轉售價都可能受壓。</p></div>
+  </div>
+
+  <h3>分區比較</h3>
+  <div class="card" style="padding:.5rem 1rem">
+    <table>
+      <thead><tr><th>城市</th><th>治安好的高價區</th><th>市中心鬧區</th><th>要注意</th></tr></thead>
+      <tbody id="thdist"></tbody>
+    </table>
+  </div>
+  <p style="font-size:.8rem;margin-top:.6rem">曼谷公寓平均開價每㎡:市中心約 23.7 萬泰銖、外圍約 12.4 萬、郊區約 7.1 萬(Knight Frank,2026 第 1 季)。</p>
+
+  <h3>出手前一定要查</h3>
+  <ul class="list card">
+    <li><b>外國人配額</b>:請管委會出具目前外國人持有比例,配額滿了買不到也不好賣。</li>
+    <li><b>地契種類</b>:Chanote 最完整,只有占有權的地最不建議。</li>
+    <li><b>環評與開發商</b>:預售案要先通過環評,合約要有退款條款。</li>
+    <li><b>保證租金</b>:回報常已算進售價,多半只保 2 到 5 年。</li>
+    <li><b>不用人頭</b>:外國人可能被判刑、驅逐,土地會被強制出售。</li>
+  </ul>
+
+  <h3>民俗風情與生活</h3>
+  <ul class="list card">
+    <li><b>禮儀</b>:不摸別人的頭、不用腳指人;進屋和寺廟要脫鞋。</li>
+    <li><b>尊重王室</b>:冒犯王室最高可判 15 年,社群貼文也要小心。</li>
+    <li><b>入厝</b>:請單數僧侶誦經祝福,中午 12 點前供齋。</li>
+    <li><b>土地神屋</b>:屋外常設神屋,位置與安座有講究。</li>
+    <li><b>天氣</b>:雨季約 5 到 10 月;清邁 3 到 4 月有霾害。</li>
+  </ul>
+
+  <div class="cta">
+    <a class="btn p" href="../#contact">預約海外置產諮詢</a>
+    <a class="btn s" href="#global">看其他國家</a>
+  </div>
+</section>
+
+<footer>&copy; 2026 何文正 · 各國買房資訊</footer>
+</div>
+<script>
+{
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const rules=[
+    ['日本','土地與建物完整所有權','2026/4 起非居住者一律事後申報'],
+    ['馬來西亞','多數住宅','各州最低價門檻,要州政府批准'],
+    ['泰國','只能買公寓','每棟外國人最多 49%,不能擁有土地'],
+    ['越南','開發案公寓或獨棟','持有 50 年,每棟最多 30%'],
+    ['菲律賓','只能買公寓','不能擁有土地,外國人持分不超過 40%'],
+    ['新加坡','私人住宅','外國人額外印花稅 60%'],
+    ['澳洲','新屋、預售、空地','2029/6/30 前禁買中古屋,要事先核准'],
+    ['紐西蘭','大致不能買','投資簽證者可買 500 萬紐幣以上'],
+    ['加拿大','大致不能買','禁令延長到 2029 年(待王室核准)'],
+    ['英國','可買','非居民印花稅加 2%'],
+    ['美國','可買','德州限制特定國籍,賣屋預扣 15%'],
+    ['杜拜','指定區域永久產權','移轉費約 4%']
+  ];
+  document.getElementById('rules').innerHTML=rules.map(r=>`<tr><td class="v">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+  const jtax=[
+    ['仲介費','3%+6萬圓+稅','400 萬日圓以上的上限'],
+    ['不動產取得稅','3%','住宅減輕稅率,到 2027/3/31'],
+    ['登錄免許稅','土地 1.5%/建物 2%','自住減稅,投資客不適用'],
+    ['固定資產稅','1.4%','東京 23 區另加都市計畫稅 0.3%'],
+    ['房租預扣','20.42%','非居住者房東'],
+    ['賣屋利得稅','20.315%/39.63%','長期/短期'],
+    ['遺產稅','依日本稅法','外國人持有的日本房產一定課']
+  ];
+  document.getElementById('jtax').innerHTML=jtax.map(r=>`<tr><td>${esc(r[0])}</td><td class="v">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+  const thdist=[
+    ['曼谷','Ploenchit、Lumpini、Sathorn、Thonglor、Phrom Phong','Siam、Asok、Nana、Silom、考山路','東部低窪區(廊磋、拉卡邦、敏武里)常淹;夜生活街區'],
+    ['芭達雅','Naklua(Wongamat)、Pratumnak、Jomtien','Central Pattaya','South Pattaya 的 Walking Street 旁'],
+    ['普吉','Bang Tao(Laguna)、Layan、Kamala','Patong','Bangla Road 一帶;沿海海嘯風險'],
+    ['清邁','寧曼路','古城','濱河沿岸常淹;3 到 4 月霾害']
+  ];
+  document.getElementById('thdist').innerHTML=thdist.map(r=>`<tr><td class="v">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+  const src=[
+    ['日本財務省 外為法不動產申報修正(2026/2)','https://www.mof.go.jp/policy/international_policy/gaitame_kawase/gaitame/recent_revised/gaitamehou_20260220.html'],
+    ['日本國稅廳 非居住者賣屋預扣(2026/4)','https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2879.htm'],
+    ['日本國稅廳 登錄免許稅(2026/4)','https://www.nta.go.jp/taxes/shiraberu/taxanswer/inshi/7191.htm'],
+    ['東京都主稅局 固定資產稅','https://www.tax.metro.tokyo.lg.jp/kazei/real_estate/kotei_tosi'],
+    ['國土交通省 修繕積立金指南(2024/6)','https://www.mlit.go.jp/jutakukentiku/house/content/001747009.pdf'],
+    ['出入國在留管理廳 經營管理簽證(2026/6)','https://www.moj.go.jp/isa/applications/resources/10_00237.html'],
+    ['大和總研 日本央行升息(2026/12)','https://www.dir.co.jp/report/research/economics/japan/20261218_026266.html'],
+    ['大阪市 特區民泊停止受理(2025/11)','https://www.city.osaka.lg.jp/hodoshiryo/keizaisenryaku/0000666129.html'],
+    ['澳洲稅務局 禁買中古屋(2026/5)','https://www.ato.gov.au/about-ato/new-legislation/in-detail/international/banning-foreign-purchases-of-established-dwellings'],
+    ['中央銀行 結匯額度提高(2024/10)','https://www.cbc.gov.tw/tw/cp-302-178539-47467-1.html'],
+    ['泰國土地廳 人頭代持罰則','https://dol.go.th/Pages/Enforcement-and-Punishment-Measures-.aspx'],
+    ['Knight Frank 曼谷公寓 2026 Q1','https://content.knightfrank.com/research/2265/documents/en/bangkok-condominium-market-q1-2026-12909.pdf'],
+    ['曼谷淹水災區公告(2026/9)','https://www.nationthailand.com/thailand/bangkok/40071497'],
+    ['ALSOK 東京治安排名(2026/11)','https://www.alsok.co.jp/person/recommend/tokyo-security-ranking'],
+    ['江戶川區災害地圖(2025/8)','https://www.city.edogawa.tokyo.jp/e007/bosaianzen/bosai/kanrenmap/hazardmap/5-1gaiyouban/index.html'],
+    ['財政部 最低稅負海外所得(2026/4)','https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/national/individual-income-tax/6xKrvGR']
+  ];
+  document.getElementById('src').innerHTML=src.map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('');
+}
+</script>
+</body>
+</html>
