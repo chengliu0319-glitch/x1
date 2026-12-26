@@ -90,6 +90,28 @@ h2{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;margin-bottom:1.5rem}
 .card.wide{box-shadow:var(--sh2)}
 .btn{padding:0 2rem;min-height:52px;box-shadow:var(--sh2)}
 footer{border-top:1px solid rgba(107,74,48,.12)}
+/* 2026-12-26 電腦、平板、手機共用:國家按鈕在平板電腦上換行全部看得到,寬螢幕內容撐開並排 */
+@media(min-width:700px){
+ html{scroll-padding-top:170px}
+ .chips{flex-wrap:wrap;overflow:visible}
+ .chips a{min-height:40px;padding:0 16px}
+}
+@media(min-width:1024px){
+ .page{max-width:1200px}
+ .top,.crumbs,.chips,main,footer{max-width:1120px}
+ .top,.crumbs,.chips{padding-left:32px;padding-right:32px}
+ main{padding:0 32px}
+ footer{padding-left:32px;padding-right:32px}
+ h1{font-size:40px}
+ .lead{max-width:46em;font-size:19px}
+ .keys{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .zones{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .five{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .faqs{max-width:900px}
+ .note{max-width:52em}
+}
 /* 網頁導覽(2026-12-26):回首頁按鈕、位置提示、目前這一國標清楚 */
 .top{gap:12px}
 .top .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(251,247,240,.92);border:1px solid rgba(107,74,48,.18);box-shadow:var(--sh);text-decoration:none;font-size:15px;font-weight:500;color:var(--ink)}
