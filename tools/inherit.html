@@ -6,7 +6,7 @@
 <title>繼承登記試算|何文正</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=cwTeXKai&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400；500；700&family=Noto+Serif+TC:wght@600；700&family=cwTeXKai&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../global/style.css">
 <link rel="stylesheet" href="tools.css">
 </head>
@@ -15,18 +15,18 @@
 <nav class="crumbs" aria-label="目前位置"><a href="../">首頁</a><span class="sep">›</span><a href="./">稅費試算工具</a><span class="sep">›</span><span aria-current="page">繼承登記試算</span></nav>
 <main>
 
-<section class="hero"><h1>繼承登記試算</h1><p class="lead">家人過世後,遺產稅、登記規費和逾期罰鍰大概要準備多少。
-金額單位是萬元,改任何一格,結果會馬上更新。</p></section>
+<section class="hero"><h1>繼承登記試算</h1><p class="lead">家人過世後，遺產稅、登記規費和逾期罰鍰大概要準備多少。
+金額單位是萬元，改任何一格，結果會馬上更新。</p></section>
 <section class="calc"><div class="form">
 <div class="fbox"><h3>過世的年份</h3>
-<div class="field"><label for="yr"></label><select id="yr"><option value="2026">2026 年</option><option value="2027">2027 年</option></select><div class=hint>2026 年過世,遺產稅免稅額 1,333 萬;2027 年起是 1,492 萬。</div></div>
+<div class="field"><label for="yr"></label><select id="yr"><option value="2026">2026 年</option><option value="2027">2027 年</option></select><div class=hint>2026 年過世，遺產稅免稅額 1,333 萬；2027 年起是 1,492 萬。</div></div>
 </div>
 <div class="fbox"><h3>遺產有哪些</h3>
-<div class="field"><label for="land">土地:公告土地現值總額</label><div class="unit"><input id="land" type="number" inputmode="decimal" step="0.1" min="0" value="1200"><span>萬</span></div><div class=hint>要乘上持分面積。</div></div>
-<div class="field"><label for="house">房屋:房屋評定現值總額</label><div class="unit"><input id="house" type="number" inputmode="decimal" step="0.1" min="0" value="200"><span>萬</span></div></div>
+<div class="field"><label for="land">土地：公告土地現值總額</label><div class="unit"><input id="land" type="number" inputmode="decimal" step="0.1" min="0" value="1200"><span>萬</span></div><div class=hint>要乘上持分面積。</div></div>
+<div class="field"><label for="house">房屋：房屋評定現值總額</label><div class="unit"><input id="house" type="number" inputmode="decimal" step="0.1" min="0" value="200"><span>萬</span></div></div>
 <div class="field"><label for="cash">存款</label><div class="unit"><input id="cash" type="number" inputmode="decimal" step="0.1" min="0" value="600"><span>萬</span></div></div>
 <div class="field"><label for="stock">股票、基金</label><div class="unit"><input id="stock" type="number" inputmode="decimal" step="0.1" min="0" value="0"><span>萬</span></div></div>
-<div class="field"><label for="ins">要算進遺產的保險金</label><div class="unit"><input id="ins" type="number" inputmode="decimal" step="0.1" min="0" value="0"><span>萬</span></div><div class=hint>指定受益人的保險金原則上不算;沒有指定受益人的要算。</div></div>
+<div class="field"><label for="ins">要算進遺產的保險金</label><div class="unit"><input id="ins" type="number" inputmode="decimal" step="0.1" min="0" value="0"><span>萬</span></div><div class=hint>指定受益人的保險金原則上不算；沒有指定受益人的要算。</div></div>
 <div class="field"><label for="oth">其他財產</label><div class="unit"><input id="oth" type="number" inputmode="decimal" step="0.1" min="0" value="0"><span>萬</span></div></div>
 <div class="field"><label for="gift2">過世前 2 年內贈與給配偶、子女等的財產</label><div class="unit"><input id="gift2" type="number" inputmode="decimal" step="0.1" min="0" value="0"><span>萬</span></div><div class=hint>這部分會算回遺產。</div></div>
 <div class="field"><label for="debt">還沒還的債務</label><div class="unit"><input id="debt" type="number" inputmode="decimal" step="0.1" min="0" value="0"><span>萬</span></div><div class=hint>例如房貸餘額。</div></div>
@@ -38,15 +38,15 @@
 <div class="field"><label for="dis">繼承人中重度以上身心障礙的人數</label><div class="unit"><input id="dis" type="number" inputmode="decimal" step="1" min="0" value="0"><span>人</span></div></div>
 </div>
 <div class="fbox"><h3>繼承登記</h3>
-<div class="field"><label for="decl">土地申報地價總額</label><div class="unit"><input id="decl" type="number" inputmode="decimal" step="0.1" min="0" value=""><span>萬</span></div><div class=hint>地價稅單上可以看到,不知道可以空白,會改用公告土地現值估算。</div></div>
-<div class="field"><label for="books">權利書狀張數</label><div class="unit"><input id="books" type="number" inputmode="decimal" step="1" min="0" value="2"><span>張</span></div><div class=hint>通常是土地筆數加建物棟數,再乘上取得的繼承人人數。</div></div>
-<div class="field"><label for="late">過世到申請登記,超過 6 個月幾個月</label><div class="unit"><input id="late" type="number" inputmode="decimal" step="1" min="0" value="0"><span>個月</span></div><div class=hint>在期限內辦就填 0。</div></div>
+<div class="field"><label for="decl">土地申報地價總額</label><div class="unit"><input id="decl" type="number" inputmode="decimal" step="0.1" min="0" value=""><span>萬</span></div><div class=hint>地價稅單上可以看到，不知道可以空白，會改用公告土地現值估算。</div></div>
+<div class="field"><label for="books">權利書狀張數</label><div class="unit"><input id="books" type="number" inputmode="decimal" step="1" min="0" value="2"><span>張</span></div><div class=hint>通常是土地筆數加建物棟數，再乘上取得的繼承人人數。</div></div>
+<div class="field"><label for="late">過世到申請登記，超過 6 個月幾個月</label><div class="unit"><input id="late" type="number" inputmode="decimal" step="1" min="0" value="0"><span>個月</span></div><div class=hint>在期限內辦就填 0。</div></div>
 <div class="field"><label for="scriv">代書費</label><div class="unit"><input id="scriv" type="number" inputmode="decimal" step="0.1" min="0" value="0"><span>萬</span></div><div class=hint>自己辦就填 0。</div></div>
 </div></div><div class="result" id="out" aria-live="polite"></div></section>
-<section><div class="note-box"><b>這裡沒有算到的</b>未成年子女、受扶養兄弟姊妹和祖父母的扣除額,農地、公設保留地的免稅,以及海外財產。實際遺產的估價以國稅局核定為準。</div>
-<details class="src"><summary>資料出處</summary><ul><li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/estate-tax/payable/aYEGrlw" target="_blank" rel="noopener">財政部稅務入口網:遺產稅稅率表</a></li><li><a href="https://www.cna.com.tw/news/afe/202612240133.aspx" target="_blank" rel="noopener">中央社:116 年遺產稅、贈與稅免稅額調高(2026-12-24)</a></li><li><a href="https://www.ctee.com.tw/news/20260803700775-430103" target="_blank" rel="noopener">工商時報:115 年遺產稅免稅額與扣除額</a></li><li><a href="https://landoffice.chcg.gov.tw/files/2網站宣導專區政令宣導-繼承小叮嚀-連結1_128_1120513.pdf" target="_blank" rel="noopener">彰化縣地政:繼承登記期限、登記費與罰鍰</a></li><li><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0060122" target="_blank" rel="noopener">全國法規資料庫:權利書狀費每張 80 元</a></li></ul></details></section>
+<section><div class="note-box"><b>這裡沒有算到的</b>未成年子女、受扶養兄弟姊妹和祖父母的扣除額，農地、公設保留地的免稅，以及海外財產。實際遺產的估價以國稅局核定為準。</div>
+<details class="src"><summary>資料出處</summary><ul><li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/estate-tax/payable/aYEGrlw" target="_blank" rel="noopener">財政部稅務入口網：遺產稅稅率表</a></li><li><a href="https://www.cna.com.tw/news/afe/202612240133.aspx" target="_blank" rel="noopener">中央社：116 年遺產稅、贈與稅免稅額調高（2026-12-24)</a></li><li><a href="https://www.ctee.com.tw/news/20260803700775-430103" target="_blank" rel="noopener">工商時報：115 年遺產稅免稅額與扣除額</a></li><li><a href="https://landoffice.chcg.gov.tw/files/2網站宣導專區政令宣導-繼承小叮嚀-連結1_128_1120513.pdf" target="_blank" rel="noopener">彰化縣地政：繼承登記期限、登記費與罰鍰</a></li><li><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0060122" target="_blank" rel="noopener">全國法規資料庫：權利書狀費每張 80 元</a></li></ul></details></section>
 </main>
-<footer><p>試算只供參考,實際金額以稅單、地政事務所和個案狀況為準。</p><p><a class="btn" href="../#contact">跟我聯絡</a></p><p class="copy">© 2026 何文正</p></footer>
+<footer><p>試算只供參考，實際金額以稅單、地政事務所和個案狀況為準。</p><p><a class="btn" href="../#contact">跟我聯絡</a></p><p class="copy">© 2026 何文正</p></footer>
 </div>
 <script src="tools.js"></script>
 <script>
@@ -60,13 +60,13 @@ function calc(){
  var h='<h3>繼承大約要準備</h3><div class="big">'+T.wan(total)+'</div><table class="rows">'
  +T.row('遺產總額',gross)+T.row('免稅額',-ex,y+' 年')+T.row('扣除額',-(sp+kids+par+dis+fun+debt),'配偶 553 萬、子女每人 56 萬、父母每人 138 萬、身障每人 693 萬、喪葬費 138 萬、債務')
  +'<tr><td>遺產淨額</td><td>'+T.money(net)+'</td></tr>'
- +T.row('遺產稅',tax,net<=0?'不用繳':'淨額 5,621 萬以下 10%,超過的部分 15%、20%')
+ +T.row('遺產稅',tax,net<=0?'不用繳':'淨額 5,621 萬以下 10%，超過的部分 15%、20%')
  +T.row('登記費',fee,'土地按申報地價、房屋按評定現值的千分之一')+T.row('書狀費',book,'每張 80 元')
- +(late?T.row('逾期罰鍰',fine,'每逾 1 個月罰登記費 1 倍,最多 20 倍'):'')
+ +(late?T.row('逾期罰鍰',fine,'每逾 1 個月罰登記費 1 倍，最多 20 倍'):'')
  +(scr?T.row('代書費',scr):'')
  +'<tr class="sum"><td>合計</td><td>'+T.money(total)+'</td></tr></table>'
- +'<p class="msg">遺產稅要在過世後 6 個月內申報,可以申請延長 3 個月。要先繳清遺產稅,才能辦繼承登記;繼承登記也要在 6 個月內申請。</p>'
- +(T.w('decl')?'':'<p class="msg">沒有填申報地價,登記費用公告土地現值估算,實際會比較低。</p>');
+ +'<p class="msg">遺產稅要在過世後 6 個月內申報，可以申請延長 3 個月。要先繳清遺產稅，才能辦繼承登記；繼承登記也要在 6 個月內申請。</p>'
+ +(T.w('decl')?'':'<p class="msg">沒有填申報地價，登記費用公告土地現值估算，實際會比較低。</p>');
  document.getElementById('out').innerHTML=h;
 }
 T.bind(calc);</script>
