@@ -4,22 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>地價稅自用住宅檢查|何文正</title>
+<meta name="description" content="地價稅一般稅率從千分之十起跳，自用住宅只要千分之二。勾一勾，看你家能不能申請。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=cwTeXKai&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../global/style.css">
-<link rel="stylesheet" href="tools.css?v=8">
+<link rel="stylesheet" href="tools.css?v=9">
 </head>
-<body data-title="lt_title"><div class="page">
+<body data-title="lt_title"><a class="skip-link" href="#main"><span data-i18n="skip">跳到主要內容</span></a><div class="page">
 <header class="top"><a class="home" href="../">何文正</a><div class="right"><details class="lang-switch" id="langSwitch"><summary aria-label="Language / 語言"><span id="langCurrent">繁體中文</span></summary><div class="lang-menu"><button type="button" data-lang="zh-Hant" lang="zh-TW">繁體中文</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-Hans" lang="zh-CN">简体中文</button><button type="button" data-lang="ja" lang="ja">日本語</button><button type="button" data-lang="ko" lang="ko">한국어</button></div></details><a class="back" href="./"><span data-i18n="list_back">← 工具列表</span></a></div></header>
 <nav class="crumbs" aria-label="目前位置"><a href="../"><span data-i18n="crumb_home">首頁</span></a><span class="sep">›</span><a href="./"><span data-i18n="crumb_tools">稅費試算工具</span></a><span class="sep">›</span><span aria-current="page"><span data-i18n="lt_title">地價稅自用住宅檢查</span></span></nav>
-<main>
+<main id="main">
 <section class="hero"><h1><span data-i18n="lt_title">地價稅自用住宅檢查</span></h1><p class="lead"><span data-i18n="lt_lead">地價稅一般稅率從千分之十起跳，自用住宅只要千分之二。勾一勾，看你家能不能申請。</span></p></section><section class="calc"><div class="form"><div class="fbox"><h3><span data-i18n="lt_b1">五個條件</span></h3><div class="qsel"><span><span data-i18n="lt_q1">本人、配偶或直系親屬在這裡設籍</span></span><select id="q1" aria-label="本人、配偶或直系親屬在這裡設籍"><option value="" data-i18n="unsure">不確定</option><option value="y" data-i18n="yes">是</option><option value="n" data-i18n="no">否</option></select></div><div class="qsel"><span><span data-i18n="lt_q2">沒有出租，也沒有營業</span></span><select id="q2" aria-label="沒有出租，也沒有營業"><option value="" data-i18n="unsure">不確定</option><option value="y" data-i18n="yes">是</option><option value="n" data-i18n="no">否</option></select></div><div class="qsel"><span><span data-i18n="lt_q3">房子屬於本人、配偶或直系親屬</span></span><select id="q3" aria-label="房子屬於本人、配偶或直系親屬"><option value="" data-i18n="unsure">不確定</option><option value="y" data-i18n="yes">是</option><option value="n" data-i18n="no">否</option></select></div><div class="qsel"><span><span data-i18n="lt_q4">土地面積：都市土地 300 平方公尺以內，非都市土地 700 平方公尺以內</span></span><select id="q4" aria-label="土地面積：都市土地 300 平方公尺以內，非都市土地 700 平方公尺以內"><option value="" data-i18n="unsure">不確定</option><option value="y" data-i18n="yes">是</option><option value="n" data-i18n="no">否</option></select></div><div class="qsel"><span><span data-i18n="lt_q5">本人、配偶和未成年子女只有這一處申請自用(成年子女設籍居住的不受限)</span></span><select id="q5" aria-label="本人、配偶和未成年子女只有這一處申請自用(成年子女設籍居住的不受限)"><option value="" data-i18n="unsure">不確定</option><option value="y" data-i18n="yes">是</option><option value="n" data-i18n="no">否</option></select></div></div><div class="fbox"><h3><span data-i18n="lt_b2">估一下差多少</span></h3><div class="field"><label for="val"><span data-i18n="lt_val">課稅地價(申報地價總額)</span></label><div class="unit"><input id="val" type="number" inputmode="decimal" step="0.1" min="0" value="400"><span data-i18n="unit_wan">萬</span></div><div class="hint" data-i18n="lt_val_h">地價稅單上可以看到。</div></div></div></div><div class="result" id="out" aria-live="polite"></div></section><section><details class="src"><summary><span data-i18n="src">資料出處</span></summary><ul><li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/local/land-value-tax/boKAeA3" target="_blank" rel="noopener">財政部稅務入口網:地價稅自用住宅用地條件</a></li><li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/local/land-value-tax/bD9Bk19" target="_blank" rel="noopener">財政部稅務入口網:地價稅稅率</a></li></ul></details></section>
+<section class="related"><h2><span data-i18n="rel">你可能也想看</span></h2><div class="rgrid"><a class="rcard" href="sell.html"><b><span data-i18n="c2_t">賣房稅費試算</span></b><span><span data-i18n="c2_d">這間房子賣掉，扣掉房地合一稅、土地增值稅和仲介費，實際拿到多少。</span></span></a><a class="rcard" href="reserve.html"><b><span data-i18n="c7_t">公共設施保留地稅務檢查</span></b><span><span data-i18n="c7_d">名下有公設保留地，哪些稅可以申請免徵或減徵。</span></span></a></div></section>
 </main>
 <footer><p><span data-i18n="disc">試算只供參考，實際金額以稅單、地政事務所和個案狀況為準。</span></p><p class="lnote"><span data-i18n="lang_note">稅務和登記的正式用語以中文為準。</span></p><p><a class="btn" href="../#contact"><span data-i18n="contact">跟我聯絡</span></a></p><p class="copy">© 2026 何文正</p></footer>
 </div>
-<script src="strings.js?v=8"></script>
-<script src="core.js?v=8"></script>
+<script src="strings.js?v=9"></script>
+<script src="core.js?v=9"></script>
 <script>
 function calc(){
  var miss=[],un=false;for(var i=1;i<=5;i++){var v=T.s('q'+i);if(v==='n')miss.push(L('lt_q'+i));else if(v===''){un=true;miss.push(L('lt_q'+i));}}
