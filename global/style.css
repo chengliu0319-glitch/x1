@@ -189,7 +189,7 @@ section{border-top-color:rgba(42,34,28,.08) !important}
 .crumbs [aria-current]{color:var(--wine) !important}
 .key,.tbl,.list li,.five li,.qa,.card,.rcard,.tcard,.fbox,.result,.note-box,.steps,.qsel{border-radius:10px !important;
  background:rgba(251,248,243,.86) !important;border:1px solid rgba(42,34,28,.08) !important;box-shadow:0 14px 36px rgba(60,40,24,.07) !important}
-.zone{border-radius:10px !important}
+.zone,main article{border-radius:10px !important}
 .key b,.five li::before,.big{color:var(--wine) !important}
 .card.wide{background:var(--deep) !important;color:#f8f4ed !important;border-color:var(--deep) !important}
 .card.wide.alt{background:rgba(251,248,243,.86) !important;color:var(--deep) !important;border-color:var(--deep) !important}
