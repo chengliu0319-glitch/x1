@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /x1/match/
+Disallow: /x1/net/
+Disallow: /match/
+Disallow: /net/
+
+Sitemap: https://chengliu0319-glitch.github.io/x1/sitemap.xml
