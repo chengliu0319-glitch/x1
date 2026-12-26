@@ -1,0 +1,31 @@
+name: 更新實價登錄
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/lvr.mjs', '.github/workflows/lvr.yml']
+  schedule:
+    - cron: '20 19 2,12,22 * *' # 內政部每月 1、11、21 日發布,晚一天抓
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: lvr
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: 下載並整理
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/out
+          node scripts/lvr.mjs /tmp/out 2>&1 | tee /tmp/log.txt
+      - name: 存到 lvr-data 分支(失敗時只存紀錄到 lvr-log)
+        if: always()
+        run: |
+          B=lvr-data
+          [ -f /tmp/out/index.json ] || { B=lvr-log; rm -rf /tmp/out; mkdir -p /tmp/out; }
+          cp /tmp/log.txt /tmp/out/log.txt
+          cd /tmp/out && git init -q -b "$B" && git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm '更新實價登錄'
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$B"
