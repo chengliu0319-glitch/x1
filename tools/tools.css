@@ -43,3 +43,21 @@ a.tcard:hover{border-color:rgba(107,74,48,.35)}
 .rows td:last-child{width:8.5em}
 @media(min-width:1024px){section>.form{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.cmp .big{font-size:26px}}
 .rows td:first-child,.rows td:first-child .sub{white-space:normal;word-break:break-all}
+
+.top .right{display:flex;align-items:center;gap:8px}
+.lang-switch{position:relative;font-family:inherit}
+.lang-switch summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(251,247,240,.92);border:1px solid rgba(107,74,48,.18);box-shadow:var(--sh);color:var(--ink);font-size:15px;font-weight:500}
+.lang-switch summary::-webkit-details-marker{display:none}
+.lang-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:20;display:grid;min-width:160px;padding:6px;border-radius:12px;background:#fbf7f0;border:1px solid rgba(107,74,48,.14);box-shadow:0 2px 8px rgba(84,61,38,.06)}
+.lang-menu button{min-height:44px;padding:0 14px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:16px;text-align:left;cursor:pointer}
+.lang-menu button:hover,.lang-menu button[aria-pressed="true"]{background:rgba(107,74,48,.08);color:var(--acc);font-weight:600}
+.steps{display:grid;gap:14px}
+.steps ol{margin:0;padding-left:0;list-style:none;display:grid;gap:4px}
+.qsel{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.55}
+.qsel:last-child{border-bottom:0}
+.qsel select{min-height:42px;padding:0 10px;border:1px solid rgba(107,74,48,.25);border-radius:10px;background:#fffdf9;font:inherit;color:var(--ink)}
+.qsel .n{font-weight:700;color:var(--acc);margin-right:6px}
+.msg.ok{color:#2f6b3a}
+.top .site{font-size:14px;color:var(--ink2);text-decoration:underline;text-decoration-color:rgba(107,74,48,.3);text-underline-offset:3px}
+.contact-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.contact-row a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(251,247,240,.92);border:1px solid rgba(107,74,48,.18);box-shadow:var(--sh);text-decoration:none;font-size:15px;font-weight:500;color:var(--ink)}

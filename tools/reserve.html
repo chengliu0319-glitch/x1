@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>公共設施保留地稅務檢查|何文正</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=cwTeXKai&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../global/style.css">
+<link rel="stylesheet" href="tools.css?v=4">
+</head>
+<body data-title="pr_title"><div class="page">
+<header class="top"><a class="home" href="../">何文正</a><div class="right"><details class="lang-switch" id="langSwitch"><summary aria-label="Language / 語言"><span id="langCurrent">繁體中文</span></summary><div class="lang-menu"><button type="button" data-lang="zh-Hant" lang="zh-TW">繁體中文</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-Hans" lang="zh-CN">简体中文</button><button type="button" data-lang="ja" lang="ja">日本語</button><button type="button" data-lang="ko" lang="ko">한국어</button></div></details><a class="back" href="./"><span data-i18n="list_back">← 工具列表</span></a></div></header>
+<nav class="crumbs" aria-label="目前位置"><a href="../"><span data-i18n="crumb_home">首頁</span></a><span class="sep">›</span><a href="./"><span data-i18n="crumb_tools">稅費試算工具</span></a><span class="sep">›</span><span aria-current="page"><span data-i18n="pr_title">公共設施保留地稅務檢查</span></span></nav>
+<main>
+<section class="hero"><h1><span data-i18n="pr_title">公共設施保留地稅務檢查</span></h1><p class="lead"><span data-i18n="pr_lead">土地被都市計畫劃成公園、道路、學校等預定地，政府還沒徵收前，有幾項稅可以免或減。選一選，看你的地適用哪些。</span></p></section><section class="calc"><div class="form"><div class="fbox"><h3><span data-i18n="pr_title">公共設施保留地稅務檢查</span></h3><div class="qsel"><span><span data-i18n="pr_q0">土地使用分區證明上寫的是「公共設施保留地」嗎？</span></span><select id="q0" aria-label="土地使用分區證明上寫的是「公共設施保留地」嗎？"><option value="" data-i18n="unsure">不確定</option><option value="y" data-i18n="yes">是</option><option value="n" data-i18n="no">否</option></select></div><div class="field"><label for="use"><span data-i18n="pr_q1">現在怎麼使用</span></label><select id="use"><option value="1" data-i18n="pr_u1">蓋了房子自住，符合自用住宅條件</option><option value="2" data-i18n="pr_u2">完全沒有使用，而且和旁邊使用中的土地隔開</option><option value="3" data-i18n="pr_u3">拿來種作物(農業使用)</option><option value="4" data-i18n="pr_u4">其他用途，例如出租、停車場</option></select></div><div class="field"><label for="acq"><span data-i18n="pr_q2">分區證明上寫的取得方式</span></label><select id="acq"><option value="1" data-i18n="pr_a1">徵收、區段徵收，或沒有寫</option><option value="2" data-i18n="pr_a2">市地重劃</option></select></div></div></div><div class="result" id="out" aria-live="polite"></div></section><section><details class="src"><summary><span data-i18n="src">資料出處</span></summary><ul><li><a href="https://www.tax.ntpc.gov.tw/dl-7070-84f62dae148d45b190c64b0a40913154.html" target="_blank" rel="noopener">新北市稅捐處:公共設施保留地地價稅</a></li><li><a href="https://www.etax.nat.gov.tw/etwmain/announcement/news/5xaOA9J" target="_blank" rel="noopener">財政部稅務入口網:公共設施保留地免徵土地增值稅</a></li><li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/national/estate-and-gift-tax/n7QmRkM" target="_blank" rel="noopener">財政部稅務入口網:公共設施保留地與遺產稅</a></li><li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/local/land-value-tax/bD9Bk19" target="_blank" rel="noopener">財政部稅務入口網:地價稅稅率</a></li></ul></details></section>
+</main>
+<footer><p><span data-i18n="disc">試算只供參考，實際金額以稅單、地政事務所和個案狀況為準。</span></p><p class="lnote"><span data-i18n="lang_note">稅務和登記的正式用語以中文為準。</span></p><p><a class="btn" href="../#contact"><span data-i18n="contact">跟我聯絡</span></a></p><p class="copy">© 2026 何文正</p></footer>
+</div>
+<script src="strings.js?v=4"></script>
+<script src="core.js?v=4"></script>
+<script>
+function calc(){
+ var o=document.getElementById('out');
+ if(T.s('q0')==='n'){o.innerHTML='<h3>'+L('pr_r_title')+'</h3><p class="msg warn">'+L('pr_not')+'</p>';return;}
+ var u=T.s('use'),a=T.s('acq');
+ function blk(t,b,cls){return '<tr><td>'+t+'<span class="sub" style="white-space:normal">'+b+'</span></td><td></td></tr>';}
+ o.innerHTML='<h3>'+L('pr_r_title')+'</h3><table class="rows">'+blk(L('pr_lvt'),L('pr_lvt'+u))+blk(L('pr_lvit'),a==='2'?L('pr_lvit2'):L('pr_lvit1'))+blk(L('pr_est'),L('pr_est1'))+'</table>'
+ +(T.s('q0')===''?'<p class="msg warn">'+L('pr_q0')+'</p>':'')+'<p class="msg">'+L('pr_m1')+'</p>';
+}
+T.bind(calc);</script>
+</body>
+</html>
