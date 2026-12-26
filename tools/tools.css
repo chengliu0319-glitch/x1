@@ -72,5 +72,7 @@ a.tcard:hover{border-color:rgba(107,74,48,.35)}
 .btn.ghost{background:transparent;border:1px solid rgba(107,74,48,.25);color:var(--ink)}
 .msg.warn{color:#9a3b25}
 .unit span{padding:0 4px;color:var(--ink2)}
+.field input[type=date]{width:100%;min-height:46px;padding:0 12px;border:1px solid rgba(107,74,48,.25);border-radius:12px;background:#fffdf9;font:inherit;font-size:16px;color:var(--ink)}
+#held{margin:-4px 0 12px}
 .contact-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .contact-row a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(251,247,240,.92);border:1px solid rgba(107,74,48,.18);box-shadow:var(--sh);text-decoration:none;font-size:15px;font-weight:500;color:var(--ink)}
