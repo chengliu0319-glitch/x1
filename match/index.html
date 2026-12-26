@@ -69,7 +69,7 @@ fieldset{border:0;padding:0;margin:0}.ch{display:flex;flex-wrap:wrap;gap:8px;mar
 <div class="g"><div class="foot2"><p>行情是用內政部公開的實價登錄換算，只能參考，不是估價。屋況、樓層、裝潢、車位都會影響價格。</p><p style="margin-top:8px">客戶資料只存在你這個瀏覽器，沒有上傳。換手機或電腦要先備份再匯入；清除瀏覽資料會一起不見。</p><div class="row" style="margin-top:12px"><button type="button" id="bk">下載備份</button><label class="btn" style="font-size:16px;color:var(--ink)">匯入備份<input type="file" id="rs" accept=".json,application/json" hidden></label><span id="bs" role="status"></span></div><p style="margin-top:14px"><a href="../net/">賣方實拿試算</a>｜<a href="../">回首頁</a></p></div></div>
 </div>
 <dialog id="dlg"><form id="form" novalidate></form></dialog>
-<script src="lvr.js"></script>
+<script src="lvr.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -210,7 +210,7 @@ $('ct').innerHTML=Object.entries(LVR.CITY).map(([k,v])=>`<option value="${k}">${
 $('ct').onchange=()=>{try{localStorage.setItem('x1-city',$('ct').value)}catch(e){}dataView()};
 $('pt').innerHTML='<option value="">自動判斷</option>'+LVR.types.map(t=>`<option>${t}</option>`).join('');
 let pt;for(const i of['pa','pp','pt'])$(i).addEventListener('input',()=>{clearTimeout(pt);pt=setTimeout(priceView,300)});
-$('cf').onchange=async e=>{const L=[...e.target.files],M=[];for(const f of L){$('cs').textContent=`讀取 ${f.name}…`;await new Promise(r=>setTimeout(r,30));try{const r=await LVR.add(await f.text(),f.name);M.push(`${r.city}新增 ${r.fresh.toLocaleString('en-US')} 筆`)}catch(er){M.push(f.name+'：'+(er?.name==='QuotaExceededError'?'瀏覽器空間滿了':er?.message||'讀不進來'))}}e.target.value='';dataView();$('cs').insertAdjacentHTML('beforeend','<br>'+M.map(E).join('<br>'));priceView()};
+$('cf').onchange=async e=>{const L=[...e.target.files],M=[];for(const f of L){$('cs').textContent=`讀取 ${f.name}…`;await new Promise(r=>setTimeout(r,30));try{const r=await LVR.add(await LVR.read(f),f.name);M.push(`${r.city}新增 ${r.fresh.toLocaleString('en-US')} 筆`)}catch(er){M.push(f.name+'：'+(er?.name==='QuotaExceededError'?'瀏覽器空間滿了':er?.message||'讀不進來'))}}e.target.value='';dataView();$('cs').insertAdjacentHTML('beforeend','<br>'+M.map(E).join('<br>'));priceView()};
 $('wipe').onclick=async()=>{const b=$('wipe');if(b.dataset.y!=='1'){b.dataset.y='1';b.textContent='確定清掉？';setTimeout(()=>{b.dataset.y='';b.textContent='清掉實價資料'},4000);return}await LVR.wipe();dataView();priceView()};
 $('bk').onclick=()=>{if(S.demo)real();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:1,c:S.c,l:S.l},null,1)],{type:'application/json'}));a.download='媒合板備份_'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('bs').textContent='備份裡有客戶資料，收好不要外傳。'};
 $('rs').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.c)||!Array.isArray(d.l))throw 0;if(S.demo)real();const mg=(A,B)=>{const m=new Map(A.map(x=>[x.id,x]));for(const x of B)if(x&&typeof x.id==='string'&&/^[\w-]+$/.test(x.id))m.set(x.id,x);return[...m.values()]};S.c=mg(S.c,d.c);S.l=mg(S.l,d.l);keep(S.c,S.l);$('bs').textContent='匯入好了。';draw()}catch(_){$('bs').textContent='這不是媒合板的備份檔。'}};

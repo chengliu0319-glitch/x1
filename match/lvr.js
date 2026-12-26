@@ -27,6 +27,7 @@ function parse(text,name){
     (out[di]=out[di]||[]).push([r[f.id]||a+d+to,d,a,ty,x(sz),x(un/1e4),Math.round(to/1e4),b?Math.floor(d/1e4)-Math.floor(b/1e4):-1,N(r[f.rm]),x(la),fl]);n++}
   if(!n)throw new Error('檔案裡沒有可以用的資料。');
   return{city,out,n}}
+const read=async f=>{const b=await f.arrayBuffer(),h=new Uint8Array(b,0,Math.min(2,b.byteLength));if(h[0]===80&&h[1]===75)throw new Error('這是壓縮檔，先解壓縮再選裡面的 csv。');try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){return new TextDecoder('big5').decode(b)}};
 let dbp;const db=()=>dbp||(dbp=new Promise((ok,no)=>{const r=indexedDB.open('x1-lvr',1);r.onupgradeneeded=()=>r.result.createObjectStore('d');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
 const tx=async(m,fn)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction('d',m),q=fn(t.objectStore('d'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)})};
 let META={},cache={};
@@ -60,4 +61,4 @@ async function est({address,areas,ping,type}){
   return{err:'few',A,ty,sizes}}
 const seasons=()=>{const d=new Date();let y=d.getFullYear()-1911,q=Math.floor(d.getMonth()/3),o=[];if(!q){q=4;y--}while(o.length<4){o.push([y,q]);if(!--q){q=4;y--}}return o};
 const url=(c,[y,q])=>`https://plvr.land.moi.gov.tw/DownloadSeason?season=${y}S${q}&fileName=${c}_lvr_land_A.csv`;
-return{CITY,init,add,wipe,est,seasons,url,parse,get meta(){return META},types:['大樓','華廈','公寓','套房','透天','店面','辦公','廠房','土地']}})();
+return{CITY,read,init,add,wipe,est,seasons,url,parse,get meta(){return META},types:['大樓','華廈','公寓','套房','透天','店面','辦公','廠房','土地']}})();
