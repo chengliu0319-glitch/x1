@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>賣房稅費試算|何文正</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=cwTeXKai&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../global/style.css">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body><div class="page">
+<header class="top"><a class="home" href="../">何文正</a><a class="back" href="./">← 工具列表</a></header>
+<nav class="crumbs" aria-label="目前位置"><a href="../">首頁</a><span class="sep">›</span><a href="./">稅費試算工具</a><span class="sep">›</span><span aria-current="page">賣房稅費試算</span></nav>
+<main>
+
+<section class="hero"><h1>賣房稅費試算</h1><p class="lead">這間房子賣掉,扣掉房地合一稅、土地增值稅、仲介費和代書費,實際拿到多少。
+金額單位是萬元,改任何一格,結果會馬上更新。</p></section>
+<section class="calc"><div class="form">
+<div class="fbox"><h3>房子的價格</h3>
+<div class="field"><label for="price">預計成交價</label><div class="unit"><input id="price" type="number" inputmode="decimal" step="0.1" min="0" value="2000"><span>萬</span></div></div>
+<div class="field"><label for="cost">當初取得的總價</label><div class="unit"><input id="cost" type="number" inputmode="decimal" step="0.1" min="0" value="1200"><span>萬</span></div><div class=hint>買來的填買價。繼承或受贈的,填當時的公告土地現值加房屋評定現值,再乘物價指數。</div></div>
+<div class="two"><div class="field"><label for="acq">取得年月</label><input id="acq" type="month" value="2018-06"></div><div class="field"><label for="sale">預計出售年月</label><input id="sale" type="month" value="2027-03"></div></div>
+<div class="field"><label for="how">怎麼取得的</label><select id="how"><option value="buy">自己買的</option><option value="inh">繼承來的</option></select></div>
+<div id="inhBox" hidden><div class="field"><label for="inhAcq">被繼承人當初取得的年月</label><input id="inhAcq" type="month" value="2005-01"><div class=hint>2016 年以後繼承的房地,持有期間可以加上被繼承人持有的時間。</div></div></div>
+<div class="field"><label for="res">賣方身分</label><select id="res"><option value="1">住在台灣(境內居住者)</option><option value="0">住在國外(非境內居住者)</option></select><div class=hint>一年在台灣住不滿 183 天,通常算非境內居住者。</div></div>
+<label class="check"><input id="selfh" type="checkbox"><span>自住房地:本人、配偶或未成年子女在這裡設籍並住滿 6 年,6 年內沒有出租、營業,也沒有用過這個優惠</span></label>
+</div>
+<div class="fbox"><h3>賣房的費用</h3>
+<div class="field"><label for="broker">仲介服務費</label><div class="unit"><input id="broker" type="number" inputmode="decimal" step="0.1" min="0" value="4"><span>%</span></div><div class=hint>內政部規定買賣雙方合計不超過成交價 6%,賣方一般最多 4%。</div></div>
+<div class="field"><label for="scriv">代書費和其他交易費用</label><div class="unit"><input id="scriv" type="number" inputmode="decimal" step="0.1" min="0" value="1.5"><span>萬</span></div></div>
+<div class="field"><label for="other">其他可列的費用</label><div class="unit"><input id="other" type="number" inputmode="decimal" step="0.1" min="0" value="0"><span>萬</span></div><div class=hint>例如有單據的裝修費。沒有就填 0。</div></div>
+<div class="field"><label for="loan">房貸還沒還的金額</label><div class="unit"><input id="loan" type="number" inputmode="decimal" step="0.1" min="0" value="0"><span>萬</span></div><div class=hint>交屋時要先還清,填了才能算出實際拿到多少。</div></div>
+</div>
+<div class="fbox"><h3>土地增值稅</h3>
+<div class="field"><label for="land">這次的公告土地現值總額</label><div class="unit"><input id="land" type="number" inputmode="decimal" step="0.1" min="0" value="500"><span>萬</span></div><div class=hint>土地登記謄本或地籍圖資網站可以查,要乘上持分面積。</div></div>
+<div class="field"><label for="prev">前次移轉現值總額</label><div class="unit"><input id="prev" type="number" inputmode="decimal" step="0.1" min="0" value="350"><span>萬</span></div><div class=hint>上次過戶時的公告土地現值。繼承的,用繼承當時的公告現值。</div></div>
+<div class="field"><label for="cpi">物價指數</label><div class="unit"><input id="cpi" type="number" inputmode="decimal" step="0.1" min="0" value="100"><span>%</span></div><div class=hint>從前次移轉到現在的物價指數,稅務局每月公告。不確定就先填 100,算出來會偏高。</div></div>
+<label class="check"><input id="selfl" type="checkbox"><span>土地可以用自用住宅 10% 稅率(一生一次,或一生一屋)</span></label>
+</div></div><div class="result" id="out" aria-live="polite"></div></section>
+<section><div class="note-box"><b>這裡沒有算到的</b>2016 年以前取得的房子(舊制)、公司名義持有、特殊原因提前出售的較低稅率、重購退稅。這些情況請直接問我。</div>
+<details class="src"><summary>資料出處</summary><ul><li><a href="https://download.tax.nat.gov.tw/irn/IRN2_QA.pdf" target="_blank" rel="noopener">財政部「房地合一課徵所得稅申報作業要點」問答</a></li><li><a href="https://wantrich.chinatimes.com/news/20250902900579-420501" target="_blank" rel="noopener">工商時報:自住房地 400 萬免稅的條件</a></li><li><a href="https://ec.ltn.com.tw/article/breakingnews/4838920" target="_blank" rel="noopener">自由時報:連續繼承的持有期間可合併計算</a></li><li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/local/land-value-increment-tax/noaGA0q" target="_blank" rel="noopener">財政部稅務入口網:土地增值稅計算與速算表</a></li><li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/local/land-value-increment-tax/VGE8YNL" target="_blank" rel="noopener">財政部稅務入口網:自用住宅用地稅率條件</a></li></ul></details></section>
+</main>
+<footer><p>試算只供參考,實際金額以稅單、地政事務所和個案狀況為準。</p><p><a class="btn" href="../#contact">跟我聯絡</a></p><p class="copy">© 2026 何文正</p></footer>
+</div>
+<script src="tools.js"></script>
+<script>
+function calc(){
+ var how=T.s('how');document.getElementById('inhBox').hidden=(how!=='inh');
+ var price=T.w('price'),cost=T.w('cost'),acq=T.s('acq'),sale=T.s('sale');
+ var resident=T.s('res')==='1',msgs=[];
+ var holdM=T.months(how==='inh'?T.s('inhAcq'):acq,sale),ownM=T.months(acq,sale);
+ if(holdM===null||ownM===null||ownM<0){document.getElementById('out').innerHTML='<p class="msg">請填取得和出售的年月。</p>';return;}
+ var hy=holdM/12,oy=ownM/12;
+ var brokerFee=price*T.v('broker')/100,scriv=T.w('scriv'),other=T.w('other');
+ var land=T.w('land'),base=T.w('prev')*T.v('cpi')/100,gain=Math.max(0,land-base);
+ var lv=T.lvit(gain,base,oy,T.c('selfl'));
+ var exp=brokerFee+scriv+other,expNote='依實際費用';
+ if(exp<=0){exp=Math.min(price*0.03,300000);expNote='沒有單據,按成交價 3%,最多 30 萬';}
+ var taxable=Math.max(0,price-cost-exp-gain),htax=0,rateTxt='';
+ var newSys=acq>='2016-01';
+ if(!newSys){rateTxt='舊制';msgs.push('2015 年以前取得的,適用舊制:房屋部分的獲利併入綜合所得稅,這裡沒有算。');}
+ else if(T.c('selfh')&&resident&&oy>=6){htax=Math.max(0,taxable-4000000)*0.10;rateTxt='自住優惠:400 萬以內免稅,超過部分 10%';}
+ else{var r=T.hrate(hy,resident);htax=taxable*r;rateTxt=(resident?'持有 ':'非境內居住者,持有 ')+hy.toFixed(1)+' 年,稅率 '+Math.round(r*100)+'%';
+  if(T.c('selfh')&&(!resident||oy<6))msgs.push('自住優惠要住在台灣,而且自己持有並住滿 6 年,這次不符合,改用一般稅率。');}
+ if(how==='inh'&&newSys)msgs.push('繼承來的,持有期間已經加上被繼承人持有的時間。');
+ var loan=T.w('loan'),net=price-htax-lv.tax-brokerFee-scriv-loan;
+ var h='<h3>扣掉稅和費用,大約拿到</h3><div class="big">'+T.wan(net)+'</div><table class="rows">'
+ +T.row('成交價',price)
+ +T.row('房地合一稅',-htax,newSys?('課稅所得 '+T.wan(taxable)+','+rateTxt):rateTxt)
+ +T.row('土地增值稅',-lv.tax,'土地漲價 '+T.wan(gain)+','+lv.tier+(oy>20&&!T.c('selfl')?',持有超過 20 年有減徵':''))
+ +T.row('仲介服務費',-brokerFee)+T.row('代書費和其他交易費用',-scriv)
+ +(loan?T.row('還清房貸',-loan):'')
+ +'<tr class="sum"><td>實際拿到</td><td>'+T.money(net)+'</td></tr></table>'
+ +'<p class="msg">房地合一稅的費用:'+expNote+'('+T.wan(exp)+')。房地合一稅在過戶後 30 天內要申報。</p>'
+ +(msgs.length?'<p class="msg warn">'+msgs.join('\n')+'</p>':'');
+ document.getElementById('out').innerHTML=h;
+}
+T.bind(calc);</script>
+</body>
+</html>

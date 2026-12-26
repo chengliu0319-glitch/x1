@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>過戶方式比較|何文正</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=cwTeXKai&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../global/style.css">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body><div class="page">
+<header class="top"><a class="home" href="../">何文正</a><a class="back" href="./">← 工具列表</a></header>
+<nav class="crumbs" aria-label="目前位置"><a href="../">首頁</a><span class="sep">›</span><a href="./">稅費試算工具</a><span class="sep">›</span><span aria-current="page">過戶方式比較</span></nav>
+<main>
+
+<section class="hero"><h1>過戶方式比較</h1><p class="lead">房子要給孩子,用贈與、繼承、賣給他三種方式,現在各要繳多少稅費,日後孩子再賣又有什麼差別。
+金額單位是萬元,改任何一格,下面三個結果會馬上更新。</p></section>
+<section><div class="form">
+<div class="fbox"><h3>房子的資料</h3>
+<div class="field"><label for="land">公告土地現值總額</label><div class="unit"><input id="land" type="number" inputmode="decimal" step="0.1" min="0" value="800"><span>萬</span></div><div class=hint>要乘上持分面積。</div></div>
+<div class="field"><label for="house">房屋評定現值</label><div class="unit"><input id="house" type="number" inputmode="decimal" step="0.1" min="0" value="150"><span>萬</span></div><div class=hint>房屋稅單上可以看到。</div></div>
+<div class="field"><label for="decl">申報地價總額</label><div class="unit"><input id="decl" type="number" inputmode="decimal" step="0.1" min="0" value=""><span>萬</span></div><div class=hint>地價稅單上可以看到,用來算登記費。不知道可以空白,會改用公告土地現值估算。</div></div>
+<div class="field"><label for="prev">土地前次移轉現值總額</label><div class="unit"><input id="prev" type="number" inputmode="decimal" step="0.1" min="0" value="400"><span>萬</span></div></div>
+<div class="field"><label for="cpi">物價指數</label><div class="unit"><input id="cpi" type="number" inputmode="decimal" step="0.1" min="0" value="100"><span>%</span></div><div class=hint>不確定就先填 100,土地增值稅會算得偏高。</div></div>
+<div class="field"><label for="yrs">父母持有幾年</label><div class="unit"><input id="yrs" type="number" inputmode="decimal" step="1" min="0" value="25"><span>年</span></div></div>
+<div class="field"><label for="yr">打算哪一年過戶</label><select id="yr"><option value="2027">2027 年</option><option value="2026">2026 年</option></select><div class=hint>2027 年起贈與稅免稅額 273 萬、遺產稅免稅額 1,492 萬;2026 年是 244 萬、1,333 萬。</div></div>
+</div>
+<div class="fbox"><h3>贈與</h3>
+<label class="check"><input id="two" type="checkbox"><span>房子是父母各持一半(兩人各用自己的免稅額)</span></label>
+<div class="field"><label for="used">今年每人已經用掉的贈與免稅額</label><div class="unit"><input id="used" type="number" inputmode="decimal" step="0.1" min="0" value="0"><span>萬</span></div></div>
+</div>
+<div class="fbox"><h3>繼承</h3>
+<div class="field"><label for="other">這間房子以外的遺產</label><div class="unit"><input id="other" type="number" inputmode="decimal" step="0.1" min="0" value="1500"><span>萬</span></div><div class=hint>存款、股票、其他房地,用公告現值估。</div></div>
+<label class="check"><input id="spouse" type="checkbox" checked><span>有配偶</span></label>
+<div class="field"><label for="kids">子女人數</label><div class="unit"><input id="kids" type="number" inputmode="decimal" step="1" min="0" value="2"><span>人</span></div></div>
+</div>
+<div class="fbox"><h3>賣給孩子</h3>
+<div class="field"><label for="sp">賣給孩子的價格</label><div class="unit"><input id="sp" type="number" inputmode="decimal" step="0.1" min="0" value="1800"><span>萬</span></div><div class=hint>孩子要真的用自己的錢付款,並留下紀錄。</div></div>
+<div class="field"><label for="pc">父母當初買進的總價</label><div class="unit"><input id="pc" type="number" inputmode="decimal" step="0.1" min="0" value=""><span>萬</span></div><div class=hint>2016 年以後買的才要算房地合一稅。</div></div>
+<label class="check"><input id="pnew" type="checkbox"><span>父母是 2016 年以後買的</span></label>
+<label class="check"><input id="selfl" type="checkbox" checked><span>父母可以用自用住宅 10% 的土地增值稅</span></label>
+</div></div></section>
+<section><h2>三種方式比一比</h2><div class="cmp" id="out" aria-live="polite"></div></section>
+<section><div class="note-box"><b>要先知道的事</b>「現在繳最少」只比現在要繳的稅費,不代表最適合你家。
+繼承要等到過世之後,遺產稅也會受其他財產、扣除額影響。
+贈與前兩年內的贈與,過世時會算回遺產。
+這三條路怎麼選,最好把全家的財產一起看,可以直接找我。</div>
+<details class="src"><summary>資料出處</summary><ul><li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/gift-tax/exemption-calculation/Bj0gO35" target="_blank" rel="noopener">財政部稅務入口網:贈與稅稅率表</a></li><li><a href="https://ec.ltn.com.tw/article/breakingnews/5453121" target="_blank" rel="noopener">自由時報:贈與不動產的土增稅、契稅可從贈與總額扣除</a></li><li><a href="https://www.cna.com.tw/news/afe/202612240133.aspx" target="_blank" rel="noopener">中央社:116 年遺產稅、贈與稅免稅額調高(2026-12-24)</a></li><li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/estate-tax/payable/aYEGrlw" target="_blank" rel="noopener">財政部稅務入口網:遺產稅稅率表</a></li><li><a href="https://www.ctee.com.tw/news/20260803700775-430103" target="_blank" rel="noopener">工商時報:115 年遺產稅免稅額與扣除額</a></li><li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/local/land-value-increment-tax/noaGA0q" target="_blank" rel="noopener">財政部稅務入口網:土地增值稅計算與速算表</a></li><li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/local/deed-tax/YQZLEmg" target="_blank" rel="noopener">財政部稅務入口網:契稅稅率</a></li><li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/local/stamp-tax/n10kBpY" target="_blank" rel="noopener">財政部稅務入口網:印花稅</a></li><li><a href="https://download.tax.nat.gov.tw/irn/IRN2_QA.pdf" target="_blank" rel="noopener">財政部「房地合一課徵所得稅申報作業要點」問答</a></li><li><a href="https://ec.ltn.com.tw/article/breakingnews/4838920" target="_blank" rel="noopener">自由時報:連續繼承的持有期間可合併計算</a></li><li><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0060122" target="_blank" rel="noopener">全國法規資料庫:權利書狀費每張 80 元</a></li></ul></details></section>
+</main>
+<footer><p>試算只供參考,實際金額以稅單、地政事務所和個案狀況為準。</p><p><a class="btn" href="../#contact">跟我聯絡</a></p><p class="copy">© 2026 何文正</p></footer>
+</div>
+<script src="tools.js"></script>
+<script>
+function regFee(){var d=T.w('decl')||T.w('land');return (d+T.w('house'))*0.001+80*2;}
+function eDed(y,sp,k){return (y==='2027'?14920000:13330000)+(sp?5530000:0)+k*560000+1380000;}
+function calc(){
+ var land=T.w('land'),house=T.w('house'),val=land+house,y=T.s('yr'),yrs=T.v('yrs');
+ var base=T.w('prev')*T.v('cpi')/100,gain=Math.max(0,land-base),reg=regFee(),stamp=val*0.001;
+ // 贈與
+ var lvG=T.lvit(gain,base,yrs,false).tax,deed=house*0.06;
+ var givers=T.c('two')?2:1,ex=(y==='2027'?2730000:2440000)-T.w('used');ex=Math.max(0,ex);
+ var per=(val-lvG-deed)/givers,gt=givers*T.giftTax(per-ex);
+ var g=gt+lvG+deed+stamp+reg;
+ // 繼承
+ var other=T.w('other'),ded=eDed(y,T.c('spouse'),Math.max(0,Math.round(T.v('kids'))));
+ var et=T.estateTax(other+val-ded)-T.estateTax(other-ded),i=et+reg;
+ // 買賣
+ var sp=T.w('sp'),lvS=T.lvit(gain,base,yrs,T.c('selfl')).tax,ht=0,htNote='2016 年以前買的,適用舊制,這裡沒有算';
+ if(T.c('pnew')){var e=Math.min(sp*0.03,300000),tx=Math.max(0,sp-T.w('pc')-e-gain);ht=tx*T.hrate(yrs,true);htNote='父母持有 '+yrs+' 年,稅率 '+Math.round(T.hrate(yrs,true)*100)+'%';}
+ var s=ht+lvS+deed+stamp+reg;
+ var all=[g,i,s],min=Math.min.apply(null,all);
+ function box(t,tot,rows,later,k){return '<div class="result'+(tot===min?' best':'')+'"><h3>'+t+(tot===min?'(現在繳最少)':'')+'</h3><div class="big">'+T.wan(tot)+'</div><table class="rows">'+rows+'<tr class="sum"><td>現在要繳</td><td>'+T.money(tot)+'</td></tr></table><p class="msg">'+later+'</p></div>';}
+ var h=box('贈與',g,T.row('贈與稅',gt,'贈與總額先扣掉受贈人繳的土增稅、契稅,再扣免稅額')+T.row('土地增值稅',lvG,'孩子繳,不能用自用住宅稅率')+T.row('契稅',deed,'房屋評定現值 × 6%')+T.row('印花稅',stamp)+T.row('登記規費、書狀費',reg),
+  '日後孩子再賣:持有期間從受贈那天重新算,取得成本用受贈時的公告現值,通常比市價低很多,房地合一稅會比較重。')
+ +box('繼承',i,T.row('多繳的遺產稅',et,'這間房子加進遺產後,多出來的遺產稅')+T.row('土地增值稅',0,'繼承不課')+T.row('契稅',0,'繼承不課')+T.row('登記規費、書狀費',reg),
+  '日後孩子再賣:持有期間可以加上父母持有的時間;取得成本用繼承時的公告現值。繼承登記要在 6 個月內辦。')
+ +box('賣給孩子',s,T.row('父母的房地合一稅',ht,htNote)+T.row('土地增值稅',lvS,T.c('selfl')?'自用住宅 10%':'一般稅率')+T.row('契稅',deed,'孩子繳')+T.row('印花稅',stamp)+T.row('登記規費、書狀費',reg),
+  '二親等之間買賣,國稅局會先當成贈與,除非能證明孩子真的付了錢。日後孩子再賣,取得成本用實際買價。');
+ document.getElementById('out').innerHTML=h;
+}
+T.bind(calc);</script>
+</body>
+</html>
