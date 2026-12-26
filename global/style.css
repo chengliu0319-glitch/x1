@@ -165,3 +165,39 @@ footer{border-top:1px solid rgba(107,74,48,.12)}
 .leaflet-control-layers label{line-height:1.6}
 .leaflet-control-attribution{font-size:11px;line-height:1.4}
 .leaflet-tooltip{font-size:14px}
+/* ===== 一頁式風格(全站,2026-12-27):只換外觀 ===== */
+:root{--wine:#7a2e2e;--deep:#2a221c;--acc:#2a221c}
+body{background:#f2ebe0 !important;color:var(--deep)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse 60% 40% at 85% 6%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),
+  radial-gradient(ellipse 45% 35% at 8% 32%,rgba(120,96,70,.07),rgba(120,96,70,0) 70%),
+  linear-gradient(115deg,rgba(120,96,70,0) 55%,rgba(120,96,70,.05) 62%,rgba(120,96,70,0) 70%),
+  linear-gradient(180deg,#f8f4ed 0%,#f2ebe0 100%)}
+.page{background:transparent !important;background-image:none !important;box-shadow:none !important}
+.bar{background:rgba(246,241,233,.94) !important}
+.top .home{font-family:'Noto Serif TC',serif !important;font-weight:700 !important;font-size:17px !important;letter-spacing:.28em}
+.top .back{border-radius:4px !important;background:transparent !important;box-shadow:none !important;border:1px solid rgba(42,34,28,.35) !important}
+section.hero::before{content:"HO WEN-CHENG";display:block;font:600 13px/1 'Noto Serif TC',serif;letter-spacing:.32em;color:var(--deep);
+ padding-bottom:14px;margin-bottom:22px;background:linear-gradient(var(--wine),var(--wine)) left bottom/36px 2px no-repeat}
+h1{font-family:'Noto Serif TC',serif !important;font-weight:700 !important;letter-spacing:.1em !important;color:var(--deep) !important;
+ border-left:3px solid var(--wine);padding-left:14px;line-height:1.3 !important}
+h2{font-family:'Noto Serif TC',serif !important;letter-spacing:.08em !important;color:var(--deep);border-left:3px solid var(--wine);padding-left:12px;line-height:1.35}
+.lead{color:#3a2f27}
+section{border-top-color:rgba(42,34,28,.08) !important}
+.chips a{border-radius:4px !important}
+.chips a[aria-current]{background:var(--deep) !important;border-color:var(--deep) !important}
+.crumbs [aria-current]{color:var(--wine) !important}
+.key,.tbl,.list li,.five li,.qa,.card,.rcard,.tcard,.fbox,.result,.note-box,.steps,.qsel{border-radius:10px !important;
+ background:rgba(251,248,243,.86) !important;border:1px solid rgba(42,34,28,.08) !important;box-shadow:0 14px 36px rgba(60,40,24,.07) !important}
+.zone{border-radius:10px !important}
+.key b,.five li::before,.big{color:var(--wine) !important}
+.card.wide{background:var(--deep) !important;color:#f8f4ed !important;border-color:var(--deep) !important}
+.card.wide.alt{background:rgba(251,248,243,.86) !important;color:var(--deep) !important;border-color:var(--deep) !important}
+.btn:not(.ghost){border-radius:4px !important;background:var(--deep) !important;color:#f8f4ed !important;letter-spacing:.1em;box-shadow:0 10px 24px rgba(42,34,28,.18) !important}
+.btn:not(.ghost):hover{background:var(--wine) !important}
+.btn.ghost{border-radius:4px !important}
+.lang-switch summary{border-radius:4px !important}
+.map{border-radius:10px !important;border:5px solid #fbf8f3 !important;box-shadow:0 18px 44px rgba(60,40,24,.14) !important}
+.tcard .no{color:var(--wine) !important}
+footer{border-top-color:rgba(42,34,28,.1) !important}
+/* ===== 一頁式風格(全站 end) ===== */

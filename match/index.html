@@ -55,7 +55,25 @@ fieldset{border:0;padding:0;margin:0}.ch{display:flex;flex-wrap:wrap;gap:8px;mar
 #back{display:none}
 @media(max-width:859px){.show .list{display:none}.app:not(.show) .det{display:none}#back{display:inline-block;margin-bottom:12px}}
 @media(min-width:860px){.main{grid-template-columns:minmax(0,5fr) minmax(0,8fr);align-items:start}.kv{grid-template-columns:repeat(3,minmax(0,1fr))}.list{max-height:calc(100vh - 110px);overflow:auto;position:sticky;top:86px;padding:2px}}
-</style></head><body>
+</style><style id="luxe">
+/* ===== 一頁式風格(2026-12-27):只換外觀,資料不動 ===== */
+:root,:root[data-theme]{--acc:#2a221c;--base:#f2ebe0}
+body{background:#f2ebe0}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse 60% 40% at 85% 6%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),
+  linear-gradient(115deg,rgba(120,96,70,0) 55%,rgba(120,96,70,.05) 62%,rgba(120,96,70,0) 70%),
+  linear-gradient(180deg,#f8f4ed 0%,#f2ebe0 100%)}
+.app{background:transparent !important;background-image:none !important;box-shadow:none !important}
+.tools,.foot{background:rgba(246,241,233,.96) !important}
+.who{font:700 17px/1 'Noto Serif TC',serif !important;letter-spacing:.28em !important;color:#2a221c !important}
+h1{letter-spacing:.08em;border-left:3px solid #7a2e2e;padding-left:14px}
+.box h2{border-left:3px solid #7a2e2e;padding-left:12px}
+.box,.it,.m{border-radius:10px !important;box-shadow:0 12px 30px rgba(60,40,24,.06)}
+button,.btn{border-radius:4px !important}
+.seg{border-radius:6px !important}.seg button{border-radius:4px !important}
+.nums b{color:#2a221c}.est b.v,.sc.h,.nums .h b{color:#7a2e2e}
+</style>
+</head><body>
 <div class="app" id="app">
 <header class="g"><a class="who" href="../">何文正</a>
 <h1 id="head">買賣方媒合板</h1><div class="nums" id="nums"></div>
