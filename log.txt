@@ -1,0 +1,16 @@
+欄位 鄉鎮市區,交易標的,土地位置建物門牌,土地移轉總面積平方公尺,都市土地使用分區,非都市土地使用分區,非都市土地使用編定,交易年月日,交易筆棟數,移轉層次,總樓層數,建物型態,主要用途,主要建材,建築完成年月,建物移轉總面積平方公尺,建物現況格局-房,建物現況格局-廳,建物現況格局-衛,建物現況格局-隔間,有無管理組織,總價元,單價元平方公尺,車位類別,車位移轉總面積平方公尺,車位總價元,備註,編號,主建物面積,附屬建物面積,陽台面積,電梯,移轉編號
+不是資料檔 https://plvr.land.moi.gov.tw/Download?fileName=X_lvr_land_A.csv "\r\n \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n \r\n<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.01 Trans"
+不是資料檔 https://plvr.land.moi.gov.tw/Download?fileName=Z_lvr_land_A.csv "\r\n \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n \r\n<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.01 Trans"
+now 檔案 20 筆數 7753
+不是資料檔 https://plvr.land.moi.gov.tw/DownloadSeason?season=115S4&fileName=A_lvr_land_A.csv "\r\n \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n \r\n\r\n \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n \r\n<table width=\"100%\" "
+不是資料檔 https://plvr.land.moi.gov.tw/DownloadSeason?season=115S4&fileName=B_lvr_land_A.csv "\r\n \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n \r\n\r\n \r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n \r\n<table width=\"100%\" "
+115,4 檔案 20 筆數 7753
+115,3 檔案 42 筆數 85562
+115,2 檔案 64 筆數 158707
+115,1 檔案 86 筆數 227611
+114,4 檔案 108 筆數 300383
+114,3 檔案 130 筆數 377232
+114,2 檔案 152 筆數 455955
+114,1 檔案 174 筆數 532352
+113,4 檔案 196 筆數 622993
+完成 622993
