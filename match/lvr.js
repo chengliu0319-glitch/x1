@@ -55,20 +55,40 @@ function addr(s,areas){let a=norm(s);const cs=Object.keys(META);let city=Object.
   let r=a;for(const p of[city,city.slice(0,2),dist,dist.length>2?dist.slice(0,-1):''])if(p&&r.startsWith(p))r=r.slice(p.length);
   r=r.replace(/^[區鄉鎮市]/,'').replace(/^[\u4e00-\u9fff]{1,4}里(\d+鄰)?/,'').replace(/(\d+)段/,(m,n)=>(CN[+n]||n)+'段');
   return{city,dist,...road(r)}}
-const road=r=>{const m=r.match(/^(.*?(?:路|街|大道)(?:[一二三四五六七八九十]+段)?)/);return{road:m?m[1]:'',lane:+(r.match(/(\d+)巷/)||[])[1]||0,no:+(r.match(/(\d+)(?:之\d+|-\d+)?號/)||[])[1]||0}};
+const road=r=>{const m=r.match(/^(.*?(?:路|街|大道)(?:[一二三四五六七八九十]+段)?)/);const w=m?null:r.match(/^([\u4e00-\u9fff]{1,6}巷)/);return{road:m?m[1]:w?w[1]:'',lane:+(r.match(/(\d+)巷/)||[])[1]||0,no:+(r.match(/(\d+)(?:之\d+|-\d+)?號/)||[])[1]||0}};
 const Q=(a,p)=>{const i=(a.length-1)*p,l=Math.floor(i);return a[l]+(a[Math.ceil(i)]-a[l])*(i-l)};
-async function est({address,areas,ping,type}){
+const HOUSE=['透天','廠房'];
+const stat=L=>{const a=L.filter(v=>v>0&&isFinite(v)).sort((x,y)=>x-y);return a.length?{n:a.length,mid:Q(a,.5),lo:Q(a,.25),hi:Q(a,.75)}:null};
+/* 透天的建坪含車位;其他類型的坪數、單價都已經扣掉車位 */
+const bld=r=>r[4]+(r[12]?r[11]||0:0);
+async function est({address,areas,ping,land,type,since,age,special}){
   const A=addr(address,areas);if(!A.dist)return{err:'nodist',A};
   if(!META[A.city]?.dist[A.dist])return{err:'nodata',A};
-  let raw;try{raw=await rows(A.city,A.dist)}catch(e){return{err:'net',A}}const all=raw.map(r=>({r,...road(r[2])}));
-  const same=A.road&&A.no?all.filter(x=>x.road===A.road&&x.lane===A.lane&&x.no===A.no):[];
-  let ty=type||'';if(!ty&&same.length){const c={};same.forEach(x=>c[x.r[3]]=(c[x.r[3]]||0)+1);ty=Object.keys(c).sort((x,y)=>c[y]-c[x])[0]}
-  const sizes=[...same.filter(x=>x.r[3]!=='土地').reduce((m,x)=>m.set(x.r[4],(m.get(x.r[4])||0)+1),new Map())].sort((x,y)=>x[0]-y[0]);
-  const ok=x=>!x.r[10]&&(ty?x.r[3]===ty:x.r[3]!=='土地'),near=x=>!ping||Math.abs(x.r[4]-ping)<=ping*.35;
-  const T=[['同一個門牌',same,2],['同一段路、前後 60 號內',A.road&&A.no?all.filter(x=>x.road===A.road&&x.lane===A.lane&&Math.abs(x.no-A.no)<=60):[],3],['同一條路',A.road?all.filter(x=>x.road===A.road):[],3],[A.dist+'同類型',all,3]];
-  for(const[label,L,min]of T)for(const f of label==='同一個門牌'?[x=>ok(x)]:[x=>ok(x)&&near(x),ok]){const g=L.filter(f);if(g.length>=min){const u=g.map(x=>x.r[5]).sort((a,b)=>a-b);
-    return{A,ty,sizes,label:label+(f!==ok&&ping&&label!=='同一個門牌'?'、坪數相近':''),n:g.length,mid:Q(u,.5),lo:Q(u,.25),hi:Q(u,.75),list:g.map(x=>x.r).sort((a,b)=>b[1]-a[1]).slice(0,30)}}}
-  return{err:'few',A,ty,sizes}}
+  let raw;try{raw=await rows(A.city,A.dist)}catch(e){return{err:'net',A}}
+  const all=raw.filter(r=>r.length>11&&r[1]>=(since||0)).map(r=>({r,...road(r[2])}));
+  if(!all.length&&raw.length)return{err:'old',A};
+  const S1=A.road&&A.no?all.filter(x=>x.road===A.road&&x.lane===A.lane&&x.no===A.no):[],S3=A.road?all.filter(x=>x.road===A.road):[],S2=A.no?S3.filter(x=>x.lane===A.lane&&Math.abs(x.no-A.no)<=60):[];
+  const count=L=>{const c={};L.forEach(x=>c[x.r[3]]=(c[x.r[3]]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1])};
+  const types=count(S3.length>=5?S3:all),ty=type||(count(S1)[0]||types[0])[0],guess=!type,H=HOUSE.includes(ty),L=ty==='土地';
+  const ag=x=>!age||x.r[7]>=age[0]&&x.r[7]<=age[1],good=x=>x.r[3]===ty&&(special||!(x.r[10]&1))&&ag(x)&&(!H||x.r[9]>=3&&bld(x.r)>=5);
+  const near=x=>H?(!land||Math.abs(x.r[9]-land)<=land*.35)&&(!ping||Math.abs(bld(x.r)-ping)<=ping*.4):L?!land||Math.abs(x.r[9]-land)<=land*.5:!ping||Math.abs(x.r[4]-ping)<=ping*.35;
+  const T=[['同一個門牌',S1,2,1],['同一段路、前後 60 號內',S2,3],['同一條路',S3,3],[A.dist,all,3]],sized=H?ping||land:L?land:ping;
+  const pick=(f,free)=>{for(const[label,G,min,door]of T)for(const s of door||free||!sized?[0]:[1,0]){const g=G.filter(x=>good(x)&&f(x)&&(!s||near(x)));if(g.length>=min)return{label:label+(s?'、坪數相近':''),n:g.length,g:g.map(x=>x.r).sort((a,b)=>b[1]-a[1])}}return null};
+  const out={A,ty,guess,types,miss:!!(address&&(A.road||A.no)&&!S3.length),kind:H?'house':L?'land':'flat',sizes:[]};
+  const uniq=(G,k)=>{const m=new Map();G.forEach(x=>{const v=k(x.r);m.set(v,(m.get(v)||0)+1)});return[...m].map(([v,n])=>[String(v).split('|').map(Number),n]).sort((a,b)=>a[0][0]-b[0][0])};
+  const same=S1.filter(x=>x.r[3]===ty);
+  if(H){out.sizes=uniq(same,r=>r[9]+'|'+Math.round(bld(r)*10)/10);const p=pick(()=>true);if(!p)return{...out,err:'few'};
+    out.house={...p,land:stat(p.g.map(r=>r[6]/r[9])),bld:stat(p.g.map(r=>r[6]/bld(r))),total:stat(p.g.map(r=>r[6]))};return out}
+  if(L){out.sizes=uniq(same,r=>r[9]);const p=pick(()=>true);if(!p)return{...out,err:'few'};const z={};p.g.forEach(r=>(z[r[20]||'沒寫']??=[]).push(r[6]/r[9]));
+    out.land={...p,unit:stat(p.g.map(r=>r[6]/r[9])),zones:Object.entries(z).map(([k,v])=>[k,stat(v)]).sort((a,b)=>b[1].n-a[1].n).slice(0,6)};return out}
+  out.sizes=uniq(same,r=>r[4]);
+  const no=pick(x=>!x.r[13]),yes=pick(x=>x.r[13]&&!(x.r[10]&2)),raw2=pick(x=>x.r[13]&&x.r[10]&2);
+  if(!no&&!yes&&!raw2)return{...out,err:'few'};
+  if(no)out.no={...no,unit:stat(no.g.map(r=>r[5])),total:stat(no.g.map(r=>r[6]))};
+  if(yes)out.yes={...yes,unit:stat(yes.g.map(r=>r[5])),total:stat(yes.g.map(r=>r[6]))};
+  if(raw2)out.mixed=raw2;
+  out.park={};for(const k of['平','機',''])  {const p=pick(x=>x.r[12]>0&&(!k||x.r[14]===k),1);if(p)out.park[k||'all']={label:p.label,...stat(p.g.map(r=>r[12]/r[13]))}}
+  return out}
 const seasons=()=>{const d=new Date();let y=d.getFullYear()-1911,q=Math.floor(d.getMonth()/3),o=[];if(!q){q=4;y--}while(o.length<4){o.push([y,q]);if(!--q){q=4;y--}}return o};
 const url=(c,[y,q])=>`https://plvr.land.moi.gov.tw/DownloadSeason?season=${y}S${q}&fileName=${c}_lvr_land_A.csv`;
-return{CITY,now,read,init,add,wipe,est,seasons,url,parse,get meta(){return META},get auto(){return web?.updated||''},types:['大樓','華廈','公寓','套房','透天','店面','辦公','廠房','土地']}})();
+return{CITY,now,read,init,add,wipe,est,seasons,url,parse,get meta(){return META},get auto(){return web?.updated||''},bld,types:['大樓','華廈','公寓','套房','透天','店面','辦公','廠房','土地']}})();
