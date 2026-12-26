@@ -31,6 +31,7 @@ const read=async f=>{const b=await f.arrayBuffer(),h=new Uint8Array(b,0,Math.min
 let dbp;const db=()=>dbp||(dbp=new Promise((ok,no)=>{const r=indexedDB.open('x1-lvr',1);r.onupgradeneeded=()=>r.result.createObjectStore('d');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
 const tx=async(m,fn)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction('d',m),q=fn(t.objectStore('d'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)})};
 let META={},cache={};
+const now=()=>{const d=new Date();return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
 const WEB='https://raw.githubusercontent.com/chengliu0319-glitch/x1/lvr-data/';let web=null;
 const init=async()=>{let own={};try{own=await tx('readonly',s=>s.get('meta'))||{}}catch(e){}
   try{const r=await fetch(WEB+'index.json',{signal:AbortSignal.timeout(12000)});if(r.ok)web=await r.json()}catch(e){}
@@ -41,7 +42,7 @@ async function add(text,name){const{city,out,n}=parse(text,name);const own=await
 const wipe=async()=>{await tx('readwrite',s=>s.clear());cache={};await init()};
 const rows=async(c,d)=>{if(cache[c+d])return cache[c+d];let o=[],w=[];try{o=await tx('readonly',s=>s.get(c+d))||[]}catch(e){}
   if(web?.cities[c]?.dist[d]){const r=await fetch(WEB+encodeURIComponent(c)+'/'+encodeURIComponent(d)+'.json',{signal:AbortSignal.timeout(20000)}).catch(()=>null);if(r?.ok)w=await r.json();else if(!o.length)throw new Error('net')}
-  const ids=new Set(w.map(r=>r[0]));return cache[c+d]=w.concat(o.filter(r=>!ids.has(r[0])))};
+  const ids=new Set(w.map(r=>r[0]));return cache[c+d]=w.concat(o.filter(r=>!ids.has(r[0]))).filter(r=>r[1]<=now()&&r[1]>=now()-5e4)};
 const CN='零一二三四五六七八九十';
 function addr(s,areas){let a=norm(s);const cs=Object.keys(META);let city=Object.values(CITY).find(c=>a.includes(c))||cs.find(c=>a.includes(c.slice(0,2)))||'',dist='';
   const all=city?[city]:cs,pick=t=>{for(const c of all)for(const d of Object.keys(META[c]?.dist||{}).sort((x,y)=>y.length-x.length))if(t.includes(d)||(d.length>2&&t.includes(d.slice(0,-1))))return[c,d]};
@@ -66,4 +67,4 @@ async function est({address,areas,ping,type}){
   return{err:'few',A,ty,sizes}}
 const seasons=()=>{const d=new Date();let y=d.getFullYear()-1911,q=Math.floor(d.getMonth()/3),o=[];if(!q){q=4;y--}while(o.length<4){o.push([y,q]);if(!--q){q=4;y--}}return o};
 const url=(c,[y,q])=>`https://plvr.land.moi.gov.tw/DownloadSeason?season=${y}S${q}&fileName=${c}_lvr_land_A.csv`;
-return{CITY,read,init,add,wipe,est,seasons,url,parse,get meta(){return META},get auto(){return web?.updated||''},types:['大樓','華廈','公寓','套房','透天','店面','辦公','廠房','土地']}})();
+return{CITY,now,read,init,add,wipe,est,seasons,url,parse,get meta(){return META},get auto(){return web?.updated||''},types:['大樓','華廈','公寓','套房','透天','店面','辦公','廠房','土地']}})();
