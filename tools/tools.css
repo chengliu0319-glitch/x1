@@ -60,5 +60,17 @@ a.tcard:hover{border-color:rgba(107,74,48,.35)}
 .msg.ok{color:#2f6b3a}
 .top .site{font-size:14px;color:var(--ink2);text-decoration:underline;text-decoration-color:rgba(107,74,48,.3);text-underline-offset:3px}
 .form>.fbox:only-child{grid-column:1/-1}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:10px 0 6px;background:var(--line)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2);margin-bottom:8px}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.sc{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:14px}
+.sc u{display:block;height:10px;border-radius:5px;background:#d9c4a8;text-decoration:none}
+.sc u.on{background:#7a5a3c}
+.sc span.on{font-weight:700;color:var(--acc)}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}
+.btn.ghost{background:transparent;border:1px solid rgba(107,74,48,.25);color:var(--ink)}
+.msg.warn{color:#9a3b25}
+.unit span{padding:0 4px;color:var(--ink2)}
 .contact-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .contact-row a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(251,247,240,.92);border:1px solid rgba(107,74,48,.18);box-shadow:var(--sh);text-decoration:none;font-size:15px;font-weight:500;color:var(--ink)}

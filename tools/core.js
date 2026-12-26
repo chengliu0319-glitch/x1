@@ -9,8 +9,8 @@ var T={
   c:function(id){var e=document.getElementById(id);return !!(e&&e.checked);},
   s:function(id){var e=document.getElementById(id);return e?e.value:'';},
   short:function(n){var neg=n<0?'−':'';n=Math.abs(n);if(CUR==='en')return neg+nf(n/1e6,2);return neg+nf(n/10000,1);},
-  money:function(n){n=Math.round(n);var neg=n<0?'−':'',a=Math.abs(n);var r=neg+L('m_yuan',nf(a));if(a>=10000)r+='<span class="sub">'+L('m_about',T.short(n))+'</span>';return r;},
-  wan:function(n){var s=T.short(n);if(CUR==='en')return 'NT$'+s+'M';if(CUR==='ja')return s+'万元';if(CUR==='ko')return s+'만';return s+(CUR==='zh-Hans'?' 万':' 萬');},
+  money:function(n){n=Math.round(n);var neg=n<0?'−':'',a=Math.abs(n);var r=neg+L('m_yuan',nf(a));if(a>=10000)r+='<span class="sub">'+neg+L('m_about',T.short(a))+'</span>';return r;},
+  wan:function(n){if(n<0)return '−'+T.wan(-n);var s=T.short(n);if(CUR==='en')return 'NT$'+s+'M';if(CUR==='ja')return s+'万元';if(CUR==='ko')return s+'만';return s+(CUR==='zh-Hans'?' 万':' 萬');},
   months:function(a,b){if(!a||!b)return null;var x=a.split('-'),y=b.split('-');return (y[0]-x[0])*12+(y[1]-x[1]);},
   lvit:function(a,b,years,self){
     if(a<=0)return {tax:0,tier:L('lv_none')};
