@@ -133,3 +133,20 @@ footer{border-top:1px solid rgba(107,74,48,.12)}
 .rcard span{font-size:14px;line-height:1.6;color:#6d5d4d}
 .rcard:hover{border-color:rgba(107,74,48,.3)}
 @media(min-width:700px){.rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 分區地圖(2026-12-26) */
+.mapwrap{margin-top:12px}
+.map{height:340px;border-radius:16px;border:1px solid var(--line);background:#e8e1d4;z-index:0}
+@media(min-width:1024px){.map{height:420px}}
+.mlegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--ink2);margin-top:8px}
+.mlegend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.mlegend .g::before{background:#3fbf5a}.mlegend .y::before{background:#f5b82e}.mlegend .r::before{background:#ef4b3a}
+.mhint{font-size:14px;color:var(--ink2);margin-top:8px}
+.mlinks{font-size:15px;margin-top:6px;line-height:2}
+.mlinks b{font-size:14px;margin-right:8px}
+.mlinks.safe b{color:var(--okb)}.mlinks.busy b{color:var(--midb)}.mlinks.care b{color:var(--warnb)}
+.mlinks a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.mapnote{font-size:14px;color:var(--ink2);margin-top:14px}
+.leaflet-container{font:inherit}
+.leaflet-control-layers{border-radius:10px;font-size:14px}
+.leaflet-tooltip{font-size:14px}
