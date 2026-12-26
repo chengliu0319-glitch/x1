@@ -133,6 +133,8 @@ footer{border-top:1px solid rgba(107,74,48,.12)}
 .rcard span{font-size:14px;line-height:1.6;color:#6d5d4d}
 .rcard:hover{border-color:rgba(107,74,48,.3)}
 @media(min-width:700px){.rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.leaflet-control-layers{border-radius:10px;font-size:14px}
+.leaflet-tooltip{font-size:14px}
 
 /* 分區地圖(2026-12-26) */
 .mapwrap{margin-top:12px}
@@ -149,4 +151,7 @@ footer{border-top:1px solid rgba(107,74,48,.12)}
 .mapnote{font-size:14px;color:var(--ink2);margin-top:14px}
 .leaflet-container{font:inherit}
 .leaflet-control-layers{border-radius:10px;font-size:14px}
+.leaflet-control-layers section{margin:0;padding:0;border:0;background:none;box-shadow:none;max-width:none}
+.leaflet-control-layers label{line-height:1.6}
+.leaflet-control-attribution{font-size:11px;line-height:1.4}
 .leaflet-tooltip{font-size:14px}
