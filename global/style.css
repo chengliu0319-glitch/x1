@@ -67,3 +67,35 @@ footer{max-width:760px;margin:20px auto 0;padding:24px 20px 40px;border-top:1px 
 a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media(max-width:600px){h1{font-size:28px}.key{grid-template-columns:1fr;gap:2px}
  .tbl thead{display:none}.tbl tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.tbl tr:last-child{border-bottom:0}.tbl td{display:block;border:0;padding:2px 0;white-space:normal}.tbl td:first-child{font-size:17px}.tbl td:not(:first-child)::before{content:attr(data-l)"：";color:var(--ink2);font-size:14px}}
+
+/* ===== 2026-12-26 跟首頁一樣的感覺 ===== */
+:root{--glass:rgba(251,247,240,.72);--line:rgba(107,74,48,.10);--sh:0 1px 3px rgba(84,61,38,.05);--sh2:0 2px 8px rgba(84,61,38,.06)}
+body{background:#f3ede3;line-height:1.85}
+.page{max-width:760px;margin:0 auto;min-height:100vh;background:#fbf7f0;background-image:radial-gradient(circle at 50% 0%,rgba(214,180,132,.22) 0%,rgba(251,247,240,0) 70%);box-shadow:0 0 40px rgba(84,61,38,.045)}
+.top{padding:18px 20px 8px}
+.top .home{font-family:'cwTeXKai','Noto Serif TC',serif;font-size:22px;font-weight:400}
+.bar{background:rgba(251,247,240,.94);border-bottom:1px solid rgba(107,74,48,.12)}
+.chips a{background:rgba(251,247,240,.92);border:1px solid rgba(107,74,48,.18);box-shadow:var(--sh);font-size:15px}
+.chips a[aria-current]{box-shadow:var(--sh2)}
+section{padding:3rem 0;border-top:1px solid rgba(107,74,48,.12)}
+section.hero{border-top:0;padding-top:2.25rem}
+h1{letter-spacing:-.02em}
+h2{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;margin-bottom:1.5rem}
+.lead{line-height:1.9}
+.key,.tbl,.list li,.five li,.qa,.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh)}
+.key{padding:16px 20px}
+.list li,.five li{padding-top:14px;padding-bottom:14px}
+.zone{border-radius:20px;border:1px solid var(--line);border-left:5px solid;box-shadow:var(--sh);padding:14px 18px}
+.zone.safe{background:#eef2e8}.zone.busy{background:#f6eee1}.zone.care{background:#f8ebe5}
+.card.wide{box-shadow:var(--sh2)}
+.btn{padding:0 2rem;min-height:52px;box-shadow:var(--sh2)}
+footer{border-top:1px solid rgba(107,74,48,.12)}
+/* 網頁導覽(2026-12-26):回首頁按鈕、位置提示、目前這一國標清楚 */
+.top{gap:12px}
+.top .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(251,247,240,.92);border:1px solid rgba(107,74,48,.18);box-shadow:var(--sh);text-decoration:none;font-size:15px;font-weight:500;color:var(--ink)}
+.crumbs{max-width:760px;margin:0 auto;padding:2px 20px 10px;font-size:14px;color:var(--ink2);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.crumbs a{color:var(--ink2);text-decoration:underline;text-decoration-color:rgba(107,74,48,.3);text-underline-offset:3px}
+.crumbs .sep{color:rgba(107,74,48,.45)}
+.crumbs [aria-current]{color:var(--acc);font-weight:600}
+.chips a[aria-current]{font-weight:700}
+.chips a[aria-current]::before{content:"";width:6px;height:6px;border-radius:50%;background:#fbf7f0;margin-right:8px}
