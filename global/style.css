@@ -135,6 +135,16 @@ footer{border-top:1px solid rgba(107,74,48,.12)}
 @media(min-width:700px){.rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .leaflet-control-layers{border-radius:10px;font-size:14px}
 .leaflet-tooltip{font-size:14px}
+.leaflet-control-layers{border-radius:10px;font-size:14px}
+.leaflet-control-layers section{margin:0;padding:0;border:0;background:none;box-shadow:none;max-width:none}
+.leaflet-control-layers label{line-height:1.6}
+.leaflet-control-attribution{font-size:11px;line-height:1.4}
+.leaflet-tooltip{font-size:14px}
+.leaflet-control-layers{border-radius:10px;font-size:14px}
+.leaflet-control-layers section{margin:0;padding:0;border:0;background:none;box-shadow:none;max-width:none}
+.leaflet-control-layers label{line-height:1.6}
+.leaflet-control-attribution{font-size:11px;line-height:1.4}
+.leaflet-tooltip{font-size:14px}
 
 /* 分區地圖(2026-12-26) */
 .mapwrap{margin-top:12px}
