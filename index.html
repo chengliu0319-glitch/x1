@@ -924,6 +924,7 @@
             .portfolio-grid > :last-child:nth-child(odd){grid-column:auto}
             .services-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
             .testimonials-slider{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:0;padding:0 0 .5rem}
+            .testimonials-slider{align-items:stretch}.testimonial-card{height:auto;display:flex;flex-direction:column}.testimonial-card .testimonial-text{flex:1}
             .contact-card{flex-direction:row;align-items:center;gap:1rem}
             .social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
         }
@@ -1490,7 +1491,7 @@
         var word = nav.querySelector('.nav-word');
         function update() {
             var y = window.innerHeight * 0.35, act = -1;
-            secs.forEach(function (sec, i) { if (sec && sec.getBoundingClientRect().top <= y) act = i; });
+            var lastTop = null; secs.forEach(function (sec, i) { if (!sec) return; var t = sec.getBoundingClientRect().top; if (t <= y && (lastTop === null || Math.abs(t - lastTop) > 2)) { act = i; lastTop = t; } });
             links.forEach(function (a, i) { if (i === act) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
             cur.textContent = act < 0 ? word.textContent : links[act].textContent;
         }
