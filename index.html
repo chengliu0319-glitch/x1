@@ -1124,6 +1124,22 @@ section:not(.hero) .btn-secondary{border-radius:0 !important}
 @media (min-width:700px){.ask-grid,.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-row{display:grid;grid-template-columns:240px minmax(0,1fr);gap:1.75rem;align-items:start}.about-row img{margin:0}}
 @media (min-width:1024px){.ask-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tool-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.about-row{max-width:1000px;margin:0 auto}.about .section-title,.about .section-subtitle,.stats{max-width:1000px}
  #global .sec-text,#taiwan .sec-text,#estate .sec-text{flex:none!important}.sec-btns{margin-top:auto;padding-top:1.75rem}}
+/* 手機、平板首屏:照片縮小放在名字右邊,不用滑就看得到介紹和按鈕 */
+@media (max-width:1023px){
+ .hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,44%);grid-template-rows:1fr auto auto 1fr;column-gap:.75rem;padding:4.25rem 0 1.5rem!important}
+ .brand-kicker{grid-column:1;grid-row:1;align-self:end;padding:0 0 0 1.25rem!important;margin:0 0 .6rem!important;font-size:.66rem!important;letter-spacing:.18em!important;gap:.5rem;white-space:nowrap}
+ .brand-kicker::before{width:14px}
+ .hero-photo{grid-column:2;grid-row:1/5;margin:0!important}
+ .hero-photo::after{top:8px;bottom:8px;left:8px}
+ .hero-name{grid-column:1;grid-row:2;margin:0!important;padding:0 0 0 1.25rem!important;font-size:2.3rem!important;letter-spacing:.1em!important;white-space:nowrap}
+ .hero-role{grid-column:1;grid-row:3;margin:.5rem 0 0!important;padding:0 0 0 1.25rem!important;font-size:.62rem!important;letter-spacing:.1em!important;line-height:1.7!important}
+ .hero-slogan{grid-column:1/-1;grid-row:5;max-width:none!important;margin:1.1rem 1.25rem 0!important;padding:0!important;font-size:.95rem!important;line-height:1.75!important;letter-spacing:0!important}
+ .hero .btn{white-space:nowrap}
+ .hero-cta{grid-column:1/-1;grid-row:6;margin-top:1.1rem;padding:0 1.25rem!important;flex-wrap:nowrap}
+ .hero .btn{padding:.8rem 1.25rem!important;letter-spacing:.06em!important;font-size:.9rem!important}
+}
+@media (max-width:389px){html:not([lang^=zh]) .hero-slogan{font-size:.86rem!important;line-height:1.6!important}html:not([lang^=zh]) .hero .btn{padding:.75rem .9rem!important;font-size:.85rem!important}}
+@media (min-width:700px) and (max-width:1023px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,38%)}.hero-name{font-size:3.2rem!important}.hero-role{font-size:.74rem!important}.brand-kicker{font-size:.78rem!important;letter-spacing:.3em!important}.hero-slogan{font-size:1.05rem!important}}
 </style>
 </head>
 <body>

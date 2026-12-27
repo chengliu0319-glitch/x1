@@ -6,7 +6,7 @@ const LANG = { en: ['en', 'en', 'English'], ja: ['ja', 'ja', '日本語'], ko: [
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), attr = s => esc(s).replace(/"/g, '&quot;');
 const un = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 const zh = { title: un(src.match(/<title>(.*?)<\/title>/)[1]), desc: un(src.match(/name="description" content="([^"]*)/)[1]) };
-for (const m of src.matchAll(/data-i18n="(\w+)"[^>]*>([^<]*)</g)) zh[m[1]] = un(m[2]);
+for (const m of src.matchAll(/<\w+[^<>]* data-i18n="(\w+)"[^<>]*>([^<]*)</g)) zh[m[1]] = un(m[2]);
 for (const m of src.matchAll(/aria-label="([^"]*)" data-i18n-aria="(\w+)"/g)) zh[m[2]] ??= un(m[1]);
 const BASE = 'https://chengliu0319-glitch.github.io/x1/';
 const must = (s, a, b) => { if (!s.includes(a)) throw new Error('首頁裡找不到:' + a); return s.replace(a, () => b); };
@@ -17,7 +17,7 @@ for (const [k, [dir, code, name]] of Object.entries(LANG)) {
     .replace(/<title>.*?<\/title>/, () => `<title>${esc(t.title)}</title>`)
     .replace(/((?:og|twitter):title" content=")[^"]*/g, (_, a) => a + attr(t.title))
     .replace(/((?:"description"|:description") content=")[^"]*/g, (_, a) => a + attr(t.desc))
-    .replace(/(data-i18n="(\w+)"[^>]*>)[^<]*/g, (_, a, id) => a + esc(t[id]))
+    .replace(/(<\w+[^<>]* data-i18n="(\w+)"[^<>]*>)[^<]*/g, (_, a, id) => a + esc(t[id]))
     .replace(/aria-label="[^"]*"( data-i18n-aria="(\w+)")/g, (_, a, id) => `aria-label="${attr(t[id])}"${a}`)
     .replace(/(id="langCurrent">)[^<]*/, (_, a) => a + name)
     .replace(`rel="canonical" href="${BASE}"`, `rel="canonical" href="${BASE}${dir}/"`)
@@ -30,6 +30,9 @@ for (const [k, [dir, code, name]] of Object.entries(LANG)) {
   h = h.replace(/var ZH = \{.*?\};\n/s, () => "var ZH = D['zh-Hant'];\n");
   h = h.replace(/function pick\(\) \{.*?return 'en';\n        \}/s, () => `function pick() {\n            var q = new URLSearchParams(location.search).get('lang');\n            return q && D[q] ? q : '${k}';\n        }`);
   h = must(h, 'setLang(pick(), false);', "setLang(pick(), !new URLSearchParams(location.search).get('lang'));");
+  // 樣式不能被翻譯取代動到
+  const css = x => (x.match(/<style.*?<\/style>/gs) || []).join('');
+  if (css(h) !== css(src)) throw new Error(`${dir} 的樣式和首頁不一致`);
   writeFileSync(`${dir}/index.html`, h);
   console.log(dir, h.length);
 }
