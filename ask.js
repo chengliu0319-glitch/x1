@@ -226,7 +226,7 @@ function answer(raw){
   if(cs.length)ctx={};
   var foreign=has(q,'美金|日圓|日幣|歐元|英鎊|澳幣|台幣換|匯');
   /* 出國題之後的短問句:「那貸款呢」接著同一國 */
-  if(!cs.length&&ctx.c&&q.length<=12&&!has(q,'台灣')&&INTENT.some(function(x){return has(q,x.w);})&&(!top||top.s<4||/^那/.test(q)))cs=[ctx.c];
+  if(!cs.length&&ctx.c&&(q.length<=6||q.length<=14&&has(q,'^那|^有什麼|^哪裡|呢[?？]?$'))&&!has(q,'台灣')&&INTENT.some(function(x){return has(q,x.w);})&&(!top||top.s<4||/^那/.test(q)))cs=[ctx.c];
   if(!cs.length&&!foreign){
     var num=f.any,selling=has(q,'賣|值'),waiting=ctx.sell&&(f.cost||f.years||f.year||f.loan||f.price||f.other);
     if((selling&&f.price)||waiting){
