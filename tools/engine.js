@@ -12,13 +12,13 @@ var R={
   /* start:115、116 年地價稅累進起點地價;th:116 年期房屋稅全國單一自住 1% 的現值門檻;hi:舊制高價住宅總價;
      ex:住家房屋免稅現值(沒寫的用法定 10 萬);other、rent、org:和財政部基準不同的縣市自訂稅率 */
   city:{
-    tpe:{start:43957000,th:3091400,muni:1,hi:6000*W,qa:3500*W},
+    tpe:{start:43957000,th:3091400,muni:1,hi:6000*W,qa:3500*W,ex:109000},
     ntp:{start:7878000,th:2322200,muni:1,hi:4000*W,qa:2500*W,ex:114000},
     tyc:{start:3439000,th:1817100,muni:1,hi:3000*W,qa:2000*W,ex:111000},
-    txg:{start:1741000,th:1526400,muni:1,hi:3000*W,qa:2000*W},
+    txg:{start:1741000,th:1526400,muni:1,hi:3000*W,qa:2000*W,ex:104000},
     tnn:{start:2195000,th:1565000,muni:1,hi:3000*W,qa:2000*W,ex:114000,other:[.026,.038,.042,.048]},
     khh:{start:4032000,th:2151100,muni:1,hi:3000*W,qa:2000*W},
-    hsz:{start:5808000,th:1825500,muni:0,hi:3000*W,qa:2500*W},
+    hsz:{start:5808000,th:1825500,muni:0,hi:3000*W,qa:2500*W,ex:105000},
     hsq:{start:1765000,th:1791500,muni:0,hi:3000*W,qa:2500*W,rent:.016,org:.015},
     oth:{start:0,th:0,muni:0,hi:2200*W,qa:2000*W}
   },
@@ -237,7 +237,7 @@ function transfer(i){
   o.s=o.sht+o.lvS+deed+stamp+reg;
   /* 孩子日後再賣 */
   var exp=Math.min(i.rp*.03,30*W);
-  function nt(cost,yrs,selfY){var t=Math.max(0,i.rp-cost-exp),self=i.rself&&selfY>6;return self?{tax:Math.max(0,t-400*W)*.1,rate:.1,self:1}:{tax:t*hrate(yo(yrs),true),rate:hrate(yo(yrs),true)};}
+  function nt(cost,yrs,selfY){var t=Math.max(0,i.rp-cost-exp),self=i.rself&&selfY>=6;return self?{tax:Math.max(0,t-400*W)*.1,rate:.1,self:1}:{tax:t*hrate(yo(yrs),true),rate:hrate(yo(yrs),true)};}
   o.later=i.rp>0;
   if(o.later){
     /* 受贈時孩子繳的土增稅、契稅等，有單據可以加進成本(申報作業要點第 13 點) */
@@ -247,7 +247,7 @@ function transfer(i){
     else{
       var sh=val>0?i.house/val:0,inc=Math.max(0,i.rp*sh-i.house-exp*sh);
       o.il={tax:inc*i.marg,old:1};
-      if(i.rself&&i.ry>6){var a=nt(val+reg,i.yrs+i.ry,i.ry);if(a.tax<o.il.tax)o.il=a;}
+      if(i.rself&&i.ry>=6){var a=nt(val+reg,i.yrs+i.ry,i.ry);if(a.tax<o.il.tax)o.il=a;}
     }
     o.gT=o.g+o.gl.tax;o.iT=o.i+o.il.tax;o.sT=o.s+o.sl.tax;
   }
