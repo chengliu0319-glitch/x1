@@ -80,6 +80,6 @@ $('clear').onclick=function(){put({sell:iso(new Date()),city:'txg',how:'buy',res
 $('demo').onclick=function(){T.touched={};put(demo);T.run();};
 T.bind(draw,{acts:1,noreset:1,ex:['price','acq','cost','improve','hval','area','den','now','prev','loan','want'],need:['price','acq','cost','area','den','now','prev'],before:function(){var q=parseFloat(new URLSearchParams(location.search).get('price'));if(q>0){$('price').value=q;T.touched.price=1;}}});
 })();</script>
-<script src="../contact.js?v=8"></script><script src="../search.js?v=20261228c" defer></script>
+<script src="../contact.js?v=8"></script><script src="../search.js?v=20261228d" defer></script>
 </body>
 </html>

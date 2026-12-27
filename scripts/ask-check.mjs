@@ -8,7 +8,7 @@ let bad=0;const say=m=>{bad++;console.log(m);};
 const faq=text('global/faq.html');
 for(const t of T){
   if(t.faq&&!faq.includes(t.faq.replace(/\s+/g,'')))say(`常見問題找不到這一題:${t.faq}`);
-  const files=(t.s||[]).map(x=>x[1].replace(/[#?].*$/,'').replace(/^\.\/$/,'index.html')).concat(t.x||[]);
+  const files=(t.s||[]).filter(x=>!/^https?:/.test(x[1])).map(x=>x[1].replace(/[#?].*$/,'').replace(/^\.\/$/,'index.html')).concat(t.x||[]);
   for(const f of files)if(!existsSync(new URL(f,root)))say(`${t.id||t.faq}:沒有這個頁面 ${f}`);
   if(!t.a)continue;
   const src=files.filter(f=>existsSync(new URL(f,root))).map(text).join(' ')+text('tools/strings.js');
