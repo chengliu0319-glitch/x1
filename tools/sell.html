@@ -26,8 +26,8 @@
 <script src="strings.js?v=20261227d"></script>
 <script src="cpi.js?v=12"></script>
 <script src="engine.js?v=12"></script>
-<script src="line.js?v=1"></script>
-<script src="core.js?v=13"></script>
+<script src="line.js?v=2"></script>
+<script src="core.js?v=14"></script>
 <script>(function(){
 var $=function(i){return document.getElementById(i);};
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -79,6 +79,6 @@ $('clear').onclick=function(){put({sell:iso(new Date()),city:'txg',how:'buy',res
 $('demo').onclick=function(){T.touched={};put(demo);T.run();};
 T.bind(draw,{acts:1,noreset:1,ex:['price','acq','cost','improve','hval','area','den','now','prev','loan','want'],need:['price','acq','cost','area','den','now','prev'],before:function(){var q=parseFloat(new URLSearchParams(location.search).get('price'));if(q>0){$('price').value=q;T.touched.price=1;}}});
 })();</script>
-<script src="../contact.js?v=1"></script><script src="../search.js?v=20261227c" defer></script>
+<script src="../contact.js?v=2"></script><script src="../search.js?v=20261227c" defer></script>
 </body>
 </html>

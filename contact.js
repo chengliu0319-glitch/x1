@@ -1,15 +1,49 @@
-/* 按 LINE、電話、Instagram 時,先到 need.html 問大概的需求;那一頁也能直接聯絡。需求頁只有中文,其他語言照舊直接聯絡。 */
+/* 隨時找得到何文正:右下角的「聯絡我」,和每一顆「跟我聯絡」,按下去都打開同一個小視窗,不再跳去首頁。
+   電話、LINE、WhatsApp、Instagram 按了就直接開。「用說的、用勾的」到 need.html(只有中文)。號碼和帳號都在 tools/line.js。 */
 (function(){
-  var me=document.currentScript.src,P=location.pathname,page=P.split('/').pop().replace('.html','');
+  var me=document.currentScript.src,P=location.pathname,page=P.split('/').pop().replace('.html',''),IS_NEED=page==='need';
+  var W={'zh-TW':['聯絡我','想怎麼找我？','先說你的狀況，我看過再回你','用說的','用勾的','直接找我','打電話','關閉'],
+   'zh-CN':['联络我','想怎么找我？','先说你的状况，我看过再回你','用说的','用勾的','直接找我','打电话','关闭'],
+   en:['Contact me','How would you like to reach me?','','','','','Call','Close'],
+   ja:['連絡する','どの方法で連絡しますか？','','','','','電話','閉じる'],
+   ko:['연락하기','어떻게 연락하시겠어요?','','','','','전화','닫기']};
   var TOPIC={sell:'sell',value:'sell',rebuy:'sell',buy:'buy',compare:'buy',transfer:'fam',inherit:'fam',gift:'fam',selfinherit:'fam',estate:'fam',land:'land',reserve:'land',factory:'land',farmhouse:'land'};
+  var css=document.createElement('style');css.textContent='.cm-fab{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:900;display:flex;align-items:center;gap:10px;min-height:56px;padding:5px 20px 5px 6px;border:0;border-radius:30px;background:#14233a;color:#fff;font:700 17px/1.2 "Noto Sans TC",sans-serif;box-shadow:0 4px 16px rgba(20,35,58,.35);cursor:pointer}.cm-fab img{width:46px;height:46px;border-radius:50%;background:#f1ebdf}.cm-home .cm-fab{right:auto;left:14px}'
+   +'.cm{width:min(420px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;margin:auto;padding:20px;border:0;border-radius:12px;background:#fffdf9;color:#2a221c;font:17px/1.6 "Noto Sans TC",sans-serif;box-shadow:0 12px 48px rgba(0,0,0,.35)}.cm::backdrop{background:rgba(20,28,40,.6)}'
+   +'.cm h2{margin:0 0 14px;padding:0;border:0;font:700 22px/1.4 "Noto Serif TC",serif;color:#2a221c}.cm h2::before{content:none}.cm p{margin:0 0 8px;font-size:16px;color:#5d5046}.cm div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}'
+   +'.cm a,.cm button{display:flex;align-items:center;justify-content:center;min-height:56px;padding:6px 10px;border:1px solid #14233a;border-radius:8px;background:#fffdf9;color:#14233a;font:700 18px/1.3 "Noto Sans TC",sans-serif;text-align:center;text-decoration:none;cursor:pointer}.cm .on{background:#14233a;color:#fff}.cm .full{grid-column:1/-1}.cm button{width:100%;min-height:48px;border-color:transparent;font-weight:500;font-size:16px;color:#5d5046}'
+   +'.cm a:focus-visible,.cm button:focus-visible,.cm-fab:focus-visible{outline:3px solid #b98b3a;outline-offset:2px}@media print{.cm-fab{display:none}}';
+  document.head.appendChild(css);
+  function txt(){return W[document.documentElement.lang]||W['zh-TW'];}
+  /* 他正在看哪一頁的哪一段,一起帶過去 */
+  function where(){var h='',a=document.querySelectorAll('main section h2');for(var i=0;i<a.length;i++)if(a[i].getBoundingClientRect().top<innerHeight*.6)h=a[i].textContent.trim();return document.title.split(/[|｜]/)[0].trim()+(h?'，看到「'+h+'」':'');}
+  var d;
+  function link(box,t,href,cls,out){var a=document.createElement('a');a.textContent=t;a.href=href;if(cls)a.className=cls;if(out){a.target='_blank';a.rel='noopener';}box.appendChild(a);return a;}
+  window.contactMe=function(){
+    var w=txt(),from=where();if(d)d.remove();d=document.createElement('dialog');d.className='cm';d.setAttribute('aria-label',w[1]);
+    var h=document.createElement('h2');h.textContent=w[1];d.appendChild(h);
+    if(w[2]&&!IS_NEED){
+      var q=/\/(global|news)\//.test(P)&&!/^(index|compare|tax|faq|guide|)$/.test(page)?'&c='+page:TOPIC[page]?'&t='+TOPIC[page]:'',p=document.createElement('p'),b=document.createElement('div');
+      p.textContent=w[2];d.appendChild(p);
+      [['say',w[3]],['tick',w[4]]].forEach(function(x){link(b,x[1],new URL('need.html?m='+x[0]+q,me).href,'on').addEventListener('click',function(){try{sessionStorage.setItem('need:from',from);}catch(e){}});});
+      d.appendChild(b);var p2=document.createElement('p');p2.textContent=w[5];d.appendChild(p2);
+    }
+    var g=document.createElement('div');link(g,w[6]+' 0970-850-319','tel:+886970850319','full');link(g,'LINE',LINE_ADD,'',1);if(WHATSAPP)link(g,'WhatsApp',waUrl(''),'',1);link(g,'Instagram',IG_URL,WHATSAPP?'full':'',1);d.appendChild(g);
+    var x=document.createElement('button');x.type='button';x.textContent=w[7];x.onclick=function(){d.close();};d.appendChild(x);
+    d.addEventListener('click',function(e){if(e.target===d)d.close();});
+    document.body.appendChild(d);d.showModal();
+  };
   document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href]');
-    if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.closest('.lnmsg')||!/^zh/.test(document.documentElement.lang))return;
-    var h=a.getAttribute('href'),via=/^tel:/.test(h)?'tel':/line\.me\/ti\/p/.test(h)?'line':/instagram\.com\/estate16888/.test(h)?'ig':'';
-    if(!via)return;
-    e.preventDefault();
-    var q='?via='+via;if(/\/(global|news)\//.test(P)&&!/^(index|compare|tax|faq|guide|)$/.test(page))q+='&c='+page;else if(TOPIC[page])q+='&t='+TOPIC[page];
-    try{sessionStorage.setItem('need:from',document.title.split(/[|｜]/)[0].trim());}catch(x){}
-    location.href=new URL('need.html'+q,me).href;
-  });
+    var a=e.target.closest&&e.target.closest('a[href$="#contact"]');
+    if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();e.stopPropagation();contactMe();
+  },true);
+  /* 需求頁自己就是聯絡的地方;有試算結果的頁面,手機底部已經有結果列,按鈕放在結果下面 */
+  function fab(){
+    if(IS_NEED||document.getElementById('acts'))return;
+    var b=document.createElement('button'),i=document.createElement('img'),s=document.createElement('span');b.type='button';b.className='cm-fab';i.src=new URL('images/portrait-small.jpg',me).href;i.alt='';i.width=i.height=46;
+    b.appendChild(i);b.appendChild(s);b.onclick=function(){contactMe();};document.body.appendChild(b);if(document.getElementById('backToTop'))document.body.classList.add('cm-home');
+    function t(){s.textContent=txt()[0];}t();new MutationObserver(t).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fab);else fab();
 })();

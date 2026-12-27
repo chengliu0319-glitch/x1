@@ -65,16 +65,15 @@ function setLang(l,save){var t=D[l]||{};document.querySelectorAll('[data-i18n]')
 var sw=document.getElementById('langSwitch');
 document.querySelectorAll('.lang-menu button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang,true);sw.removeAttribute('open');});});
 document.addEventListener('click',function(e){if(!sw.contains(e.target))sw.removeAttribute('open');});
-/* 卡片裡的問題:按下去帶著那一題到需求頁。需求頁只有中文,其他語言改到首頁的聯絡區 */
+/* 卡片裡的問題:按下去帶著那一題到需求頁。需求頁只有中文,其他語言打開聯絡的小視窗 */
 D.en.ask='Ask me this';D['zh-Hans'].ask='直接问我这题';D.ja.ask='この質問を直接聞く';D.ko.ask='이 질문 바로 물어보기';
-document.querySelectorAll('a.ask').forEach(function(a){a.addEventListener('click',function(){
-  if(!/^zh/.test(document.documentElement.lang)){a.href='./#contact';return;}
-  a.href='need.html?t=fam';
+document.querySelectorAll('a.ask').forEach(function(a){a.addEventListener('click',function(e){
+  if(!/^zh/.test(document.documentElement.lang)){e.preventDefault();contactMe();return;}
   try{sessionStorage.setItem('need:ask',a.firstElementChild.textContent.replace(/[「」]/g,''));sessionStorage.setItem('need:from',document.title.split(/[|｜]/)[0].trim());}catch(e){}
 });});
 setLang(pick(),false);
 })();
 </script>
-<script src="contact.js?v=1"></script><script src="search.js?v=20261227c" defer></script>
+<script src="tools/line.js?v=2"></script><script src="contact.js?v=2"></script><script src="search.js?v=20261227c" defer></script>
 </body>
 </html>
