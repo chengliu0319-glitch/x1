@@ -226,7 +226,7 @@ STR["vi"]={
 "tf_least":" (bây giờ nộp ít nhất)",
 "tf_now":"Phải nộp bây giờ",
 "tf_gt":"Thuế tặng cho (贈與稅)",
-"tf_gt_s":"đã trừ thuế giá trị gia tăng đất, thuế khế ước con nộp và mức miễn thuế",
+"tf_gt_s":"đã trừ thuế giá trị gia tăng đất, thuế khế ước con nộp và mức miễn thuế. Nếu cha mẹ nộp thay, số đó cũng tính là tặng cho",
 "tf_lv":"Thuế giá trị gia tăng đất (土地增值稅)",
 "tf_lv_g":"con nộp, không dùng được thuế suất nhà tự ở",
 "tf_deed":"Thuế khế ước (契稅)",

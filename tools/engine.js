@@ -17,9 +17,9 @@ var R={
     tyc:{start:3439000,th:1817100,muni:1,hi:3000*W,qa:2000*W,ex:111000},
     txg:{start:1741000,th:1526400,muni:1,hi:3000*W,qa:2000*W,ex:104000},
     tnn:{start:2195000,th:1565000,muni:1,hi:3000*W,qa:2000*W,ex:114000,other:[.026,.038,.042,.048]},
-    khh:{start:4032000,th:2151100,muni:1,hi:3000*W,qa:2000*W},
+    khh:{start:4032000,th:2151100,muni:1,hi:3000*W,qa:2000*W,ex:106000},
     hsz:{start:5808000,th:1825500,muni:0,hi:3000*W,qa:2500*W,ex:105000},
-    hsq:{start:1765000,th:1791500,muni:0,hi:3000*W,qa:2500*W,rent:.016,org:.015},
+    hsq:{start:1765000,th:1791500,muni:0,hi:3000*W,qa:2500*W,ex:111000,rent:.016,org:.015},
     oth:{start:0,th:0,muni:0,hi:2200*W,qa:2000*W}
   },
   /* 青安 3.0:基準利率減碼，第 1～3 年、第 4、5、6 年 */

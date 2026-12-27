@@ -62,7 +62,7 @@ eq('免稅',hd({city:'ntp',hval:114000,use:'one'}).ht,0);eq('免稅第4戶',hd({
 const tf=o=>E.transfer(Object.assign({year:'2027',yrs:25,two:false,spouse:true,kids:2,pnew:false,selfl:true,ry:8,rself:false,marg:.12,land:8e6,house:15e5,decl:0,prev:4e6,used:0,other:15e6,sp:18e6,pc:0,rp:2e7,cpi:100},o));
 o=tf({});eq('贈與再賣',o.gl.tax,(2e7-3e5-95e5-o.lvG-o.deed-o.stamp-o.reg)*.2);eq('低於現值',tf({sp:8e6}).low,15e5);eq('年數矛盾',tf({pnew:true}).badYrs?1:0,1,0);eq('年數一致',tf({pnew:true,yrs:8}).badYrs||tf({}).badYrs?1:0,0,0);
 // 各縣市免稅現值:臺北 10.9 萬、臺中 10.4 萬、新竹市 10.5 萬
-[['tpe',109000],['txg',104000],['hsz',105000]].forEach(r=>{eq('免稅現值'+r[0],hd({city:r[0],hval:r[1],use:'self'}).ht,0);eq('超過免稅'+r[0],hd({city:r[0],hval:r[1]+1,use:'self'}).ht,(r[1]+1)*.012);});
+[['tpe',109000],['txg',104000],['hsz',105000],['khh',106000],['hsq',111000]].forEach(r=>{eq('免稅現值'+r[0],hd({city:r[0],hval:r[1],use:'self'}).ht,0);eq('超過免稅'+r[0],hd({city:r[0],hval:r[1]+1,use:'self'}).ht,(r[1]+1)*.012);});
 // 孩子自住剛好填 6 年要給 400 萬免稅
 o=tf({rself:true,ry:6});eq('自住滿6年',o.gl.rate,.1,0);eq('自住5年',tf({rself:true,ry:5}).gl.rate,.35,0);
 // 財政部地方稅手冊:重購土增 450 萬、已繳 50 萬 -> 買 430 萬退 30 萬;買 500 萬全退
@@ -71,6 +71,11 @@ eq('手冊重購430',rb({oldL:45e5,ltax:5e5,newL:43e5}).l,3e5);eq('手冊重購5
 eq('國稅局重購',rb({oldP:2e7,newP:15e6,htax:2e5}).h,15e4);
 // 不動產補習班受贈例:調整後成本 750 萬、費用 35 萬、漲價 100 萬、賣 1500 萬自住 -> 18.5 萬
 o=sl({selfH:true,cost:75e5,improve:35e4,lman:true,minc:1e6,mtax:0,agent:0,esc:0,scr:0});eq('受贈自住例',o.at(15e6).ht,185000);
+// 地方稅節稅手冊 2026 年 1 月版:遺產範例一(拋棄、不拋棄)、五、七;贈與範例七、八
+const e6=o=>es(Object.assign({year:'2026',kids:4},o)).tax;
+eq('手冊遺產一拋棄',e6({spouse:false,kids:1,land:44e6,house:8e5,cash:303e5}),6164000);eq('手冊遺產一',e6({disabled:1,land:44e6,house:8e5,cash:303e5}),4569000);
+eq('手冊遺產五',e6({land:8e7,house:2e7,cash:1e7,stock:16e6}),12717500);eq('手冊遺產五之二',e6({land:4e7,stock:8e6,cash:2e6}),2752000);eq('手冊遺產七',e6({kids:2,land:5e6,house:8e5,cash:5e5}),0);
+eq('手冊贈與七',E.giftTax(58e5-105e4-244e4),231000);eq('手冊贈與八',E.giftTax(5e6-35e4-244e4),221000);
 // 級距剛好滿
 eq('土增剛好1倍',E.lvit(100,100,20).tax,20,.001);eq('土增剛好2倍',E.lvit(200,100,20).tax,50,.001);eq('贈與剛好第1級',E.giftTax(2811e4),2811e3);eq('遺產剛好第2級',E.estateTax(11242e4,2027),5621e3+5621e4*.15);
 eq('5年整',sl({acq:'2021-12-27'}).rate,.35,0);eq('5年+1',sl({acq:'2021-12-26'}).rate,.2,0);eq('10年整',sl({acq:'2016-12-27'}).rate,.2,0);
