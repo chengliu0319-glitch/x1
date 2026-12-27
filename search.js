@@ -51,7 +51,7 @@
   /* 「說法 說法 | 網站上的用字」:左邊任何一個說法出現,就去找右邊的字(左邊的中文字本身也會找) */
   var SYN = [
     '賣房子 賣房 賣屋 售屋 出售 賣掉 sell selling 売却 매도 | 賣房',
-    '買房子 買房 買屋 購屋 置產 buy buying property house home 購入 매수 부동산 | 買房 購屋',
+    '買房子 買房 買屋 購屋 置產 buy buying 購入 매수 부동산 | 買房 購屋',
     '實拿 拿到多少 剩多少 | 實際拿到 實拿 賣房稅費試算',
     '稅金 稅費 繳稅 報稅 課稅 稅法 稅 tax taxes 税金 세금 | 稅',
     '費用 花費 花多少 多少錢 要花多少 手續費 cost costs fee fees 費用 비용 | 費用 總花費 要付哪些錢',
@@ -73,7 +73,7 @@
     '重購 換屋 換房 退稅 | 重購退稅',
     '房屋稅 地價稅 每年繳 | 房屋稅 地價稅',
     '地號 公告現值 使用分區 謄本 地籍 | 查地號 公告現值 使用分區',
-    '實價登錄 成交價 行情 房價 price prices | 成交價 實價登錄',
+    '實價登錄 成交價 行情 房價 price prices | 成交價 實價登錄 不動產交易實價查詢',
     '匯款 匯錢 匯出去 外匯 remittance 送金 송금 | 匯出去 匯款',
     '陷阱 詐騙 被騙 風險 小心 注意 scam risk 詐欺 사기 | 陷阱 注意 避開',
     '新聞 最新消息 時事 news ニュース 뉴스 | 購屋新聞',
@@ -87,7 +87,7 @@
     '房仲 仲介 仲介費 agent 仲介 중개 | 仲介'
   ];
   var TW = '台灣 臺灣 國內 taiwan 台湾 대만', ABROAD = '海外 國外 各國 外國 overseas abroad foreign 海外 해외';
-  var STOP = '我想要知道 我想知道 我想問 請問一下 想了解 想知道 怎麼計算 怎麼算 怎麼辦 怎麼做 怎麼樣 可不可以 能不能 是不是 有沒有 會不會 要不要 可以嗎 要多少 多少 什麼 甚麼 怎麼 怎樣 如何 哪裡 哪些 哪個 哪一 請問 我想 想要 想看 想找 想問 查詢 查找 搜尋 可以 需要 應該 必須 關於 有關 相關 資訊 資料 規定 問題 一下 時候 要繳 要付 要準備 準備 我要 我們 你們 你 我 他 嗎 呢 吧 啊 的 了 要 會 能 想 看 查 找 繳 付 在 去 到 跟 和 與 及 或 是 有 嘛 the a an in of to for how what is are do does i my and or can with on about much want'.split(' ');
+  var STOP = '我想要知道 我想知道 我想問 請問一下 想了解 想知道 怎麼計算 怎麼算 怎麼辦 怎麼做 怎麼樣 可不可以 能不能 是不是 有沒有 會不會 要不要 可以嗎 要多少 多少 什麼 甚麼 怎麼 怎樣 如何 哪裡 哪些 哪個 哪一 請問 我想 想要 想看 想找 想問 查詢 查找 搜尋 可以 需要 應該 必須 關於 有關 相關 資訊 資料 規定 問題 一下 時候 要繳 要付 要準備 準備 我要 我們 你們 你 我 他 嗎 呢 吧 啊 的 了 要 會 能 想 看 查 找 繳 付 在 去 到 跟 和 與 及 或 是 有 嘛 the a an in of to for how what is are do does i my and or can with on about much want house home property'.split(' ');
   var CJK = /[㐀-鿿぀-ヿ가-힯]/;
   function words(s) { return s.trim().split(/\s+/).map(function (w) { return norm(w.replace(/_/g, ' ')); }); }
   var LEX = [];
@@ -128,11 +128,11 @@
   var SKIP = 'script,style,noscript,template,.related,details.src,.mapdata,.lang-switch,.section-title,.crumbs,.bar';
   function clean(s) { return s.replace(/\s+/g, ' ').trim(); }
   function label(h) {
-    if (h.matches('.qa summary')) { var c = h.cloneNode(true), n = c.querySelector('.n'); if (n) n.remove(); return clean(c.textContent); }
-    return clean(h.textContent);
+    if (h.matches('.qa summary')) { var c = h.cloneNode(true), n = c.querySelector('.n'); if (n) n.remove(); return clean(c.textContent); } /* 去掉題號 */
+    return clean(h.textContent).replace(/\s*\d+ 項$/, '');
   }
   function heads(root) {
-    return Array.prototype.filter.call(root.querySelectorAll(HEAD), function (h) { return !h.closest('.related,details.src,.lang-switch,.site-nav,.ss') && !h.classList.contains('section-title') && clean(h.textContent); });
+    return Array.prototype.filter.call(root.querySelectorAll(HEAD), function (h) { return !h.closest('.related,details.src,.lang-switch,.site-nav,.ss') && !h.matches('.section-title,.hero-role') && clean(h.textContent); });
   }
   /* 跳轉用的記號:有翻譯代號的用代號(換語言也找得到),沒有的用小標文字;同名的加上第幾個 */
   function key(h) { var d = h.hasAttribute('data-i18n') ? h : h.querySelector('[data-i18n]'); return d ? 'k:' + d.getAttribute('data-i18n') : label(h); }
@@ -191,6 +191,12 @@
     while ((i = s.indexOf(w, i + 1)) >= 0) { if (!en || !(/[a-z0-9]/.test(s[i - 1] || '') || /[a-z0-9]/.test(s[i + w.length] || ''))) n++; }
     return n;
   }
+  /* 小標和輸入的句子最長連續相同的字數:越像原句,越往前排 */
+  function common(a, b) {
+    var best = 0;
+    for (var i = 0; i < b.length - best; i++) while (i + best < b.length && b[i] !== ' ' && a.indexOf(b.substr(i, best + 1)) >= 0) best++;
+    return best;
+  }
   function find(q) {
     var p = parse(q), terms = p.terms, N = DATA.length;
     /* 整個詞找不到時,拆成兩個字一組再找 */
@@ -231,11 +237,13 @@
         var tw = e.kind === 'tools' || e.kind === 'tax' || e.kind === 'estate' || e.path === 'news/' || e.go === 'taiwan';
         if (p.tw) { if (tw) s *= 2; else if (e.kind !== 'home') s *= .4; }
         else if (p.ab) { if (e.kind === 'global') s *= e.ct ? 1.2 : 2; else s *= .5; if (!terms.length && e.r === 1) s *= 4; }
-        else if (tw) s *= 1.5; else if (e.ct) s *= .75;
+        else if (tw) s *= 1.5; else if (e.ct) s *= .4;
         if (p.tw && !terms.length && e.r === 1) s *= 3;
       }
       if (e.kind === 'news' && !terms.some(function (t) { return t.alt.indexOf(norm('購屋新聞')) >= 0; })) s *= .45;
-      if (e.r === 1) s *= 1.35; else if (e.r === 4) s *= .9;
+      s *= 1 + 2 * Math.pow(common(e.nh, p.raw) / Math.max(4, p.raw.length), 2);
+      if (e.r === 1) s *= 1.15; else if (e.r === 4) s *= .75;
+      if (e.path === 'tools/' && e.r > 1) s *= .4;
       res.push({ e: e, s: s, cover: terms.length ? m / terms.length : 1 });
     });
     res.sort(function (a, b) { return b.s - a.s; });
@@ -317,6 +325,7 @@
   }
 
   /* ---------- 跳到指定的小標 ---------- */
+  var again = [];
   function land() {
     var m = location.hash.match(/^#go=(.+)$/); if (!m) return;
     var k; try { k = decodeURIComponent(m[1]); } catch (e) { return; }
@@ -324,13 +333,16 @@
     var all = heads(document.querySelector('main') || document.body).filter(function (h) { return key(h) === k; }), h = all[n - 1] || all[0]; if (!h) return;
     for (var d = h.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
     if (h.matches('.faq-question') && h.getAttribute('aria-expanded') === 'false') h.click();
-    var bar = document.querySelector('.bar'), top = IS_HOME ? 72 : (bar ? bar.offsetHeight : 0) + 16;
+    var bar = document.querySelector('nav.bar'), top = IS_HOME ? 72 : (bar ? bar.offsetHeight : 0) + 16;
     var box = h.matches('.list li>b,.key>b,.zone>h4') ? h.parentElement : h;
+    /* 試算頁有些欄位要選了才出現:還沒出現時,跳到它外面那一塊 */
+    while (!box.getClientRects().length && box.parentElement) box = box.parentElement;
     function go() { window.scrollTo({ top: Math.max(0, box.getBoundingClientRect().top + window.pageYOffset - top), behavior: 'auto' }); }
     /* 字型、地圖載入後版面會動,使用者還沒自己捲動前再對準一次 */
     var moved = false; ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (v) { window.addEventListener(v, function () { moved = true; }, { passive: true, once: true }); });
     document.documentElement.style.scrollBehavior = 'auto'; go();
-    [150, 600, 1400].forEach(function (ms) { setTimeout(function () { if (!moved) go(); if (ms === 1400) document.documentElement.style.scrollBehavior = ''; }, ms); });
+    again.forEach(clearTimeout);
+    again = [150, 600, 1400].map(function (ms) { return setTimeout(function () { if (!moved) go(); if (ms === 1400) document.documentElement.style.scrollBehavior = ''; }, ms); });
     box.classList.remove('ss-hit'); void box.offsetWidth; box.classList.add('ss-hit');
   }
 
@@ -350,8 +362,8 @@
     '.ss-tools{display:flex;align-items:center;gap:8px}' +
     '.app-container .ss-home{padding-top:2.75rem!important;padding-bottom:2.75rem!important}.ss-home .ss{max-width:820px;margin:0 auto}.ss-home h2{font-size:1.75rem;color:#2a221c}' +
     '.ss-fix{position:fixed;top:12px;z-index:1001;width:44px;padding:0;border-radius:0;background:rgba(12,24,40,.82);border:1px solid rgba(194,164,110,.38);color:#c2a46e}.ss-fix span{display:none}' +
-    '@media(max-width:480px){.top .ss-open{width:44px;padding:0}.top .ss-open span{display:none}.top .ss-tools{gap:6px}}' +
-    '.ss-hit{animation:ss-hit 2.6s ease-out}@keyframes ss-hit{0%,45%{box-shadow:0 0 0 6px rgba(243,223,184,.95);background-color:#f3dfb8}100%{box-shadow:0 0 0 6px rgba(243,223,184,0)}}' +
+    '@media(max-width:480px){.top .ss-open{width:44px;padding:0}.top .ss-open span{display:none}.top .ss-tools,.top .right{gap:6px!important}.top .home{white-space:nowrap}.top .back,.top .lang-switch summary{padding:0 10px!important;white-space:nowrap}}' +
+    '.ss-hit{animation:ss-hit 3s ease-out}@keyframes ss-hit{0%,60%{outline:3px solid #b9853c;outline-offset:5px}100%{outline:3px solid rgba(185,133,60,0);outline-offset:5px}}' +
     '@media print{.ss-open,.ss-home{display:none!important}}';
   document.head.appendChild(mk('style', '', CSS));
 
