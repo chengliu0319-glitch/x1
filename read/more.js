@@ -8,7 +8,7 @@ var LIST=[
   {"slug": "sell-net", "topic": "tw", "title": "賣 1,600 萬，為什麼只拿回 775 萬", "hook": "成交價和拿回來的錢是兩個數字。先算後面那個，再談要賣多少。", "min": 3},
   {"slug": "overseas-exit", "topic": "global", "title": "在國外買房之前，先想好以後賣給誰", "hook": "買的時候每個人都歡迎你。轉手那天，買方是誰、稅先扣多少、錢怎麼回來，才是難的地方。", "min": 3},
   {"slug": "farmland", "topic": "land", "title": "便宜的農地，便宜在哪裡", "hook": "同一塊農地，賣給自然人可以不用繳稅，換個買方就要繳四十幾萬。買之前先看懂它的脾氣。", "min": 3},
-  {"slug": "how-i-think", "topic": "me", "title": "找我之前，先看我怎麼想", "hook": "客人坐下來，我會先問什麼、什麼時候會叫他先不要買、遇到我不懂的事怎麼辦。", "min": 4}
+  {"slug": "interview", "topic": "me", "title": "訪談紀錄", "hook": "你會更懂我。客人常問我的 9 題，先看一句，想聽完再點開。", "min": 4}
 ];
 var me=document.currentScript.src,P=location.pathname,page=P.split('/').pop().replace('.html',''),inRead=/\/read\//.test(P);
 var T={estate:'fam',transfer:'fam',inherit:'fam',gift:'fam',selfinherit:'fam',land:'land',reserve:'land',factory:'land',farmhouse:'land',landtax:'land'};
