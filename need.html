@@ -39,13 +39,17 @@
 .ways{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;max-width:420px}
 .ways button{min-height:54px;border:1px solid var(--acc);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:18px;font-weight:700;cursor:pointer}
 .ways button[aria-pressed=true]{background:var(--acc);color:#fbf7f0}
-.direct{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-top:10px;font-size:16px}
-.direct a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--acc);text-underline-offset:3px}
+.direct{margin-top:12px;max-width:420px;font-size:16px}
+.direct summary{display:flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer;list-style:none}
+.direct summary::-webkit-details-marker{display:none}
+.direct summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.direct[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.direct div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.direct a{display:flex;align-items:center;justify-content:center;min-height:50px;border:1px solid var(--acc);border-radius:8px;background:#fffdf9;font-weight:700;text-decoration:none}
 .mic{display:flex;align-items:center;justify-content:center;width:100%;min-height:72px;border:0;border-radius:8px;background:var(--acc);color:#fbf7f0;font:inherit;font-size:20px;font-weight:700;cursor:pointer}
 .mic.on{background:#8a2f2f}
 .mst{min-height:1.8em;margin:10px 0 0;font-size:16px}
 .points{margin:0 0 20px 1.2em}
-.direct a[hidden]{display:none}
 section.hero{padding-bottom:1.75rem}section.hero+section{padding-top:1.75rem}
 .clear{border:0;background:none;font:inherit;font-size:15px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;min-height:44px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.pbar i{transition:none}}
@@ -55,7 +59,7 @@ section.hero{padding-bottom:1.75rem}section.hero+section{padding-top:1.75rem}
 <header class="top"><a class="home" href="./">何文正</a><a class="back" href="./">← 回首頁</a></header>
 <nav class="crumbs" aria-label="目前位置"><a href="./">首頁</a><span class="sep">›</span><span aria-current="page">說說你的需求</span></nav>
 <main id="main">
-<section class="hero"><h1>先說說你的狀況</h1><p class="lead">想找什麼、遇到什麼問題，說個大概就好。用勾的、用說的都可以，我看過再回你。</p><div class="ways" id="ways" role="group" aria-label="選一種方式"><button type="button" data-m="tick" aria-pressed="true">用勾的</button><button type="button" data-m="say" aria-pressed="false">用說的</button></div><div class="direct" id="direct"><span>不想填，</span><a href="https://line.me/ti/p/~cheng850319" target="_blank" rel="noopener" data-via="line">直接用 LINE 找我</a><a href="tel:+886970850319" data-via="tel">直接打 0970-850-319</a><a href="https://www.instagram.com/estate16888" target="_blank" rel="noopener" data-via="ig">直接開 Instagram</a></div></section>
+<section class="hero"><h1>先說說你的狀況</h1><p class="lead">想找什麼、遇到什麼問題，說個大概就好。用勾的、用說的都可以，我看過再回你。</p><div class="ways" id="ways" role="group" aria-label="選一種方式"><button type="button" data-m="tick" aria-pressed="true">用勾的</button><button type="button" data-m="say" aria-pressed="false">用說的</button></div><details class="direct" id="direct"><summary>手受傷沒辦法填？按這裡直接找我</summary><p>那就別打字了，選一個順手的。</p><div><a href="tel:+886970850319">打電話</a><a href="https://line.me/ti/p/~cheng850319" target="_blank" rel="noopener">LINE</a><a href="https://www.instagram.com/estate16888" target="_blank" rel="noopener">Instagram</a></div></details></section>
 <section><div class="need" id="need"><noscript>這張表要開啟 JavaScript 才能填，也可以用上面的方式直接找我。</noscript></div></section>
 <section class="related"><h2>你可能也想看</h2><div class="rgrid"><a class="rcard" href="tools/buy.html"><b>買房總花費與房貸</b><span>自備款、稅和費用總共要準備多少，每個月房貸繳多少。</span></a><a class="rcard" href="global/compare.html"><b>12 國比較</b><span>勾你在意的條件，看哪幾國買得到。</span></a></div></section>
 </main>
@@ -187,6 +191,12 @@ function talk(){
   var st=el('p','mst'),f=el('textarea');st.setAttribute('role','status');f.id='q-say';f.maxLength=600;f.setAttribute('aria-label','你說的內容');f.placeholder='你說的話會出現在這裡，也可以直接打字';f.value=A.prob||'';
   function keep(){if(f.value.trim())A.prob=f.value;else delete A.prob;save();}
   function keyboard(x){st.textContent=x+'點下面的空白框，再按手機鍵盤上的麥克風，一樣可以用說的。';}
+  /* 麥克風被擋:iPhone 要看是「聽寫」沒開,還是這個網站沒有拿到麥克風 */
+  function blocked(why){
+    var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+    if(!ios){keyboard('麥克風沒有開。');return;}
+    st.textContent=why==='service-not-allowed'?'iPhone 的「聽寫」可能沒開。到「設定」→「一般」→「鍵盤」，打開「啟用聽寫」，回來再按一次。':'這個網站還不能用麥克風。重新整理這一頁再按一次，跳出詢問時選「允許」。還是不行，到「設定」→「一般」→「鍵盤」，看「啟用聽寫」有沒有打開。';
+  }
   f.oninput=keep;
   if(ok){var b=btn('按一下，開始說','mic',function(){
       if(rec){rec.stop();return;}
@@ -195,7 +205,7 @@ function talk(){
       function done(){clearTimeout(w);if(rec===r)rec=null;b.textContent=f.value.trim()?'接著說':'按一下，開始說';b.classList.remove('on');}
       r.lang='zh-TW';r.interimResults=true;r.continuous=false;r.onstart=function(){quiet(12000);};
       r.onresult=function(e){if(rec!==r)return;got=true;var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;f.value=(base+t).slice(0,600);keep();};
-      r.onerror=function(e){if(rec!==r)return;done();if(/not-allowed|service-not-allowed/.test(e.error))keyboard('麥克風沒有開。');else if(e.error!=='aborted')keyboard('這次沒有聽到。');};
+      r.onerror=function(e){if(rec!==r)return;done();if(/not-allowed/.test(e.error))blocked(e.error);else if(e.error!=='aborted')keyboard('這次沒有聽到。');};
       r.onend=function(){if(rec!==r)return;done();if(got)st.textContent='聽到了。看一下有沒有聽錯，字可以直接改。還有要補的，再按一次接著說。';else keyboard('這次沒有聽到。');};
       try{r.start();b.textContent='我在聽，說完按這裡';b.classList.add('on');st.textContent='停下來一會兒會自動結束，再按就能接著說。';quiet(30000);}catch(e){done();keyboard('這支手機打不開語音。');}
     });box.appendChild(b);}
@@ -238,8 +248,6 @@ var c=U.get('c'),t=C[c]?'buy':U.get('t'),h0=JSON.stringify(A);
 if(TOP[t])A.topic=TOP[t];
 if(C[c]){if(!A.where||A.where==='還沒決定')A.where='國外';else if(A.where==='台灣')A.where='台灣和國外都看';if(!has('country',C[c]))A.country=[].concat(A.country||[]).filter(function(x){return x!=='還沒想好';}).concat(C[c]);}
 if(JSON.stringify(A)!==h0)step=0;
-/* 從 LINE、電話或 IG 按進來的,只留那一個直接聯絡的按鈕 */
-if(/^(line|tel|ig)$/.test(VIA))document.querySelectorAll('#direct a').forEach(function(a){a.hidden=a.dataset.via!==VIA;});
 draw();
 })();</script>
 <script src="search.js?v=20261227c" defer></script>
