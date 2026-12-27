@@ -1,0 +1,8 @@
+/* 台灣購屋新聞:分頁與新聞頁的文字(五語) */
+(function(){var S={
+"zh-Hant":{"tab_tools":"稅費試算","tab_news":"台灣購屋新聞","news_title":"台灣購屋新聞","news_lead":"跟買房、房貸、稅有關的台灣新聞，我每週整理一次。\n每則都附原文連結，想知道對你有什麼影響，直接問我。","news_upd":"每週更新一次｜最近更新：","news_lnote":"","news_src":"原文","news_foot":"新聞重點是我從原文整理的，內容以原文為準。"},
+"zh-Hans":{"tab_tools":"税费试算","tab_news":"台湾购屋新闻","news_title":"台湾购屋新闻","news_lead":"跟买房、房贷、税有关的台湾新闻，我每周整理一次。\n每则都附原文链接，想知道对你有什么影响，直接问我。","news_upd":"每周更新一次｜最近更新：","news_lnote":"新闻内容以繁体中文显示，出处都是台湾的媒体和政府网站。","news_src":"原文","news_foot":"新闻重点是我从原文整理的，内容以原文为准。"},
+"en":{"tab_tools":"Tax calculators","tab_news":"Taiwan housing news","news_title":"Taiwan housing news","news_lead":"Taiwan news on buying property, mortgages and tax, rounded up once a week.\nEach item links to the original. Ask me what it means for you.","news_upd":"Updated weekly | Last update: ","news_lnote":"The news items below are in Traditional Chinese, from Taiwanese media and government sources.","news_src":"Source","news_foot":"Summaries are mine; the original article is what counts."},
+"ja":{"tab_tools":"税金・費用の試算","tab_news":"台湾の住宅ニュース","news_title":"台湾の住宅ニュース","news_lead":"台湾の住宅購入・住宅ローン・税金に関するニュースを、毎週まとめています。\n各ニュースに元記事のリンクがあります。ご自身への影響はお気軽にご相談ください。","news_upd":"毎週更新｜最終更新：","news_lnote":"ニュース本文は繁体字中国語です。出典は台湾のメディアと政府サイトです。","news_src":"出典","news_foot":"要点は元記事から私がまとめたものです。正確な内容は元記事をご確認ください。"},
+"ko":{"tab_tools":"세금·비용 계산","tab_news":"대만 주택 뉴스","news_title":"대만 주택 뉴스","news_lead":"대만의 주택 구입, 주택담보대출, 세금 관련 뉴스를 매주 정리합니다.\n각 뉴스에 원문 링크가 있습니다. 어떤 영향이 있는지 편하게 물어보세요.","news_upd":"매주 업데이트 | 최근 업데이트: ","news_lnote":"뉴스 내용은 번체 중국어이며, 출처는 대만 언론과 정부 사이트입니다.","news_src":"출처","news_foot":"요점은 원문을 바탕으로 제가 정리한 것이며, 정확한 내용은 원문을 기준으로 합니다."}
+};for(var l in S){STR[l]=STR[l]||{};for(var k in S[l])STR[l][k]=S[l][k];}})();

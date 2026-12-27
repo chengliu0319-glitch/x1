@@ -1,0 +1,16 @@
+/* 台灣購屋新聞:分頁切換和新聞列表 */
+.subtabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.subtabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:4px;border:1px solid rgba(107,74,48,.25);background:rgba(251,247,240,.92);color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}
+.subtabs a[aria-current="page"]{background:var(--deep);border-color:var(--deep);color:#fbf7f0}
+.subtabs a:not([aria-current]):hover{border-color:var(--wine);color:var(--wine)}
+.nupd{margin-top:12px;font-size:14px;color:var(--ink2)}
+.nlnote{margin-top:6px;font-size:14px;color:var(--ink2)}
+html[lang="zh-TW"] .nlnote{display:none}
+.nlist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.nitem{background:var(--glass);border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh);padding:16px 20px}
+.nmeta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;color:var(--ink2)}
+.nmeta .ncat{color:var(--wine);font-weight:600;letter-spacing:.06em}
+.nitem p{margin:6px 0 0;font-size:16px;line-height:1.75;color:var(--ink)}
+.nitem .nsrc{display:inline-block;margin-top:6px;font-size:14px;color:var(--acc)}
+.nitem .nsrc a{color:inherit}
+@media(min-width:1024px){.nlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
