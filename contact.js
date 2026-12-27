@@ -12,7 +12,9 @@
    +'.cm{width:min(420px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;margin:auto;padding:20px;border:0;border-radius:12px;background:#fffdf9;color:#2a221c;font:17px/1.6 "Noto Sans TC",sans-serif;box-shadow:0 12px 48px rgba(0,0,0,.35)}.cm::backdrop{background:rgba(20,28,40,.6)}'
    +'.cm h2{margin:0 0 14px;padding:0;border:0;font:700 22px/1.4 "Noto Serif TC",serif;color:#2a221c}.cm h2::before{content:none}.cm p{margin:0 0 8px;font-size:16px;color:#5d5046}.cm div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}'
    +'.cm a,.cm button{display:flex;align-items:center;justify-content:center;min-height:56px;padding:6px 10px;border:1px solid #14233a;border-radius:8px;background:#fffdf9;color:#14233a;font:700 18px/1.3 "Noto Sans TC",sans-serif;text-align:center;text-decoration:none;cursor:pointer}.cm .on{background:#14233a;color:#fff}.cm .full{grid-column:1/-1}.cm button{width:100%;min-height:48px;border-color:transparent;font-weight:500;font-size:16px;color:#5d5046}'
-   +'.cm a:focus-visible,.cm button:focus-visible,.cm-fab:focus-visible{outline:3px solid #b98b3a;outline-offset:2px}@media print{.cm-fab{display:none}}';
+   +'.cm a:focus-visible,.cm button:focus-visible,.cm-fab:focus-visible{outline:3px solid #b98b3a;outline-offset:2px}@media print{.cm-fab{display:none}}'
+   /* 試算頁手機底部的結果列:跟「聯絡我」排成同一排,名稱在上、金額在下 */
+   +'@media(max-width:1023px){.cm-pad .mini{right:calc(var(--cm-w,118px) + 22px);bottom:calc(14px + env(safe-area-inset-bottom,0px));flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:6px 14px;font-size:13px}.cm-pad .mini b{font-size:19px;line-height:1.25}}@media(max-width:359px){.mini~.cm-fab img,.cm-fab:has(~.mini) img{display:none}.mini~.cm-fab,.cm-fab:has(~.mini){padding-left:16px}}';
   document.head.appendChild(css);
   function txt(){return W[document.documentElement.lang]||W['zh-TW'];}
   /* 他正在看哪一頁的哪一段,一起帶過去 */
@@ -38,12 +40,11 @@
     if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;
     e.preventDefault();e.stopPropagation();contactMe();
   },true);
-  /* 需求頁自己就是聯絡的地方;有試算結果的頁面,手機底部已經有結果列,按鈕放在結果下面 */
+  /* 每一頁都要有,不設例外;scripts/contact-check.mjs 會檢查有沒有頁面漏載入 */
   function fab(){
-    if(IS_NEED||document.getElementById('acts'))return;
     var b=document.createElement('button'),i=document.createElement('img'),s=document.createElement('span');b.type='button';b.className='cm-fab';i.src=new URL('images/portrait-small.jpg',me).href;i.alt='';i.width=i.height=40;
     b.appendChild(i);b.appendChild(s);b.onclick=function(){contactMe();};document.body.appendChild(b);document.body.classList.add('cm-pad');if(document.getElementById('backToTop'))document.body.classList.add('cm-home');
-    function t(){s.textContent=txt()[0];}t();new MutationObserver(t).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    function t(){s.textContent=txt()[0];document.body.style.setProperty('--cm-w',b.offsetWidth+'px');}t();addEventListener('load',t);addEventListener('resize',t);new MutationObserver(t).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   }
   function start(){fab();if(location.hash==='#contact')contactMe();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
