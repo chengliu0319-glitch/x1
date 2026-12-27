@@ -264,3 +264,7 @@ details.lawmore .in p{line-height:1.8;margin:6px 0}
 .me .way{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px}
 .me .way a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--acc);text-underline-offset:3px}
 @media print{.me .way a{text-decoration:none}}
+/* 背後的團隊 */
+.me .team{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:16px;color:var(--ink2)}
+.team .note-box{padding:16px 18px}.team .note-box p+p{margin-top:8px}
+.team.solo{margin:24px 0;padding:12px 16px;border-left:3px solid var(--wine);font-size:16px;line-height:1.75;color:var(--ink2)}

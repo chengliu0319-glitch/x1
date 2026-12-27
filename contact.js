@@ -7,7 +7,7 @@
    en:['Contact me','How would you like to reach me?','','','','','Call','Close'],
    ja:['連絡する','どの方法で連絡しますか？','','','','','電話','閉じる'],
    ko:['연락하기','어떻게 연락하시겠어요?','','','','','전화','닫기']};
-  var TOPIC={sell:'sell',value:'sell',rebuy:'sell',buy:'buy',compare:'buy',transfer:'fam',inherit:'fam',gift:'fam',selfinherit:'fam',estate:'fam',land:'land',reserve:'land',factory:'land',farmhouse:'land'};
+  var TOPIC={sell:'sell',value:'sell',rebuy:'sell',buy:'buy',compare:'buy',transfer:'fam',inherit:'fam',gift:'fam',selfinherit:'fam',estate:'fam',land:'land',reserve:'land',factory:'land',farmhouse:'land','house-to-kids':'fam','sell-net':'sell',farmland:'land','overseas-exit':'buy'};
   var css=document.createElement('style');css.textContent='.cm-fab{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:900;display:flex;align-items:center;gap:10px;min-height:56px;padding:5px 20px 5px 6px;border:0;border-radius:30px;background:#14233a;color:#fff;font:700 17px/1.2 "Noto Sans TC",sans-serif;box-shadow:0 4px 16px rgba(20,35,58,.35);cursor:pointer}.cm-fab img{width:46px;height:46px;border-radius:50%;background:#f1ebdf}body.cm-pad{padding-bottom:80px}.cm-home .cm-fab{right:auto;left:14px}'
    +'.cm{width:min(420px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;margin:auto;padding:20px;border:0;border-radius:12px;background:#fffdf9;color:#2a221c;font:17px/1.6 "Noto Sans TC",sans-serif;box-shadow:0 12px 48px rgba(0,0,0,.35)}.cm::backdrop{background:rgba(20,28,40,.6)}'
    +'.cm h2{margin:0 0 14px;padding:0;border:0;font:700 22px/1.4 "Noto Serif TC",serif;color:#2a221c}.cm h2::before{content:none}.cm p{margin:0 0 8px;font-size:16px;color:#5d5046}.cm div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}'
@@ -48,3 +48,5 @@
   function start(){fab();if(location.hash==='#contact')contactMe();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
+/* 每頁最下面的「有空再慢慢看」。從這裡載入,因為要放的頁面都有這支程式;需求頁正在填表,不放 */
+(function(){if(/\/need(\.html)?$/.test(location.pathname))return;var s=document.createElement('script');s.src=new URL('read/more.js?v=1',document.currentScript.src).href;document.body.appendChild(s);})();
