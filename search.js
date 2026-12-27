@@ -360,11 +360,10 @@
     '.ss-dh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.ss-dh h2{margin:0;font-size:1.25rem}.ss-x{min-height:44px;padding:0 12px;border:0;background:transparent;color:#6b4a30;font:inherit;font-size:15px;cursor:pointer}' +
     '.ss-open{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(251,247,240,.92);border:1px solid rgba(107,74,48,.18);color:#6b4a30;font:500 15px "Noto Sans TC",sans-serif;cursor:pointer;flex:none;white-space:nowrap}.ss-open svg{width:18px;height:18px;flex:none}' +
     '.ss-tools{display:flex;align-items:center;gap:8px}' +
-    '.app-container .ss-home{padding-top:2.75rem!important;padding-bottom:2.75rem!important}.ss-home .ss{max-width:820px;margin:0 auto}.ss-home h2{font-size:1.75rem;color:#2a221c}' +
     '.ss-fix{position:fixed;top:12px;z-index:1001;width:44px;padding:0;border-radius:0;background:rgba(12,24,40,.82);border:1px solid rgba(194,164,110,.38);color:#c2a46e}.ss-fix span{display:none}' +
     '@media(max-width:480px){.top .ss-open{width:44px;padding:0}.top .ss-open span{display:none}.top .ss-tools,.top .right{gap:6px!important}.top .home{white-space:nowrap}.top .back,.top .lang-switch summary{padding:0 10px!important;white-space:nowrap}}' +
     '.ss-hit{animation:ss-hit 3s ease-out}@keyframes ss-hit{0%,60%{outline:3px solid #b9853c;outline-offset:5px}100%{outline:3px solid rgba(185,133,60,0);outline-offset:5px}}' +
-    '@media print{.ss-open,.ss-home{display:none!important}}';
+    '@media print{.ss-open{display:none!important}}';
   document.head.appendChild(mk('style', '', CSS));
   /* 給 ask.js(直接問)共用同一套找資料的方法 */
   window.SiteSearch = { norm: norm, load: load, find: function (q) { return find(q); }, url: url, root: ROOT };
@@ -387,9 +386,7 @@
     var t = function () { b.lastChild.textContent = T('b'); b.setAttribute('aria-label', T('b')); }; t(); parts.push(t); return b;
   }
   if (IS_HOME) {
-    var hero = document.getElementById('ask') || document.getElementById('hero'), sec = mk('section', 'ss-home'), box = mk('div', 'ss'), h2 = mk('h2'), sub = mk('p', 'ss-sub'); sec.id = 'search';
-    box.appendChild(h2); box.appendChild(sub); sec.appendChild(box); hero.parentNode.insertBefore(sec, hero.nextSibling);
-    var inline = build(box), tx = function () { h2.textContent = T('t'); sub.textContent = T('s'); inline.text(); }; tx(); parts.push(tx);
+    /* 首頁只放右上角的放大鏡,整塊搜尋框跟「直接問」重複(2026-12-27) */
     var fix = opener(), ls = document.getElementById('langSwitch'), nav = document.querySelector('#siteNav summary'); fix.classList.add('ss-fix'); document.body.appendChild(fix);
     var place = function () { var w = ls.querySelector('summary').offsetWidth; fix.style.right = (12 + w + 8) + 'px'; nav.style.maxWidth = Math.min(window.innerWidth * .46, window.innerWidth - w - 44 - 40) + 'px'; };
     place(); parts.push(place); window.addEventListener('resize', place); window.addEventListener('load', place); if (document.fonts) document.fonts.ready.then(place);
