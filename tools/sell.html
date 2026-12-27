@@ -78,5 +78,6 @@ $('clear').onclick=function(){put({sell:iso(new Date()),city:'txg',how:'buy',res
 $('demo').onclick=function(){put(demo);T.run();};
 T.bind(draw,{acts:1,noreset:1,before:function(){var q=parseFloat(new URLSearchParams(location.search).get('price'));if(q>0)$('price').value=q;}});
 })();</script>
+<script src="../search.js" defer></script>
 </body>
 </html>
