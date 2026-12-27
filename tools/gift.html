@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=cwTeXKai&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../global/style.css?v=luxe2">
-<link rel="stylesheet" href="tools.css?v=10">
+<link rel="stylesheet" href="tools.css?v=12">
 </head>
 <body data-title="gf_title"><a class="skip-link" href="#main"><span data-i18n="skip">跳到主要內容</span></a><div class="page">
 <header class="top"><a class="home" href="../">何文正</a><div class="right"><details class="lang-switch" id="langSwitch"><summary aria-label="Language / 語言"><span id="langCurrent">繁體中文</span></summary><div class="lang-menu"><button type="button" data-lang="zh-Hant" lang="zh-TW">繁體中文</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-Hans" lang="zh-CN">简体中文</button><button type="button" data-lang="ja" lang="ja">日本語</button><button type="button" data-lang="ko" lang="ko">한국어</button></div></details><a class="back" href="./"><span data-i18n="list_back">← 工具列表</span></a></div></header>
@@ -26,14 +26,14 @@
 </main>
 <footer><p><span data-i18n="disc">試算只供參考，實際金額以稅單、地政事務所和個案狀況為準。</span></p><p class="lnote"><span data-i18n="lang_note">稅務和登記的正式用語以中文為準。</span></p><p><a class="btn" href="../#contact"><span data-i18n="contact">跟我聯絡</span></a></p><p class="copy">© 2026 何文正</p></footer>
 </div>
-<script src="strings.js?v=10"></script>
-<script src="core.js?v=10"></script>
+<script src="strings.js?v=12"></script>
+<script src="core.js?v=12"></script>
 <script>
 function calc(){
  var tot=T.w('total'),g=+T.s('givers'),y0=+T.s('start'),used=T.w('used'),wed=T.c('wed')?1000000:0;
  function al(y){return y<=2026?2440000:2730000;}
  var first=Math.max(0,al(y0)-used),rem=tot,y=y0,rows=[],n=0;
- while(rem>0&&n<80){var cap=g*(n===0?first+wed:al(y));if(cap<=0){y++;n++;continue;}var amt=Math.min(rem,cap);rows.push([y,amt]);rem-=amt;y++;n++;}
+ while(rem>0&&n<2000){var cap=g*(n===0?first+wed:al(y));if(cap<=0){y++;n++;continue;}var amt=Math.min(rem,cap);rows.push([y,amt]);rem-=amt;y++;n++;}
  var once=g*T.giftTax(tot/g-(wed?1000000:0)-first);
  var plan='';for(var k=0;k<Math.min(rows.length,6);k++)plan+=T.row(L('gf_row',rows[k][0]),rows[k][1]);
  if(rows.length>6)plan+='<tr><td colspan="2"><span class="sub">'+L('gf_more',rows.length)+'</span></td></tr>';
@@ -41,7 +41,7 @@ function calc(){
  +T.row(L('gf_once'),once)+'<tr class="sum"><td>'+L('gf_saved')+'</td><td>'+T.money(once)+'</td></tr></table>'
  +'<h3 style="margin-top:16px">'+L('gf_plan')+'</h3><table class="rows">'+plan+'</table><p class="msg">'+L('gf_m1')+'</p>';
 }
-T.bind(calc,{acts:1});</script>
+T.bind(calc,{acts:1,ex:['total'],need:['total']});</script>
 <script src="../search.js" defer></script>
 </body>
 </html>
