@@ -201,3 +201,7 @@ section{border-top-color:rgba(42,34,28,.08) !important}
 .tcard .no{color:var(--wine) !important}
 footer{border-top-color:rgba(42,34,28,.1) !important}
 /* ===== 一頁式風格(全站 end) ===== */
+/* ===== 子頁左上何文正放大(2026-12-27):其他照原樣 ===== */
+.top .home{font-size:22px !important;font-weight:600 !important;letter-spacing:.24em !important;text-decoration:none !important}
+@media(min-width:1024px){.top .home{font-size:24px !important}}
+/* ===== 子頁左上何文正放大 end ===== */
