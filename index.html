@@ -1156,6 +1156,21 @@ section:not(.hero) .btn-secondary{border-radius:0 !important}
 @media (max-width:699px){.svc{padding:8px 14px 14px}.svc-head{margin-bottom:4px}.svc ul{gap:7px}.svc li a{padding:6px 14px}}
 @media (min-width:700px){.svc{padding:26px 28px 30px}.svc ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.svc li a{min-height:84px}}
 </style>
+<style id="blend">
+/* 深藍首屏 + 紅線白框:沿用各國頁「稅法與法規」區塊的框 */
+.ask-card,.tool-group,.glass-card,.service-card,.portfolio-card,.faq-item,.stats li,.contact-card{border-radius:10px!important;background:#fffdf9!important;border:1px solid rgba(42,34,28,.08)!important;box-shadow:0 10px 26px rgba(60,40,24,.07)!important}
+#ask .ask-grid,#tools .tool-grid{padding:1.1rem;border:1px solid rgba(122,46,46,.22);border-top:4px solid var(--wine);border-radius:10px;background:linear-gradient(180deg,#fffdf9,#f7ebe4);box-shadow:0 18px 44px rgba(60,40,24,.08)}
+.ask-card h4,.tool-group h4{color:var(--wine)!important}
+.ask-card.ask-need{background:#f7e4de!important;border-left:4px solid var(--wine)!important}
+.stats li b{font-weight:700!important;color:var(--wine)!important}
+/* 聯絡區:跟首屏同一個深藍,框線用金色 */
+section.contact{background:linear-gradient(180deg,#0e1c2f,var(--navy))!important;box-shadow:0 0 0 100vmax var(--navy)!important;clip-path:inset(0 -100vmax)!important;color:var(--cream)!important;border-top:0!important}
+.contact .section-title,.contact .section-title *,.contact .section-subtitle,.contact>p,.contact .sec-text{color:var(--cream)!important;-webkit-text-fill-color:currentColor!important}
+.contact .contact-card h4{color:var(--ink-deep)!important}
+.contact .section-title::after,.contact .section-title::before{background:var(--gold)!important}
+.contact .section-subtitle,.contact .section-subtitle *{border-color:var(--gold)!important}
+@media (min-width:700px){#ask .ask-grid,#tools .tool-grid{padding:1.5rem;gap:1rem}}
+</style>
 </head>
 <body>
     <a class="skip-link" href="#main"><span data-i18n="skip">跳到主要內容</span></a>
