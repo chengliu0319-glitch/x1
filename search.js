@@ -366,6 +366,8 @@
     '.ss-hit{animation:ss-hit 3s ease-out}@keyframes ss-hit{0%,60%{outline:3px solid #b9853c;outline-offset:5px}100%{outline:3px solid rgba(185,133,60,0);outline-offset:5px}}' +
     '@media print{.ss-open,.ss-home{display:none!important}}';
   document.head.appendChild(mk('style', '', CSS));
+  /* 給 ask.js(直接問)共用同一套找資料的方法 */
+  window.SiteSearch = { norm: norm, load: load, find: function (q) { return find(q); }, url: url, root: ROOT };
 
   /* ---------- 放進頁面 ---------- */
   var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
