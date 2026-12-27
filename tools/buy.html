@@ -26,8 +26,8 @@
 <script src="strings.js?v=20261228b"></script>
 <script src="cpi.js?v=12"></script>
 <script src="engine.js?v=13"></script>
-<script src="line.js?v=2"></script>
-<script src="team-str.js?v=2"></script>
+<script src="line.js?v=3"></script>
+<script src="team-str.js?v=3"></script>
 <script src="core.js?v=14"></script>
 <script>function calc(){
  var $=function(i){return document.getElementById(i);},i={plan:T.s('plan'),city:T.s('city')};
@@ -53,6 +53,6 @@
 var lastPlan=null;
 document.getElementById('plan').addEventListener('change',function(){var q=this.value!=='bank',e=function(k,v){document.getElementById(k).value=v;};if(q===lastPlan)return;lastPlan=q;if(q){e('rate',2.275);e('years',40);e('grace',5);e('ltv',80);}else{e('rate',2.5);e('years',30);e('grace',0);}T.run();});
 T.bind(calc,{acts:1,ex:['price','hval','land','decl','income','deco','saved'],need:['price'],before:function(){lastPlan=T.s('plan')!=='bank';}});</script>
-<script src="../contact.js?v=7"></script><script src="../search.js?v=20261227c" defer></script>
+<script src="../contact.js?v=8"></script><script src="../search.js?v=20261228c" defer></script>
 </body>
 </html>

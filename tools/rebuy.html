@@ -26,8 +26,8 @@
 <script src="strings.js?v=20261228b"></script>
 <script src="cpi.js?v=12"></script>
 <script src="engine.js?v=13"></script>
-<script src="line.js?v=2"></script>
-<script src="team-str.js?v=2"></script>
+<script src="line.js?v=3"></script>
+<script src="team-str.js?v=3"></script>
 <script src="core.js?v=14"></script>
 <script>function calc(){
  var i={d1:T.s('d1'),d2:T.s('d2')};['oldP','htax','ltax','oldL','newP','newL'].forEach(function(k){i[k]=Math.max(0,T.w(k));});
@@ -45,6 +45,6 @@
  +m.map(function(x){return '<p class="msg '+x[0]+'">'+x[1]+'</p>';}).join('');
 }
 T.bind(calc,{acts:1,ex:['oldP','htax','ltax','oldL','newP','newL'],need:['oldP','oldL']});</script>
-<script src="../contact.js?v=7"></script><script src="../search.js?v=20261227c" defer></script>
+<script src="../contact.js?v=8"></script><script src="../search.js?v=20261228c" defer></script>
 </body>
 </html>
