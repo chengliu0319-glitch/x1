@@ -1,5 +1,5 @@
 /* 稅費計算引擎(2026-12-27)
-   只有數字和規則,不碰畫面。稅率、免稅額、門檻都集中在 R,改法令時只改這裡。金額一律是新台幣元。 */
+   只有數字和規則，不碰畫面。稅率、免稅額、門檻都集中在 R,改法令時只改這裡。金額一律是新台幣元。 */
 (function(root){
 var C=(typeof module!=='undefined'&&module.exports)?require('./cpi.js'):{CPI:root.CPI,CPI_AT:root.CPI_AT};
 var W=1e4;
@@ -22,14 +22,14 @@ var R={
     hsq:{start:1765000,th:1791500,muni:0,hi:3000*W,qa:2500*W,rent:.016,org:.015},
     oth:{start:0,th:0,muni:0,hi:2200*W,qa:2000*W}
   },
-  /* 青安 3.0:基準利率減碼,第 1～3 年、第 4、5、6 年 */
+  /* 青安 3.0:基準利率減碼，第 1～3 年、第 4、5、6 年 */
   qa:{cut:[.5,.5,.5,.375,.25,.125],cap:{gen:1000*W,wed:1200*W,kid:1500*W},ltv:.8,years:40,grace:5}
 };
 function D(s){var p=String(s||'').split('-').map(Number);if(!(p[0]>1900&&p[1]>=1&&p[1]<=12))return null;return new Date(p[0],p[1]-1,p[2]||1);}
 /* 加 y 年;2 月 29 日遇到平年用 2 月 28 日 */
 function addY(d,y){var n=new Date(d.getFullYear()+y,d.getMonth(),d.getDate());if(n.getMonth()!==d.getMonth())n=new Date(d.getFullYear()+y,d.getMonth()+1,0);return n;}
 function cpiAt(d){var a=C.CPI[d.getFullYear()];return a?a[d.getMonth()]:undefined;}
-/* 從 from 到 to 的物價指數(%)。to 比最新公告晚就用最新的;低於 100 以 100 計;1959 年以前沒有資料回傳 null */
+/* 從 from 到 to 的物價指數(%)。to 比最新公告晚就用最新的；低於 100 以 100 計;1959 年以前沒有資料回傳 null */
 function cpi(from,to){
   if(!from)return null;
   var a=cpiAt(from);if(a===undefined)return from.getFullYear()<1959?null:100;
@@ -70,7 +70,7 @@ function sell(i){
   var a=D(i.acq),s=D(i.sell),ok=!!(a&&s&&s>=a),cut=new Date(2016,0,1);
   var ia=i.how==='inh'?D(i.inhAcq):null;if(ia&&a&&ia>=a)ia=null;
   var o={a:a,s:s,ok:ok};
-  /* 被繼承人 2015 年底以前取得、2016 年以後才繼承:原則適用舊制 */
+  /* 被繼承人 2015 年底以前取得、2016 年以後才繼承：原則適用舊制 */
   o.inhOld=!!(ia&&a&&a>=cut&&ia<cut);
   o.isNew=!a||(a>=cut&&!o.inhOld);
   o.useI=!!(ia&&a&&a>=cut);
@@ -91,7 +91,7 @@ function sell(i){
     o.ltGen=g.tax;o.ltSelf=Math.min(g.tax,inc*p*.1+g.tax*(1-p));
     o.lt=i.lself?o.ltSelf:o.ltGen;
   }
-  /* 取得成本:繼承、受贈的現值依物價指數調整 */
+  /* 取得成本：繼承、受贈的現值依物價指數調整 */
   var gifted=i.how==='inh'||i.how==='gift';
   o.costCpi=gifted&&a?(cpi(a,s)||100):100;
   o.cost=i.cost*o.costCpi/100+i.improve;
@@ -128,7 +128,7 @@ function sell(i){
     return r;
   };
   o.need=function(want){var lo=0,hi=1e11;for(var j=0;j<80;j++){var c=(lo+hi)/2;if(o.at(c).net<want)lo=c;else hi=c;}return Math.ceil(hi/W-1e-6)*W;};
-  /* 再等多久稅率會降:下一個級距 */
+  /* 再等多久稅率會降：下一個級距 */
   o.next=function(){
     if(!ok||!o.isNew||o.selfOK)return null;
     var st=i.res?[[2,.35],[5,.2],[10,.15]]:[[2,.35]];
@@ -137,7 +137,7 @@ function sell(i){
   };
   return o;
 }
-/* 房貸:rate(m) 回傳第 m 個月(從 0 起)的年利率 %,利率變動時用剩餘期數重算 */
+/* 房貸:rate(m) 回傳第 m 個月(從 0 起)的年利率 %，利率變動時用剩餘期數重算 */
 function loan(amt,years,grace,rate){
   var n=Math.round(years*12),g=Math.min(Math.round(grace*12),n-1),bal=amt,out={rows:[],interest:0,max:0,first:0,after:0},pay=0,last=null,y=null;
   if(!(amt>0)||n<1)return out;
@@ -182,7 +182,7 @@ function rebuy(i){
 }
 function hold(i){
   var o={},c=R.city[i.city]||R.city.oth,n=Math.max(1,i.n);
-  /* 自然人的住家房屋,現值在免稅標準以下、全國 3 戶以內免房屋稅 */
+  /* 自然人的住家房屋，現值在免稅標準以下、全國 3 戶以內免房屋稅 */
   o.ex=c.ex||10*W;var free=i.hval<=o.ex&&n<=3,home=['one','self','pub','rent','other'].indexOf(i.use)>=0;
   o.free=free&&home&&i.hval>0;o.maybe=!c.ex&&home&&n<=3&&i.hval>o.ex&&i.hval<=12*W;
   o.rate=o.free?0:houseRate(i.use,n,i.city,i.hval);o.ht=i.hval*o.rate;
@@ -218,7 +218,7 @@ function estate(i){
   o.heirs=heirs(i);
   return o;
 }
-/* 過戶比較:贈與、繼承、買賣,加上孩子日後再賣的稅。日後的公告現值假設不變 */
+/* 過戶比較：贈與、繼承、買賣，加上孩子日後再賣的稅。日後的公告現值假設不變 */
 function transfer(i){
   var o={},y=yKey(i.year),val=i.land+i.house,base=i.prev*i.cpi/100,gain=Math.max(0,i.land-base);
   var reg=((i.decl||i.land)+i.house)*.001+160,stamp=val*.001,deed=i.house*.06,gv=i.two?2:1;
@@ -230,7 +230,7 @@ function transfer(i){
   o.g=o.gt+o.lvG+deed+stamp+reg;
   var ded=R.estate[y].ex+(i.spouse?R.ded.spouse:0)+i.kids*R.ded.child+R.ded.funeral;
   o.et=estateTax(i.other+val-ded,y)-estateTax(i.other-ded,y);o.i=o.et+reg;
-  /* 2016 年以後取得和持有年數對不起來;賣價低於現值,差額會被當成贈與 */
+  /* 2016 年以後取得和持有年數對不起來；賣價低於現值，差額會被當成贈與 */
   o.badYrs=i.yrs>0&&(i.pnew?i.yrs>=+i.year-2015:i.yrs<+i.year-2016);o.low=i.sp>0&&i.sp<val?val-i.sp:0;
   o.srate=hrate(yo(i.yrs),true);o.sht=0;
   if(i.pnew)o.sht=Math.max(0,i.sp-i.pc-Math.min(i.sp*.03,30*W)-gain)*o.srate;
@@ -240,7 +240,7 @@ function transfer(i){
   function nt(cost,yrs,selfY){var t=Math.max(0,i.rp-cost-exp),self=i.rself&&selfY>6;return self?{tax:Math.max(0,t-400*W)*.1,rate:.1,self:1}:{tax:t*hrate(yo(yrs),true),rate:hrate(yo(yrs),true)};}
   o.later=i.rp>0;
   if(o.later){
-    /* 受贈時孩子繳的土增稅、契稅等,有單據可以加進成本(申報作業要點第 13 點) */
+    /* 受贈時孩子繳的土增稅、契稅等，有單據可以加進成本(申報作業要點第 13 點) */
     o.gl=nt(val+o.lvG+deed+stamp+reg,i.ry,i.ry);
     o.sl=nt(i.sp+deed+stamp+reg,i.ry,i.ry);
     if(i.pnew)o.il=nt(val+reg,i.yrs+i.ry,i.ry);

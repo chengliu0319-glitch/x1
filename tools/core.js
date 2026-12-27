@@ -1,4 +1,4 @@
-/* 稅費試算工具:語言、格式與計算(2026-12-26) */
+/* 稅費試算工具：語言、格式與計算(2026-12-26) */
 var LANGS={'zh-Hant':['繁體中文','zh-TW'],'en':['English','en'],'zh-Hans':['简体中文','zh-CN'],'ja':['日本語','ja'],'ko':['한국어','ko']};
 var CUR='zh-Hant';
 function L(k){var a=arguments,t=STR[CUR]||{},s=t[k]||STR['zh-Hant'][k]||k;return s.replace(/\{(\d)\}/g,function(m,i){return a[+i+1];});}
@@ -16,16 +16,16 @@ var T={
   row:function(label,amt,sub){return '<tr><td>'+label+(sub?'<span class="sub">'+sub+'</span>':'')+'</td><td>'+T.money(amt)+'</td></tr>';},
   sum:function(label,amt){return '<tr class="sum"><td>'+label+'</td><td>'+T.money(amt)+'</td></tr>';},
   bar:function(seg){var tot=seg.reduce(function(x,y){return x+y[1];},0)||1;seg=seg.filter(function(x){return x[1]>0;});return '<div class="bar" role="img" aria-label="'+seg.map(function(x){return x[2]+' '+T.wan(x[1]);}).join(', ')+'">'+seg.map(function(x){return '<i style="width:'+(x[1]/tot*100)+'%;background:'+x[0]+'"></i>';}).join('')+'</div><div class="legend">'+seg.map(function(x){return '<span><b style="background:'+x[0]+'"></b>'+x[2]+'</span>';}).join('')+'</div>';},
-  /* 物價指數那一格下面的說明:自動帶入多少、從哪個月到哪個月 */
+  /* 物價指數那一格下面的說明：自動帶入多少、從哪個月到哪個月 */
   cpiHint:function(id,typed,from,auto,to){var e=document.getElementById(id),d=E.D(from);if(!e)return;if(typed>0||!d){e.textContent='';return;}if(auto===null){e.textContent=L('cpi_old');return;}
     var y=function(x){return x.getFullYear()+'/'+(x.getMonth()+1);},t=E.D(to),last=E.D(E.CPI_AT);if(!t||t>last)t=last;e.textContent=L('cpi_auto',auto,y(d),y(t));},
-  /* 結果的文字版:標題、每一列的項目和金額 */
+  /* 結果的文字版：標題、每一列的項目和金額 */
   text:function(){var o=[document.title.split('|')[0]],ck=document.getElementById('chk');if(ck&&ck.textContent)o.push(ck.textContent);document.querySelectorAll('#out .result,#out.result').forEach(function(r){r.querySelectorAll('h3,.rows tr').forEach(function(x){if(x.tagName==='H3'){var n=x;while((n=n.nextElementSibling)&&n.tagName!=='H3')if(n.matches('.rows')){o.push('','【'+x.textContent+'】');break;}return;}
     var c=[].map.call(x.children,function(td){return td.firstElementChild&&td.firstChild===td.firstElementChild?td.textContent:[].filter.call(td.childNodes,function(n){return n.nodeType===3;}).map(function(n){return n.data;}).join('');});o.push(c.join('  '));});});
     var s=document.getElementById('sum');if(s&&s.textContent)o.push('',s.firstElementChild.textContent);
     return o.concat('',L('disc'),L('ac_from')+' '+L('name')+' '+location.href.split('#')[0].split('?')[0]).join('\n');},
   run:function(){},touched:{},
-  /* 還是範例數字、或該填沒填的格子,在結果上面提醒。ex:有範例數字的欄位;need:一定要填的欄位 */
+  /* 還是範例數字、或該填沒填的格子，在結果上面提醒。ex:有範例數字的欄位;need:一定要填的欄位 */
   check:function(ex,need,def){
     var c=document.getElementById('chk'),out=document.getElementById('out');
     if(!c){c=document.createElement('p');c.id='chk';c.className='chk';out.parentNode.insertBefore(c,out);}
