@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用說的，直接問|何文正</title>
+<meta name="description" content="說出你的房子狀況或問題，馬上從網站整理好的資料找答案：賣房拿回多少、買房準備多少、過戶繼承、農地、海外買房。">
+<link rel="canonical" href="https://chengliu0319-glitch.github.io/x1/ask.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=cwTeXKai&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="global/style.css?v=20261227c">
+<style>
+section.hero{padding-bottom:1.5rem}
+.mic{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:88px;margin-top:22px;border:0;border-radius:8px;background:var(--acc);color:#fbf7f0;font:inherit;font-size:22px;font-weight:700;cursor:pointer}
+.mic svg{width:32px;height:32px;flex:none}
+.mic.on{background:#8a2f2f}
+#form{display:flex;gap:8px;margin-top:12px}
+#say{flex:1;min-height:56px;padding:13px 14px;border:1px solid rgba(107,74,48,.4);border-radius:8px;background:#fffdf9;color:var(--ink);font:inherit;font-size:17px;line-height:1.6;resize:none}
+#say::placeholder{color:#7d6c5b;opacity:1}
+#form button{flex:none;min-width:72px;border:0;border-radius:8px;background:var(--acc);color:#fbf7f0;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.mst{margin-top:10px;font-size:16px;color:var(--ink2)}.mst:empty{display:none}.mst a{color:var(--acc);font-weight:700;margin-left:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:48px;padding:9px 16px;border:1px solid rgba(107,74,48,.28);border-radius:8px;background:#fffdf9;color:var(--ink);font:inherit;font-size:17px;line-height:1.45;text-align:left;cursor:pointer}
+.mh{margin:0 0 10px;font-size:16px;color:var(--ink2)}
+#start{padding-top:1.5rem}
+.turn{padding:1.75rem 0;border-top:1px solid var(--line);scroll-margin-top:8px}
+.you{width:fit-content;max-width:88%;margin:0 0 18px auto;padding:10px 16px;border-radius:8px;background:rgba(107,74,48,.1);font-size:17px;overflow-wrap:anywhere}
+.ans h2{font-size:23px;line-height:1.45;margin-bottom:12px}.ans h2:focus{outline:none}
+.ans p{margin:0 0 12px;font-size:18px;line-height:1.8}
+.ans .heard{font-size:16px;color:var(--ink2)}
+.calc{margin:0 0 16px;border-top:1px solid rgba(107,74,48,.2)}
+.calc div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid rgba(107,74,48,.14)}
+.calc dt{flex:1;font-size:16px;line-height:1.6}.calc dd{flex:none;max-width:52%;text-align:right;font-size:18px;font-weight:700;line-height:1.5}
+.calc .sum dt,.calc .sum dd{font-weight:700;color:var(--acc)}.calc .sum dd{font-size:23px}
+.ans .from{font-size:16px;color:var(--ink2)}.from a{display:inline-block;padding:8px 14px 8px 0;color:var(--acc);font-weight:700;text-underline-offset:4px}
+.read{min-height:44px;padding:6px 16px;border:1px solid rgba(107,74,48,.28);border-radius:8px;background:transparent;color:var(--acc);font:inherit;font-size:16px;cursor:pointer}
+.hand{margin-top:22px}
+.reach{margin-top:24px;padding:18px 20px;border-left:3px solid var(--acc);background:var(--paper);box-shadow:0 0 0 1px var(--line)}
+.reach>p{font-size:18px;font-weight:500}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.nav .btn{border:1px solid var(--acc)}.nav .btn.ghost{background:transparent;color:var(--ink);border-color:rgba(107,74,48,.28);box-shadow:none}
+.after{margin-top:12px;font-size:16px}.after a{font-weight:700;color:var(--acc)}
+.small{font-size:15px;color:var(--ink2);margin-top:14px}
+.clear{border:0;background:none;font:inherit;font-size:16px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;min-height:44px;cursor:pointer}
+main button:focus-visible,#say:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+@media(max-width:480px){.nav .btn{width:100%}}
+</style>
+</head>
+<body><a class="skip-link" href="#main">跳到主要內容</a><div class="page">
+<header class="top"><a class="home" href="./">何文正</a><a class="back" href="./">← 回首頁</a></header>
+<nav class="crumbs" aria-label="目前位置"><a href="./">首頁</a><span class="sep">›</span><span aria-current="page">直接問</span></nav>
+<main id="main">
+<section class="hero"><h1>用說的，直接問</h1><p class="lead">像平常講話那樣，把房子的狀況或問題說出來就好。</p>
+<button class="mic" id="mic" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="mt">按一下，開始說</span></button>
+<form id="form"><textarea id="say" rows="1" maxlength="300" aria-label="你想問的事" placeholder="也可以在這裡打字" enterkeyhint="send"></textarea><button type="submit">問</button></form>
+<p class="mst" id="mst" role="status"></p></section>
+<section id="start"><p class="mh">不知道怎麼開頭，按一句試試</p><div class="opts"><button type="button">當初 900 萬買，住了 8 年，想賣 1500 萬</button><button type="button">想買 1200 萬的房子，手上有 300 萬</button><button type="button">房子要現在過戶給小孩嗎</button><button type="button">爸爸過世，房子要怎麼辦</button><button type="button">日本買房要繳什麼稅</button></div></section>
+<div id="log" aria-live="polite"></div>
+<button class="clear" id="again" type="button" hidden>全部清掉，重新問</button>
+<noscript>這一頁要開啟 JavaScript 才能用。也可以直接打 0970-850-319 找我。</noscript>
+</main>
+<footer><p>這裡是用我整理在網站上的資料回你，不是我本人在線上。先看個大概，實際以稅單、地政事務所和各國最新規定為準；你家的狀況，直接跟我說最準。</p><p>你問的內容只留在自己的手機或電腦，網站不會收到。用說的時候，聲音會由手機或瀏覽器的語音服務（通常是 Apple 或 Google）轉成文字。身分證字號、銀行帳號不要講。</p><p><a class="btn" href="./#contact">跟我聯絡</a></p><p class="copy">© 2026 何文正</p></footer>
+</div>
+<script src="search.js?v=20261228a"></script>
+<script src="tools/cpi.js?v=12"></script>
+<script src="tools/engine.js?v=12"></script>
+<script src="tools/line.js?v=1"></script>
+<script src="ask-data.js?v=1"></script>
+<script src="ask.js?v=1"></script>
+</body>
+</html>
