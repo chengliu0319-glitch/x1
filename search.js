@@ -361,7 +361,6 @@
     '.ss-open{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(251,247,240,.92);border:1px solid rgba(107,74,48,.18);color:#6b4a30;font:500 15px "Noto Sans TC",sans-serif;cursor:pointer;flex:none;white-space:nowrap}.ss-open svg{width:18px;height:18px;flex:none}' +
     '.ss-tools{display:flex;align-items:center;gap:8px}' +
     '.app-container .ss-home{padding-top:2.75rem!important;padding-bottom:2.75rem!important}.ss-home .ss{max-width:820px;margin:0 auto}.ss-home h2{font-size:1.75rem;color:#2a221c}' +
-    '.ss-say{display:flex;align-items:center;gap:16px;min-height:84px;padding:14px 22px;margin:0 0 1.75rem;border-radius:4px;background:#6b4a30;color:#fbf7f0;text-decoration:none}.ss-say[hidden]{display:none}.ss-say:hover{background:#54391f}.ss-say svg{width:34px;height:34px;flex:none}.ss-say b,.ss-say small{display:block}.ss-say b{font-size:21px;line-height:1.4}.ss-say small{font-size:16px;line-height:1.5}.ss-say:focus-visible{outline:2px solid #2f2620;outline-offset:3px}' +
     '.ss-fix{position:fixed;top:12px;z-index:1001;width:44px;padding:0;border-radius:0;background:rgba(12,24,40,.82);border:1px solid rgba(194,164,110,.38);color:#c2a46e}.ss-fix span{display:none}' +
     '@media(max-width:480px){.top .ss-open{width:44px;padding:0}.top .ss-open span{display:none}.top .ss-tools,.top .right{gap:6px!important}.top .home{white-space:nowrap}.top .back,.top .lang-switch summary{padding:0 10px!important;white-space:nowrap}}' +
     '.ss-hit{animation:ss-hit 3s ease-out}@keyframes ss-hit{0%,60%{outline:3px solid #b9853c;outline-offset:5px}100%{outline:3px solid rgba(185,133,60,0);outline-offset:5px}}' +
@@ -372,7 +371,6 @@
 
   /* ---------- 放進頁面 ---------- */
   var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
-  var MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
   var parts = [], dlg, dlgBox;
   function openDlg() {
     if (!dlg) {
@@ -390,15 +388,8 @@
   }
   if (IS_HOME) {
     var hero = document.getElementById('ask') || document.getElementById('hero'), sec = mk('section', 'ss-home'), box = mk('div', 'ss'), h2 = mk('h2'), sub = mk('p', 'ss-sub'); sec.id = 'search';
-    /* 「用說的問」放在大照片正下方;回答只有中文,其他語言維持原本的搜尋框和位置 */
-    var say = mk('a', 'ss-say'); say.href = ROOT + 'ask.html'; box.appendChild(say);
-    box.appendChild(h2); box.appendChild(sub); sec.appendChild(box);
-    var inline = build(box), tx = function () {
-      var zh = /^zh/.test(lang()), at = zh ? document.getElementById('hero') : hero;
-      if (at.nextSibling !== sec) at.parentNode.insertBefore(sec, at.nextSibling);
-      say.hidden = !zh; say.innerHTML = MIC; var w = mk('span'); w.appendChild(mk('b', '', lang() === 'zh-CN' ? '用说的，直接问' : '用說的，直接問')); w.appendChild(mk('small', '', lang() === 'zh-CN' ? '讲出房子的状况，马上找答案给你' : '講出房子的狀況，馬上找答案給你')); say.appendChild(w);
-      h2.textContent = T('t'); sub.textContent = T('s'); inline.text();
-    }; tx(); parts.push(tx);
+    box.appendChild(h2); box.appendChild(sub); sec.appendChild(box); hero.parentNode.insertBefore(sec, hero.nextSibling);
+    var inline = build(box), tx = function () { h2.textContent = T('t'); sub.textContent = T('s'); inline.text(); }; tx(); parts.push(tx);
     var fix = opener(), ls = document.getElementById('langSwitch'), nav = document.querySelector('#siteNav summary'); fix.classList.add('ss-fix'); document.body.appendChild(fix);
     var place = function () { var w = ls.querySelector('summary').offsetWidth; fix.style.right = (12 + w + 8) + 'px'; nav.style.maxWidth = Math.min(window.innerWidth * .46, window.innerWidth - w - 44 - 40) + 'px'; };
     place(); parts.push(place); window.addEventListener('resize', place); window.addEventListener('load', place); if (document.fonts) document.fonts.ready.then(place);
