@@ -6,7 +6,10 @@
    'zh-CN':['联络我','想怎么找我？','我会读清楚留言后回复你','用说的','用勾的','直接找我','打电话','关闭'],
    en:['Contact me','How would you like to reach me?','','','','','Call','Close'],
    ja:['連絡する','どの方法で連絡しますか？','','','','','電話','閉じる'],
-   ko:['연락하기','어떻게 연락하시겠어요?','','','','','전화','닫기']};
+   ko:['연락하기','어떻게 연락하시겠어요?','','','','','전화','닫기'],
+   vi:['Liên hệ tôi','Bạn muốn liên hệ bằng cách nào?','','','','','Gọi điện','Đóng'],
+   fil:['Kontakin ako','Paano ninyo ako gustong kontakin?','','','','','Tumawag','Isara'],
+   'zh-HK':['聯絡我','想點樣搵我？','我會睇清楚留言再回覆你','用講嘅','用剔嘅','直接搵我','打電話','關閉']};
   var TOPIC={sell:'sell',value:'sell',rebuy:'sell',buy:'buy',compare:'buy',transfer:'fam',inherit:'fam',gift:'fam',selfinherit:'fam',estate:'fam',land:'land',reserve:'land',factory:'land',farmhouse:'land','house-to-kids':'fam','sell-net':'sell',farmland:'land','overseas-exit':'buy'};
   var css=document.createElement('style');css.textContent='.cm-fab{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:900;display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 16px 4px 5px;border:0;border-radius:30px;background:#14233a;color:#fff;font:700 16px/1.2 "Noto Sans TC",sans-serif;box-shadow:0 4px 16px rgba(20,35,58,.35);cursor:pointer}.cm-fab img{width:40px;height:40px;border-radius:50%;background:#f1ebdf}body.cm-pad{padding-bottom:80px}.cm-home .back-to-top{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}'
    +'.cm{width:min(420px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;margin:auto;padding:20px;border:0;border-radius:12px;background:#fffdf9;color:#2a221c;font:17px/1.6 "Noto Sans TC",sans-serif;box-shadow:0 12px 48px rgba(0,0,0,.35)}.cm::backdrop{background:rgba(20,28,40,.6)}'

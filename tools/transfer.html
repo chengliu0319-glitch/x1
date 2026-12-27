@@ -29,8 +29,8 @@
 <script src="strings.js?v=20261228b"></script>
 <script src="cpi.js?v=12"></script>
 <script src="engine.js?v=13"></script>
-<script src="line.js?v=2"></script>
-<script src="team-str.js?v=2"></script>
+<script src="line.js?v=3"></script>
+<script src="team-str.js?v=3"></script>
 <script src="core.js?v=14"></script>
 <script>function calc(){
  var i={year:T.s('yr'),yrs:T.v('yrs'),two:T.c('two'),spouse:T.c('spouse'),kids:Math.max(0,Math.round(T.v('kids'))),pnew:T.c('pnew'),selfl:T.c('selfl'),ry:T.v('ry'),rself:T.c('rself'),marg:+T.s('marg')};
@@ -49,6 +49,6 @@
  document.getElementById('sum').innerHTML=W2.map(function(x){return '<p class="msg warn">'+x+'</p>';}).join('')+(o.later?'<p class="msg big-msg">'+L('tf_sum',W.n,W.t,T.wan(mx-mt))+'</p><p class="msg">'+L('tf_assume')+'</p>':'');
 }
 T.bind(calc,{acts:1,ex:['land','house','prev','yrs','other','kids','sp','rp','ry'],need:['land','house','prev']});</script>
-<script src="../contact.js?v=7"></script><script src="../search.js?v=20261227c" defer></script>
+<script src="../contact.js?v=8"></script><script src="../search.js?v=20261228c" defer></script>
 </body>
 </html>

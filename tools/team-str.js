@@ -1,4 +1,4 @@
-/* 背後團隊的介紹(五語)，試算頁和新聞頁共用。放在 strings.js 後面、core.js 前面 */
+/* 背後團隊的介紹(八語)，試算頁和新聞頁共用。放在 strings.js 後面、core.js 前面 */
 (function(){var S={
 "zh-Hant": {
 "team_s": "我知道的馬上回你。不懂的，我去問背後的律師、代書和顧問，問到正確的答案再跟你說。",
@@ -19,5 +19,17 @@
 "ko": {
 "team_s": "제 뒤에는 변호사, 등기 전문가(지정사), 고문 팀이 있습니다. 아는 것은 바로 답해 드리고, 모르는 것은 곧바로 확인해서 정확한 답을 드립니다.",
 "team_x": "제가 답하지 못하는 것은 변호사, 등기 전문가(지정사), 고문 팀에 확인한 뒤 답해 드립니다."
+},
+"vi": {
+"team_s": "Biết thì tôi trả lời bạn ngay. Không biết thì tôi hỏi luật sư, đại thư (người làm hồ sơ nhà đất) và cố vấn phía sau tôi, có câu trả lời đúng rồi báo lại cho bạn.",
+"team_x": "Điều tôi không trả lời được, tôi sẽ hỏi luật sư, đại thư (người làm hồ sơ nhà đất) và cố vấn phía sau rồi trả lời bạn."
+},
+"fil": {
+"team_s": "Kung alam ko, sasagot ako agad. Kung hindi, itatanong ko sa mga abogado, land registration agent (代書) at adviser sa likod ko, at babalikan ko kayo kapag tama na ang sagot.",
+"team_x": "Kapag hindi ko masagot, itatanong ko sa mga abogado, land registration agent (代書) at adviser sa likod ko, saka ko kayo babalikan."
+},
+"yue": {
+"team_s": "我知嘅即刻答你。唔識嘅，我去問背後嘅律師、代書（辦過戶文件嘅地政士）同顧問，問到啱嘅答案再話你知。",
+"team_x": "我答唔到嘅，會去問背後嘅律師、代書（辦過戶文件嘅地政士）同顧問團隊，再回覆你。"
 }
 };for(var l in S){STR[l]=STR[l]||{};for(var k in S[l])STR[l][k]=S[l][k];}})();
