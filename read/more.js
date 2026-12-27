@@ -21,6 +21,7 @@ var rest=LIST.filter(function(a){return a.slug!==page;}),fresh=rest.filter(funct
 function same(a){return a.topic===topic;}
 var a=(inRead?null:fresh.filter(same)[0])||fresh[0]||rest.filter(same)[0]||rest[0];
 if(!a)return;
+if(document.querySelector('.path-read'))return; /* 首頁已經有「慢慢看」那一格 */
 var foot=document.querySelector('footer');if(!foot)return;
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n;}
 var css=el('link');css.rel='stylesheet';css.href=new URL('read.css?v=2',me).href;document.head.appendChild(css);
