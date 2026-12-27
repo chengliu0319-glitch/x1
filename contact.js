@@ -13,3 +13,5 @@
     location.href=new URL('need.html'+q,me).href;
   });
 })();
+/* 每頁最下面的「有空再慢慢看」。從這裡載入,因為要放的頁面都有這支程式 */
+(function(){var s=document.createElement('script');s.src=new URL('read/more.js?v=1',document.currentScript.src).href;document.body.appendChild(s);})();
