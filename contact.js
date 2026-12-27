@@ -45,5 +45,6 @@
     b.appendChild(i);b.appendChild(s);b.onclick=function(){contactMe();};document.body.appendChild(b);document.body.classList.add('cm-pad');if(document.getElementById('backToTop'))document.body.classList.add('cm-home');
     function t(){s.textContent=txt()[0];}t();new MutationObserver(t).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fab);else fab();
+  function start(){fab();if(location.hash==='#contact')contactMe();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();

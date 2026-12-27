@@ -95,7 +95,7 @@
     L.push('資料來自實價登錄，是行情參考，不是估價報告。');return L.join('\n')}
   function bind(){var a=$('lnb'),t=R&&SEL&&LOOK.value(R,Array.from(SEL),O).unit?text:plea;if(a){lineBind(a,t,$('lnm'));waBtn($('lnw'),t)}}
   /* 算不出來或讀不到資料時,讓他把地址傳過來,不要停在這裡 */
-  function plea(){return '想請你幫我看附近行情\n'+$('la').value.trim()+'\n類型：'+($('lt').value||'沒選')+(num('lp')?'\n坪數：'+f1(num('lp'))+' 坪':'')+(num('ll')?'\n土地：'+f1(num('ll'))+' 坪':'')+'\n網站上的成交太少，算不出來。'}
+  function plea(){return '想請你幫我看附近行情\n'+$('la').value.trim()+'\n類型：'+($('lt').value||'沒選')+(num('lp')?'\n坪數：'+f1(num('lp'))+' 坪':'')+(num('ll')?'\n土地：'+f1(num('ll'))+' 坪':'')+'\n網站上算不出來。'}
   function askMe(){return msg('把地址傳給我，我幫你找附近的成交，再回你。')+'<div class="acts"><a class="btn" id="lnb" href="#">用 LINE 傳給何文正</a><span id="lnw"></span><p class="lnmsg" id="lnm"></p></div>'}
 
   $('lf').addEventListener('submit',function(e){e.preventDefault();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();run()});
