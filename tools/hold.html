@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=cwTeXKai&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../global/style.css?v=20261227c">
-<link rel="stylesheet" href="tools.css?v=20261227d">
+<link rel="stylesheet" href="tools.css?v=20261227e">
 </head>
 <body data-title="c13_t"><a class="skip-link" href="#main"><span data-i18n="skip">跳到主要內容</span></a><div class="page">
 <header class="top"><a class="home" href="../">何文正</a><div class="right"><details class="lang-switch" id="langSwitch"><summary aria-label="Language / 語言"><span id="langCurrent">繁體中文</span></summary><div class="lang-menu"><button type="button" data-lang="zh-Hant" lang="zh-TW">繁體中文</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-Hans" lang="zh-CN">简体中文</button><button type="button" data-lang="ja" lang="ja">日本語</button><button type="button" data-lang="ko" lang="ko">한국어</button></div></details><a class="back" href="./"><span data-i18n="list_back">← 工具列表</span></a></div></header>
@@ -26,8 +26,8 @@
 <script src="strings.js?v=20261227d"></script>
 <script src="cpi.js?v=12"></script>
 <script src="engine.js?v=12"></script>
-<script src="line.js?v=1"></script>
-<script src="core.js?v=13"></script>
+<script src="line.js?v=2"></script>
+<script src="core.js?v=14"></script>
 <script>function calc(){
  var i={city:T.s('city'),use:T.s('use'),n:Math.round(T.v('n')),lself:T.c('lself'),marg:+T.s('marg'),rent:Math.max(0,T.v('rent')),months:Math.min(12,Math.max(0,T.v('mon')))};
  ['hval','decl','start','cost','price'].forEach(function(k){i[k]=Math.max(0,T.w(k));});
@@ -47,6 +47,6 @@
  +(i.rent?'<h3 class="h2">'+L('hd_rt')+'</h3><table class="rows">'+T.row(L('hd_ry'),o.rentY)+T.row(L('hd_rx'),-o.rentTax,L('hd_rx_s',pc(i.marg)))+T.row(L('hd_r_title'),-o.sum)+(i.cost?T.row(L('hd_cost'),-i.cost):'')+T.sum(L('hd_rn'),o.rentNet)+'</table>'+(i.price?'<p class="msg">'+L('hd_rg',pc(o.gross),pc(o.net))+'</p>':''):'');
 }
 T.bind(calc,{acts:1,ex:['hval','decl','rent','cost','price'],need:['hval','decl']});</script>
-<script src="../contact.js?v=1"></script><script src="../search.js?v=20261227c" defer></script>
+<script src="../contact.js?v=2"></script><script src="../search.js?v=20261227c" defer></script>
 </body>
 </html>

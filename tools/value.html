@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=cwTeXKai&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../global/style.css?v=20261227c">
-<link rel="stylesheet" href="tools.css?v=20261227d">
+<link rel="stylesheet" href="tools.css?v=20261227e">
 <style>
 .jump{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:18px}
 .jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(107,74,48,.18);background:rgba(251,247,240,.92);text-decoration:none;font-size:15px}
@@ -76,6 +76,7 @@ main p a,main li a{text-underline-offset:3px}
 </main>
 <footer><p>這裡算的是行情參考，不是估價報告，最後的價格還是由買賣雙方談定。想聊聊你家的狀況，隨時找我。</p><p><a class="btn" href="../#contact">跟我聯絡</a></p><p class="copy">© 2026 何文正</p></footer>
 </div>
+<script src="line.js?v=2"></script>
 <script src="cpi.js?v=12"></script>
 <script src="engine.js?v=12"></script>
 <script>
@@ -110,12 +111,19 @@ main p a,main li a{text-underline-offset:3px}
     +'<p class="msg">這是用 '+o.n+' 筆成交算出來的行情參考，不是估價報告。想知道你家適合開多少，可以找我一起看。</p>'
     +(has&&!pk&&o.gap<.2?'<p style="margin-top:12px"><a class="btn" href="sell.html?price='+Math.round(o.tMid)+'">用中間值算賣掉實拿多少</a></p>':'');
   }
+  /* 幾筆都可以傳,沒填完也能問 */
+  function said(){
+    var L=['自己填成交算行情','自己的房子：'+(v('ma')?f1(v('ma'))+' 坪':'坪數沒填')+(v('mb')?'，車位 '+f1(v('mb'))+' 坪':'')+(v('mp')?'，車位價 '+f0(v('mp'))+' 萬':'')];
+    for(var i=1;i<=N;i++)if(v('p'+i)||v('a'+i))L.push('第 '+i+' 筆：總價 '+f0(v('p'+i))+' 萬、'+f1(v('a'+i))+' 坪'+(v('q'+i)?'、車位價 '+f0(v('q'+i))+' 萬':'')+(v('b'+i)?'、車位 '+f1(v('b'+i))+' 坪':'')+($('d'+i).value?'、'+$('d'+i).value+' 成交':''));
+    return L.concat('',$('out').innerText.replace('用中間值算賣掉實拿多少','').trim()).join('\n');
+  }
+  var box=document.createElement('div');box.className='acts';box.innerHTML='<a class="btn" href="#">用 LINE 傳給何文正</a><span></span><p class="lnmsg"></p>';$('out').after(box);
+  lineBind(box.children[0],said,box.children[2]);waBtn(box.children[1],said);
   $('form').addEventListener('input',calc);calc();
 })();
 </script>
-<script src="line.js?v=1"></script>
 <script src="lookup.js?v=1"></script>
-<script src="lookup-ui.js?v=1"></script>
-<script src="../contact.js?v=1"></script><script src="../search.js?v=20261227c" defer></script>
+<script src="lookup-ui.js?v=2"></script>
+<script src="../contact.js?v=2"></script><script src="../search.js?v=20261227c" defer></script>
 </body>
 </html>
