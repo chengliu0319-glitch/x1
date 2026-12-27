@@ -17,3 +17,4 @@ html[lang="zh-TW"] .nlnote{display:none}
 .nregions{margin-top:18px}
 .nregions .rlabel{font-size:14px;color:var(--ink2);margin:0 0 6px}
 .nregions .chips a{white-space:nowrap}
+.nfreq{font-weight:600;color:var(--ink)}
