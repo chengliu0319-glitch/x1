@@ -23,11 +23,18 @@ var a=(inRead?null:fresh.filter(same)[0])||fresh[0]||rest.filter(same)[0]||rest[
 if(!a)return;
 var foot=document.querySelector('footer');if(!foot)return;
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n;}
-var css=el('link');css.rel='stylesheet';css.href=new URL('read.css?v=1',me).href;document.head.appendChild(css);
+var css=el('link');css.rel='stylesheet';css.href=new URL('read.css?v=2',me).href;document.head.appendChild(css);
+/* 客人是照「慢慢看」的路線看過來的(read/route.js),就接那條路線的下一步 */
+var rt=null,done={};try{rt=JSON.parse(localStorage.getItem('rt')||'null');done=JSON.parse(localStorage.getItem('rt-done')||'{}');}catch(e){}
+var at=-1;
+if(rt)rt.steps.forEach(function(s,i){if(s[0]===P)at=i;});
+if(rt&&at<0)rt.steps.forEach(function(s,i){if(/\/global\/$/.test(s[0])&&P.indexOf(s[0])===0)at=i;});
+var step=at>=0&&rt.steps[at+1];
 var box=el('aside','mr');box.setAttribute('aria-label','延伸閱讀');
-box.appendChild(el('p','mr-k',inRead?'還想看的話，下一篇':'有空再慢慢看'));
-var l=el('a','mr-a');l.href=new URL(a.slug+'.html',me).href;
-l.appendChild(el('b','',a.title));l.appendChild(el('span','',a.hook));l.appendChild(el('small','','大約 '+a.min+' 分鐘'));box.appendChild(l);
-var all=el('a','mr-all-link','看全部文章');all.href=new URL('./',me).href;box.appendChild(all);
+box.appendChild(el('p','mr-k',step?rt.name+'，第 '+(at+2)+' 步，共 '+rt.steps.length+' 步':inRead?'還想看的話，下一篇':'有空再慢慢看'));
+var l=el('a','mr-a');l.href=step?step[0]:new URL(a.slug+'.html',me).href;
+if(step)l.addEventListener('click',function(){done[step[0]]=1;try{localStorage.setItem('rt-done',JSON.stringify(done));}catch(e){}});
+l.appendChild(el('b','',step?step[1]:a.title));l.appendChild(el('span','',step?step[2]:a.hook));if(!step)l.appendChild(el('small','','大約 '+a.min+' 分鐘'));box.appendChild(l);
+var all=el('a','mr-all-link',at>=0?'回到這條路線':'想研究清楚，照順序看');all.href=new URL(at>=0?'./#'+rt.id:'./',me).href;box.appendChild(all);
 foot.parentNode.insertBefore(box,foot);
 })();
