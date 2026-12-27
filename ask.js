@@ -257,7 +257,7 @@ function answer(raw){
 var ABOUT='房|屋|地|稅|貸|利率|租|買|賣|產|契|約|仲介|過戶|繼承|贈與|保險|車位|公設|社區|法拍|斡旋|訂金|離婚|都更|預售';
 function miss(raw){
   if(/^(你好|您好|哈囉|嗨|hi|hello|在嗎|有人在嗎|早安|晚安|謝謝|感謝)[\s啊喔嗎!！。,，]*$/i.test(raw.trim()))return Promise.resolve({q:'你好，想問哪一件事？',lines:['像平常講話那樣說就好，例如想賣房子、想買房子、房子要過給小孩，或想看哪一國。'],src:[],more:['賣房子要扣哪些錢','買房要準備多少錢','房子現在給孩子，還是以後再傳？','哪一國外國人可以買']});
-  if(!has(N(raw),ABOUT))return Promise.resolve({q:'這一題我幫不上忙',miss:1,lines:['我這裡整理的是房子、土地、稅和海外買房。換個說法再問一次，或直接把問題傳給我。'],src:[],more:['賣房子要扣哪些錢','買房要準備多少錢']});
+  if(!has(N(raw),ABOUT))return Promise.resolve({q:'這一題直接問我比較快',miss:1,lines:['網站上寫的是房子、土地、稅和海外買房。換個說法再問一次，或把問題傳給我，我看到就回你。'],src:[],more:['賣房子要扣哪些錢','買房要準備多少錢']});
   return S.load().then(function(){return S.find(raw).filter(function(x){return x.cover>.5&&x.e.path!=='ask.html';}).slice(0,3);},function(){return [];}).then(function(r){
     return {q:'這一題我沒有現成的答案',miss:1,lines:[r.length?'網站上這幾段可能有關，你先看看。不確定的我不亂講，直接把問題傳給我，我查清楚再回你。':'不確定的我不亂講。可以換個說法再問一次，或直接把問題傳給我，我查清楚再回你。'],src:r.map(function(x){return [[x.e.page,x.e.head].filter(function(s,i,a){return s&&a.indexOf(s)===i;}).join(' › '),S.url(x.e)];}),more:r.length?[]:['賣房子要扣哪些錢','買房要準備多少錢','房子現在給孩子，還是以後再傳？']};
   });

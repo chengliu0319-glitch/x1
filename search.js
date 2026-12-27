@@ -129,10 +129,11 @@
   function clean(s) { return s.replace(/\s+/g, ' ').trim(); }
   function label(h) {
     if (h.matches('.qa summary')) { var c = h.cloneNode(true), n = c.querySelector('.n'); if (n) n.remove(); return clean(c.textContent); } /* 去掉題號 */
-    return clean(h.textContent).replace(/\s*\d+ 項$/, '');
+    var t = h.matches('summary') && h.querySelector('b,h3'); /* 收合框的標題只取第一行，不含說明和「看怎麼處理」 */
+    return clean((t || h).textContent).replace(/\s*\d+ 項$/, '');
   }
   function heads(root) {
-    return Array.prototype.filter.call(root.querySelectorAll(HEAD), function (h) { return !h.closest('.related,details.src,.lang-switch,.site-nav,.ss') && !h.matches('.section-title,.hero-role') && clean(h.textContent); });
+    return Array.prototype.filter.call(root.querySelectorAll(HEAD), function (h) { return !h.closest('.related,details.src,.lang-switch,.site-nav,.ss') && !h.matches('.section-title,.hero-role,summary h3') && clean(h.textContent); });
   }
   /* 跳轉用的記號：有翻譯代號的用代號(換語言也找得到)，沒有的用小標文字；同名的加上第幾個 */
   function key(h) { var d = h.hasAttribute('data-i18n') ? h : h.querySelector('[data-i18n]'); return d ? 'k:' + d.getAttribute('data-i18n') : label(h); }
