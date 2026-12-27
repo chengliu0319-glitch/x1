@@ -1157,11 +1157,9 @@ section.contact{background:linear-gradient(180deg,#0e1c2f,var(--navy))!important
 .pick a:focus-visible,.pick button:focus-visible,.path-news li a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (hover:hover){.pick a:hover,.path-news li a:hover{border-color:var(--wine);color:var(--wine)}}
 @media (min-width:700px){.path-news{grid-column:1/-1}.pick{max-width:420px}.path-news ul{grid-template-columns:repeat(6,minmax(0,1fr))}}
-/* 手機:「聯絡我」改成直的小方塊、收掉回頂端的箭頭,不要蓋住字 */
+/* 手機:收掉回頂端的箭頭,不要蓋住字(「聯絡我」小方塊在 contact.js) */
 @media (max-width:699px){
  .back-to-top{display:none!important}
- .cm-home .cm-fab{right:8px;flex-direction:column;gap:2px;width:60px;padding:5px 2px 6px;border-radius:12px;font-size:14px;line-height:1.15;text-align:center;justify-content:center}
- .cm-home .cm-fab img{width:36px;height:36px}
  .path p{padding-right:.6rem}
  .path-news li a{padding:.3rem .1rem;font-size:1rem}html:not([lang^=zh]) .path-news li a{font-size:.88rem}
 }
@@ -1625,6 +1623,6 @@ section.contact{background:linear-gradient(180deg,#0e1c2f,var(--navy))!important
   window.addEventListener('pagehide', function () { if (m.open) m.close(); });
 })();
 </script>
-<script src="../tools/line.js?v=2"></script><script src="../contact.js?v=6"></script><script src="../search.js?v=20261228b" defer></script>
+<script src="../tools/line.js?v=2"></script><script src="../contact.js?v=7"></script><script src="../search.js?v=20261228b" defer></script>
 </body>
 </html>

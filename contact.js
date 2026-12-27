@@ -14,7 +14,9 @@
    +'.cm a,.cm button{display:flex;align-items:center;justify-content:center;min-height:56px;padding:6px 10px;border:1px solid #14233a;border-radius:8px;background:#fffdf9;color:#14233a;font:700 18px/1.3 "Noto Sans TC",sans-serif;text-align:center;text-decoration:none;cursor:pointer}.cm .on{background:#14233a;color:#fff}.cm .full{grid-column:1/-1}.cm button{width:100%;min-height:48px;border-color:transparent;font-weight:500;font-size:16px;color:#5d5046}'
    +'.cm a:focus-visible,.cm button:focus-visible,.cm-fab:focus-visible{outline:3px solid #b98b3a;outline-offset:2px}@media print{.cm-fab{display:none}}'
    /* 試算頁手機底部的結果列:跟「聯絡我」排成同一排,名稱在上、金額在下 */
-   +'@media(max-width:1023px){.cm-pad .mini{right:calc(var(--cm-w,118px) + 22px);bottom:calc(14px + env(safe-area-inset-bottom,0px));flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:6px 14px;font-size:13px}.cm-pad .mini b{font-size:19px;line-height:1.25}}@media(max-width:359px){.mini~.cm-fab img,.cm-fab:has(~.mini) img{display:none}.mini~.cm-fab,.cm-fab:has(~.mini){padding-left:16px}}';
+   +'@media(max-width:1023px){.cm-pad .mini{right:calc(var(--cm-w,118px) + 22px);bottom:calc(14px + env(safe-area-inset-bottom,0px));flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:6px 14px;font-size:13px}.cm-pad .mini b{font-size:19px;line-height:1.25}}'
+   /* 手機:直的小方塊,少蓋住一點字 */
+   +'@media(max-width:699px){.cm-fab{right:8px;flex-direction:column;justify-content:center;gap:2px;width:60px;padding:5px 2px 6px;border-radius:12px;font-size:14px;line-height:1.15;text-align:center}.cm-fab img{width:36px;height:36px}.cm-pad .mini{right:calc(var(--cm-w,60px) + 16px);min-height:66px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}';
   document.head.appendChild(css);
   function txt(){return W[document.documentElement.lang]||W['zh-TW'];}
   /* 他正在看哪一頁的哪一段,一起帶過去 */
