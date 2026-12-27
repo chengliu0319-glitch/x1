@@ -205,3 +205,54 @@ footer{border-top-color:rgba(42,34,28,.1) !important}
 .top .home{font-size:22px !important;font-weight:600 !important;letter-spacing:.24em !important;text-decoration:none !important}
 @media(min-width:1024px){.top .home{font-size:24px !important}}
 /* ===== 子頁左上何文正放大 end ===== */
+/* ===== 稅法與法規區塊(2026-12-27) ===== */
+.lawjump{margin:18px 0 0}
+.lawjump a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--wine);border-radius:4px;color:var(--wine);
+ text-decoration:none;font-weight:600;letter-spacing:.06em;background:rgba(251,248,243,.9)}
+.lawjump a:hover{background:var(--wine);color:#fbf8f3}
+section.law{position:relative;margin-top:8px;padding:30px 20px 26px !important;border:1px solid rgba(122,46,46,.22) !important;border-top:4px solid var(--wine) !important;
+ border-radius:10px;background:linear-gradient(180deg,rgba(251,248,243,.96),rgba(246,238,228,.9));box-shadow:0 18px 44px rgba(60,40,24,.08);scroll-margin-top:16px}
+.law .lawtag{display:inline-block;font:600 12px/1 'Noto Serif TC',serif;letter-spacing:.3em;color:var(--wine);margin-bottom:12px}
+.law h2{margin-top:0}
+.law .lawintro{font-size:17px;line-height:1.85;color:#3a2f27;margin:10px 0 20px}
+.law h3.lawh{font-family:'Noto Serif TC',serif;font-size:19px;letter-spacing:.06em;color:var(--deep);margin:30px 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(42,34,28,.12)}
+.lawkeys{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lawkeys .lk{padding:16px 14px;border-radius:10px;background:#fffdf9;border:1px solid rgba(42,34,28,.08);box-shadow:0 10px 26px rgba(60,40,24,.06)}
+.lawkeys .lk b{display:block;font:700 26px/1.15 'Noto Serif TC',serif;color:var(--wine);letter-spacing:.02em}
+.lawkeys .lk span{display:block;margin-top:6px;font-weight:600;color:var(--deep);font-size:15px;line-height:1.5}
+.lawkeys .lk p{margin:6px 0 0;font-size:14px;line-height:1.6;color:#5a4c40}
+.lawavoid{margin-top:22px;padding:18px 16px 8px;border-radius:10px;background:#f7e9e4;border-left:4px solid var(--wine)}
+.lawavoid h3{margin:0 0 10px;font-family:'Noto Serif TC',serif;font-size:19px;color:var(--wine);letter-spacing:.06em}
+.lawavoid ol{list-style:none;margin:0;padding:0;counter-reset:av}
+.lawavoid li{counter-increment:av;position:relative;padding:10px 0 12px 38px;border-top:1px solid rgba(122,46,46,.14)}
+.lawavoid li:first-child{border-top:0}
+.lawavoid li::before{content:counter(av);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;background:var(--wine);color:#fbf8f3;
+ font:600 14px/26px 'Noto Serif TC',serif;text-align:center}
+.lawavoid li b{display:block;color:var(--deep);font-size:16px}
+.lawavoid li p{margin:4px 0 0;font-size:15px;line-height:1.7;color:#4a3d33}
+details.lawstage{margin:10px 0;border-radius:10px;background:#fffdf9;border:1px solid rgba(42,34,28,.1)}
+details.lawstage>summary,details.lawmore>summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:600;color:var(--deep);display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.lawstage>summary::-webkit-details-marker,details.lawmore>summary::-webkit-details-marker{display:none}
+details.lawstage>summary::after,details.lawmore>summary::after{content:"+";font:400 22px/1 serif;color:var(--wine)}
+details[open].lawstage>summary::after,details[open].lawmore>summary::after{content:"−"}
+details.lawstage>summary small{font-weight:400;color:#7a6a5c;margin-left:auto}
+details.lawstage .tbl{margin:0 12px 12px;box-shadow:none !important}
+.law .lawnote{margin:14px 0 0;padding:12px 14px;border-radius:8px;background:rgba(42,34,28,.04);font-size:15px;line-height:1.75}
+.lawwho{display:grid;gap:10px}
+.lawwho .lw{padding:14px 16px;border-radius:10px;background:#fffdf9;border:1px solid rgba(42,34,28,.08)}
+.lawwho .lw b{display:block;color:var(--wine);margin-bottom:4px}
+.lawwho .lw p{margin:0;font-size:15px;line-height:1.75}
+.law ul.lawrules{margin:12px 0 0;padding-left:20px}
+.law ul.lawrules li{margin:6px 0;line-height:1.75;font-size:15px}
+details.lawmore{margin:12px 0;border-radius:10px;background:#fffdf9;border:1px solid rgba(42,34,28,.1)}
+details.lawmore .in{padding:0 16px 14px}
+details.lawmore .in p{line-height:1.8;margin:6px 0}
+.law ul.lawstuck{margin:10px 0 0;padding-left:20px}
+.law ul.lawstuck li{margin:6px 0;line-height:1.75;font-size:15px}
+.law .lawfoot{margin:20px 0 0;font-size:14px;color:#6a5a4c;line-height:1.7}
+@media(min-width:700px){
+ section.law{padding:38px 34px 32px !important}
+ .lawkeys{grid-template-columns:repeat(4,1fr)}
+ .lawwho{grid-template-columns:repeat(3,1fr)}
+}
+/* ===== 稅法與法規區塊 end ===== */
