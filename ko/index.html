@@ -1024,6 +1024,69 @@ section:not(.hero){padding-top:4.25rem !important;padding-bottom:4.25rem !import
 }
 
 </style>
+<style id="heronavy">
+/* ===== 2026-12-27 首屏深藍 v2(精修):參考 Julius Bär、Elm Ridge、Aman、George Yachts;首屏以下大方向照原樣,只細修 ===== */
+:root{--navy:#0c1828;--navy-2:#13233a;--gold:#c2a46e;--gold-soft:rgba(194,164,110,.38);--cream:#f4efe6;--mist:#b9c1cc}
+/* 首屏:深藍帶一點由上往下的光,不是死平的藍 */
+.hero{background:radial-gradient(ellipse 70% 55% at 80% 0%,rgba(194,164,110,.10),rgba(194,164,110,0) 70%),linear-gradient(180deg,#0e1c2f 0%,var(--navy) 100%) !important;
+ box-shadow:0 0 0 100vmax var(--navy) !important;clip-path:inset(0 -100vmax) !important;color:var(--cream) !important;border-top:0 !important;border-bottom:1px solid var(--gold-soft) !important;position:relative}
+/* 品牌小標:前面一條金色細線,不放在字下面 */
+.brand-kicker{color:var(--gold) !important;font-family:'Noto Serif TC',serif;font-size:.78rem !important;letter-spacing:.42em !important;font-weight:500 !important;display:flex;align-items:center;gap:.9rem}
+.brand-kicker::after{display:none !important;content:none !important}
+.brand-kicker::before{content:"";width:28px;height:1px;background:var(--gold);flex:none}
+/* 照片:往右推到螢幕邊,右邊切掉一點點做延伸感;白色細框放在照片裡面,只畫上、左、下三邊,右邊開口跟著照片延伸出去。
+   照片用 hero-frame.jpg:原照上方補 90px 背景、下方補 60px 深色西裝色,讓框線落在頭頂上方和貓掌下方,不會切到頭髮和貓 */
+html,body{overflow-x:clip}
+.hero-photo{position:relative;border:0 !important;border-radius:0 !important;padding:0 !important;box-shadow:none !important;background:transparent !important;aspect-ratio:auto !important;height:auto !important;align-self:start !important;overflow:hidden !important;margin:0 0 2.25rem 1.5rem !important;width:auto !important}
+.hero-photo::after{content:"" !important;position:absolute;top:12px;bottom:12px;left:12px;right:-2px;border:1px solid rgba(244,239,230,.62);border-right:0;pointer-events:none}
+.hero-photo img{width:108% !important;max-width:none !important;height:auto !important;aspect-ratio:auto !important;object-fit:fill !important;display:block;filter:saturate(.92) contrast(1.03)}
+/* 名字、職稱、介紹 */
+.hero-name{color:var(--cream) !important;-webkit-text-fill-color:var(--cream) !important;border-left:0 !important;padding-left:0 !important;font-weight:400 !important;letter-spacing:.22em !important}
+.hero-role{color:var(--gold) !important;padding-left:1.5rem !important;font-family:'Noto Serif TC',serif !important;font-size:.74rem !important;font-weight:500 !important;letter-spacing:.26em !important;line-height:1.9 !important;margin-top:.9rem !important}
+.hero-slogan{color:var(--mist) !important;border-top:0 !important;font-weight:300;letter-spacing:.03em;line-height:2.05 !important;max-width:34em}
+/* 按鈕:主要是米白實心配深藍字,次要是金色細框;直角 */
+.hero a{text-decoration:none !important}
+.hero .btn{border-radius:0 !important;letter-spacing:.16em !important;font-size:.92rem !important;padding:1rem 2rem !important;transition:background .3s,color .3s,border-color .3s}
+.hero .btn-primary{background:var(--cream) !important;color:var(--navy) !important;border:1px solid var(--cream) !important;box-shadow:none !important}
+.hero .btn-primary i{color:var(--navy) !important}
+.hero .btn-primary:hover{background:transparent !important;color:var(--cream) !important}
+.hero .btn-primary:hover i{color:var(--cream) !important}
+.hero .btn-secondary{background:transparent !important;border:1px solid var(--gold-soft) !important;color:var(--cream) !important}
+.hero .btn-secondary:hover{border-color:var(--gold) !important;color:var(--gold) !important}
+/* 左上目錄、右上語言:深藍半透明、金色細框、直角 */
+.site-nav summary,.lang-switch summary{background:rgba(12,24,40,.82) !important;color:var(--cream) !important;border:1px solid var(--gold-soft) !important;border-radius:0 !important;box-shadow:none !important;letter-spacing:.08em}
+.site-nav summary i,.lang-switch summary i{color:var(--gold) !important}
+.nav-menu,.lang-menu{border-radius:0 !important}
+
+/* ===== 首屏以下:大方向不動,只細修 ===== */
+/* 內文字距與行高稍微放鬆 */
+.about-text,section p{letter-spacing:.02em}
+/* 首屏以下的主要按鈕改同一個深藍,滑過去變酒紅,跟首屏呼應 */
+section:not(.hero) .btn-primary{background:var(--navy) !important;border-radius:0 !important;letter-spacing:.16em}
+section:not(.hero) .btn-primary:hover{background:var(--wine) !important}
+section:not(.hero) .btn-secondary{border-radius:0 !important}
+/* 卡片圓角收小、陰影更淡,看起來更俐落 */
+.glass-card,.service-card,.testimonial-card,.portfolio-card,.faq-item,.stats li,.contact-card,.social-btn{border-radius:4px !important;box-shadow:0 8px 24px rgba(40,30,20,.05) !important}
+.portfolio-img-wrapper{border-radius:4px 4px 0 0 !important}
+/* 數字列:數字用細明體、細一點 */
+.stats li b{font-weight:500 !important;letter-spacing:.02em}
+/* 頁尾連結不加底線 */
+.footer-nav a{text-decoration:none !important}
+.back-to-top{border-radius:0 !important}
+.scroll-progress-bar{background:var(--gold) !important}
+
+@media (min-width:1024px){
+ .hero{padding-top:6rem !important;padding-bottom:5rem !important;column-gap:4.5rem !important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) !important}
+ /* 電腦:文字在左、照片在右,照片一路延伸到螢幕右邊 */
+ .brand-kicker{grid-column:1 !important;grid-row:1 !important}
+ .hero-name,.hero-role,.hero-slogan,.hero-cta{grid-column:1 !important}
+ .hero-photo{grid-column:2 !important;grid-row:1/7 !important;margin:0 calc(-3.5rem - max(0px, (100vw - 1200px) / 2)) 0 0 !important}
+ .hero-photo::after{top:16px;bottom:16px;left:16px}
+ .hero-photo img{width:104% !important}
+ .hero-role{padding-left:0 !important}
+ .hero-name{font-size:4.2rem !important}
+}
+</style>
 </head>
 <body>
     <a class="skip-link" href="#main"><span data-i18n="skip">본문으로 건너뛰기</span></a>
@@ -1057,7 +1120,7 @@ section:not(.hero){padding-top:4.25rem !important;padding-bottom:4.25rem !import
             <p class="brand-kicker" lang="en">HO WEN-CHENG</p>
             <div class="hero-photo">
                 <!-- 首屏大照片,不使用 lazy loading -->
-                <img src="../images/hero.jpg" alt="何文正與他的貓" fetchpriority="high">
+                <img src="../images/hero-frame.jpg" alt="何文正與他的貓" fetchpriority="high">
             </div>
             <h1 class="hero-name slide-up delay-1">何文正</h1>
             <h2 class="hero-role slide-up delay-1">Real Estate Consultant & Renovation Advisor</h2>
