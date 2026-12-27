@@ -1,12 +1,12 @@
 /* 背後團隊的介紹(五語)，試算頁和新聞頁共用。放在 strings.js 後面、core.js 前面 */
 (function(){var S={
 "zh-Hant": {
-"team_s": "我背後有律師、代書和顧問團隊。我知道的馬上回你，不懂的，第一時間幫你問到正確的答案。",
-"team_x": "我答不出來的，會請教背後的律師、代書和顧問團隊，再回覆你。"
+"team_s": "我知道的馬上回你。不懂的，我去問背後的律師、代書和顧問，問到正確的答案再跟你說。",
+"team_x": "我答不出來的，會去問背後的律師、代書和顧問團隊，再回覆你。"
 },
 "zh-Hans": {
-"team_s": "我背后有律师、代书和顾问团队。我知道的马上回你，不懂的，第一时间帮你问到正确的答案。",
-"team_x": "我答不出来的，会请教背后的律师、代书和顾问团队，再回复你。"
+"team_s": "我知道的马上回你。不懂的，我去问背后的律师、代书和顾问，问到正确的答案再跟你说。",
+"team_x": "我答不出来的，会去问背后的律师、代书和顾问团队，再回复你。"
 },
 "en": {
 "team_s": "I have lawyers, land registration agents and advisers behind me. What I know, I answer right away. What I do not, I ask them at once and come back to you with the right answer.",
