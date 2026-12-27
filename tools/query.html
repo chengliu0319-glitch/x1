@@ -3,30 +3,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>查地號、公告現值、使用分區|何文正</title>
-<meta name="description" content="這些資料以政府網站為準，我直接把入口整理在這裡。">
+<title>地籍圖、地號、使用分區查詢|何文正</title>
+<meta name="description" content="有地號就選地段一鍵開圖，沒有地號就用位置查。
+資料都以政府網站為準。">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=cwTeXKai&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../global/style.css?v=luxe2">
-<link rel="stylesheet" href="tools.css?v=10">
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<link rel="stylesheet" href="tools.css?v=11">
 </head>
 <body data-title="q_title"><a class="skip-link" href="#main"><span data-i18n="skip">跳到主要內容</span></a><div class="page">
 <header class="top"><a class="home" href="../">何文正</a><div class="right"><details class="lang-switch" id="langSwitch"><summary aria-label="Language / 語言"><span id="langCurrent">繁體中文</span></summary><div class="lang-menu"><button type="button" data-lang="zh-Hant" lang="zh-TW">繁體中文</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-Hans" lang="zh-CN">简体中文</button><button type="button" data-lang="ja" lang="ja">日本語</button><button type="button" data-lang="ko" lang="ko">한국어</button></div></details><a class="back" href="./"><span data-i18n="list_back">← 工具列表</span></a></div></header>
-<nav class="crumbs" aria-label="目前位置"><a href="../"><span data-i18n="crumb_home">首頁</span></a><span class="sep">›</span><a href="./"><span data-i18n="crumb_tools">稅費試算工具</span></a><span class="sep">›</span><span aria-current="page"><span data-i18n="q_title">查地號、公告現值、使用分區</span></span></nav>
+<nav class="crumbs" aria-label="目前位置"><a href="../"><span data-i18n="crumb_home">首頁</span></a><span class="sep">›</span><a href="./"><span data-i18n="crumb_tools">稅費試算工具</span></a><span class="sep">›</span><span aria-current="page"><span data-i18n="q_title">地籍圖、地號、使用分區查詢</span></span></nav>
 <main id="main">
-<section class="hero"><h1><span data-i18n="q_title">查地號、公告現值、使用分區</span></h1><p class="lead"><span data-i18n="q_lead">這些資料以政府網站為準，我直接把入口整理在這裡。
-土地使用分區各縣市有自己的查詢系統，不確定怎麼查可以直接問我。</span></p></section><section><div class="tgrid"><a class="tcard" href="https://easymap.land.moi.gov.tw" target="_blank" rel="noopener"><span class="no">1</span><div><h3><span data-i18n="q1_t">地籍圖資網路便民服務系統</span></h3><p><span data-i18n="q1_d">輸入門牌就能查地號，也能看公告土地現值、公告地價和地籍圖。</span></p><span class="tag" data-i18n="q_open">開啟政府網站 ↗</span></div></a><a class="tcard" href="https://lvr.land.moi.gov.tw" target="_blank" rel="noopener"><span class="no">2</span><div><h3><span data-i18n="q2_t">不動產交易實價查詢服務網</span></h3><p><span data-i18n="q2_d">查附近的實際成交價格，估房子現在的行情。</span></p><span class="tag" data-i18n="q_open">開啟政府網站 ↗</span></div></a></div></section><section><div class="note-box"><b><span data-i18n="q_where_t">試算會用到的數字去哪裡找</span></b><span data-i18n="q_where">公告土地現值、前次移轉現值：土地登記謄本、地籍圖資網站。
+<section class="hero"><h1><span data-i18n="q_title">地籍圖、地號、使用分區查詢</span></h1><p class="lead"><span data-i18n="q_lead">有地號就選地段一鍵開圖，沒有地號就用位置查。
+資料都以政府網站為準。</span></p></section><section class="qmap"><div class="fbox"><h2><span data-i18n="q_b1">用地號，一鍵開地籍圖</span></h2><div class="q3"><div class="field"><label for="city"><span data-i18n="q_city">縣市</span></label><select id="city"></select></div><div class="field"><label for="dist"><span data-i18n="q_dist">鄉鎮市區</span></label><select id="dist"></select></div><div class="field"><label for="sec"><span data-i18n="q_sec">地段</span></label><select id="sec"></select></div><div class="field"><label for="no1"><span data-i18n="q_no">地號</span></label><div class="unit"><input id="no1" type="number" inputmode="numeric" step="1" min="1" max="9999"><span>－</span><input id="no2" type="number" inputmode="numeric" step="1" min="0" max="9999" aria-label="sub number"></div></div></div><div class="hint" data-i18n="q_no_h">母號和子號。例如 17-1 就填 17 和 1，沒有子號就空白。</div><p class="qnow" id="now" aria-live="polite"></p><div class="btnrow"><a class="btn" id="go" target="_blank" rel="noopener" data-i18n="q_go">開地籍圖 ↗</a><button type="button" class="btn ghost" id="copy" data-i18n="q_copy">複製地段、地號</button><a class="btn ghost" id="goZ" target="_blank" rel="noopener" data-i18n="q_go_z">開國土功能分區圖 ↗</a></div><p class="msg"><span data-i18n="q_fall">國土測繪中心的圖臺如果沒有自動跳到這塊地，用複製的地段、地號在圖臺裡查一次就好。國土功能分區是草案，還沒正式實施，只供參考。</span></p></div><div class="fbox"><h2><span data-i18n="q_b2">用位置查，看分區和段界</span></h2><div class="field"><label for="ll"><span data-i18n="q_ll">貼上座標</span></label><div class="unit"><input id="ll" type="text" inputmode="text" autocomplete="off" placeholder="24.1477, 120.6736"><button type="button" class="btn ghost" id="loc" data-i18n="q_loc">用我現在的位置</button></div><div class="hint" data-i18n="q_ll_h">在 Google 地圖長按那個點，複製座標貼進來，例如 24.1477, 120.6736。也可以直接點下面的地圖。</div><div class="hint warn" id="llm" role="status"></div></div><div id="map"></div><p class="msg warn" id="tile"></p><div class="btnrow"><a class="btn" id="goM" target="_blank" rel="noopener" data-i18n="q_map_go">在這個位置開地籍圖 ↗</a></div></div></section><section><h2 class="gh"><span data-i18n="q_b3">其他官方查詢</span></h2><div class="tgrid"><a class="tcard" href="https://easymap.land.moi.gov.tw" target="_blank" rel="noopener"><span class="no">1</span><div><h3><span data-i18n="q1_t">地籍圖資網路便民服務系統</span></h3><p><span data-i18n="q1_d">輸入門牌就能查地號，也能看公告土地現值、公告地價和地籍圖。</span></p><span class="tag" data-i18n="q_open">開啟政府網站 ↗</span></div></a><a class="tcard" href="https://lvr.land.moi.gov.tw" target="_blank" rel="noopener"><span class="no">2</span><div><h3><span data-i18n="q2_t">不動產交易實價查詢服務網</span></h3><p><span data-i18n="q2_d">查附近的實際成交價格，估房子現在的行情。</span></p><span class="tag" data-i18n="q_open">開啟政府網站 ↗</span></div></a><a class="tcard" href="https://luz.nlma.gov.tw/web/" target="_blank" rel="noopener"><span class="no">3</span><div><h3><span data-i18n="q3_t">全國土地使用分區資料查詢系統</span></h3><p><span data-i18n="q3_d">用地號查都市計畫分區，或非都市土地的分區和編定。</span></p><span class="tag" data-i18n="q_open">開啟政府網站 ↗</span></div></a><a class="tcard" href="https://nluz.nlma.gov.tw/ex3s/ExWeb.aspx" target="_blank" rel="noopener"><span class="no">4</span><div><h3><span data-i18n="q4_t">國土功能分區圖查詢</span></h3><p><span data-i18n="q4_d">看農地在國土計畫下會是哪一類。各縣市的草案，預定 2031 年 4 月底前上路。</span></p><span class="tag" data-i18n="q_open">開啟政府網站 ↗</span></div></a><a class="tcard" href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener"><span class="no">5</span><div><h3><span data-i18n="q5_t">國土測繪圖資服務雲</span></h3><p><span data-i18n="q5_d">地籍圖、空照圖、土地利用現況疊在一起看。</span></p><span class="tag" data-i18n="q_open">開啟政府網站 ↗</span></div></a></div></section><section><div class="note-box"><b><span data-i18n="q_where_t">試算會用到的數字去哪裡找</span></b><span data-i18n="q_where">公告土地現值、前次移轉現值：土地登記謄本、地籍圖資網站。
 房屋評定現值：房屋稅單。
-申報地價：地價稅單。</span></div></section>
-<section class="related"><h2><span data-i18n="rel">你可能也想看</span></h2><div class="rgrid"><a class="rcard" href="sell.html"><b><span data-i18n="c2_t">賣房稅費試算</span></b><span><span data-i18n="c2_d">扣掉稅、仲介費和貸款，實際拿到多少。物價指數自動帶入，舊制、繼承、特殊情形都能算。</span></span></a><a class="rcard" href="transfer.html"><b><span data-i18n="c3_t">過戶方式比較</span></b><span><span data-i18n="c3_d">贈與、繼承、賣給孩子，現在各繳多少，加上孩子日後再賣的稅，總共哪個省。</span></span></a></div></section>
+申報地價：地價稅單。</span></div><details class="src"><summary><span data-i18n="src">資料出處</span></summary><ul><li><a href="https://data.gov.tw/dataset/102010" target="_blank" rel="noopener">內政部國土測繪中心:地段清單(2026-10-22)</a></li><li><a href="https://maps.nlsc.gov.tw/S09SOA/homePage.action?Language=ZH" target="_blank" rel="noopener">內政部國土測繪中心:圖資服務</a></li></ul></details></section>
+<section class="related"><h2><span data-i18n="rel">你可能也想看</span></h2><div class="rgrid"><a class="rcard" href="farm.html"><b><span data-i18n="c14_t">農地、農舍稅費試算</span></b><span><span data-i18n="c14_d">農地或農舍要賣、贈與、繼承，或每年持有，有農用證明和沒有農用證明各繳多少。</span></span></a><a class="rcard" href="farmhouse.html"><b><span data-i18n="c9_t">農舍資格自評</span></b><span><span data-i18n="c9_d">用勾選的方式，先看這塊農地有沒有機會蓋農舍。</span></span></a><a class="rcard" href="sell.html"><b><span data-i18n="c2_t">賣房稅費試算</span></b><span><span data-i18n="c2_d">扣掉稅、仲介費和貸款，實際拿到多少。物價指數自動帶入，舊制、繼承、特殊情形都能算。</span></span></a></div></section>
 </main>
 <footer><p><span data-i18n="disc">試算只供參考，實際金額以稅單、地政事務所和個案狀況為準。</span></p><p class="lnote"><span data-i18n="lang_note">稅務和登記的正式用語以中文為準。</span></p><p><a class="btn" href="../#contact"><span data-i18n="contact">跟我聯絡</span></a></p><p class="copy">© 2026 何文正</p></footer>
 </div>
-<script src="strings.js?v=10"></script>
-<script src="core.js?v=10"></script>
-
+<script src="leaflet/leaflet.js"></script>
+<script>window.L_=L.noConflict();window.SEC={};</script>
+<script src="strings.js?v=11"></script>
+<script src="core.js?v=11"></script>
+<script>(function(){
+var $=function(i){return document.getElementById(i);},K='tool:query',N='https://maps.nlsc.gov.tw/T09/mapshow.action?';
+/* 縣市:代碼、名稱、地圖中心 */
+var C=[['A','臺北市',25.0375,121.5637],['F','新北市',25.012,121.4657],['H','桃園市',24.9936,121.301],['B','臺中市',24.1618,120.6469],['D','臺南市',22.9997,120.227],['E','高雄市',22.6273,120.3014],['C','基隆市',25.1276,121.7392],['O','新竹市',24.8039,120.9647],['J','新竹縣',24.8387,121.0177],['K','苗栗縣',24.5602,120.8214],['N','彰化縣',24.0518,120.5161],['M','南投縣',23.9037,120.6903],['P','雲林縣',23.7092,120.4313],['I','嘉義市',23.4801,120.4491],['Q','嘉義縣',23.4518,120.2555],['T','屏東縣',22.6727,120.487],['G','宜蘭縣',24.7021,121.7378],['U','花蓮縣',23.9872,121.6015],['V','臺東縣',22.7583,121.1444],['X','澎湖縣',23.5711,119.5793],['W','金門縣',24.4493,118.3767],['Z','連江縣',26.1608,119.9517]];
+var st={},pt=null,map,mark;try{st=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){st={};}
+var pad=function(n){return ('000'+n).slice(-4);},num=function(id){var n=Math.floor(T.v(id));return n>0&&n<1e4?n:0;},one=function(c){return C.filter(function(x){return x[0]===c;})[0];};
+function opts(e,list,keep){e.innerHTML='<option value="" data-i18n="q_pick">'+L('q_pick')+'</option>';list.forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=x[1];e.appendChild(o);});e.disabled=!list.length;e.value=keep||'';if(e.selectedIndex<0)e.value='';}
+function link(id,u){var a=$(id);if(u){a.href=u;a.removeAttribute('aria-disabled');}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');}}
+function load(c,then){if(!c)return then();if(SEC[c])return then();var s=document.createElement('script');s.src='sec/'+c+'.js';s.onload=then;document.head.appendChild(s);}
+function dist(keep){var d=SEC[$('city').value]||{};opts($('dist'),Object.keys(d).map(function(k){return [k,d[k][0]];}),keep);}
+function sec(keep){var d=(SEC[$('city').value]||{})[$('dist').value];opts($('sec'),d?d[1]:[],keep);}
+function name(){var c=$('city'),d=$('dist'),s=$('sec'),n=num('no1'),k=num('no2');return c.value&&d.value&&s.value&&n?{c:c.options[c.selectedIndex].text,d:d.options[d.selectedIndex].text,s:s.options[s.selectedIndex].text,n:n+(k?'-'+k:''),code:s.value,p:pad(n)+pad(k)}:null;}
+function draw(){
+ var x=name(),c=$('city').value;
+ link('go',x&&N+'In_type=web&county='+c+'&parno='+x.code+x.p+'&layers=PHOTO2_B&overlay=DMAPS');
+ link('goZ',c&&'https://nluz.nlma.gov.tw/ex3smap/default.aspx?CN='+encodeURIComponent(one(c)[1]));
+ $('copy').disabled=!x;$('now').innerHTML=x?'<b></b><span class="sub"></span>':'';
+ if(x){$('now').firstChild.textContent=L('q_ready',x.c,x.d,x.s,x.n);$('now').lastChild.textContent=L('q_code',x.code)+'・'+x.p;}else $('now').textContent=L('q_need');
+ link('goM',pt&&N+'language=ZH&lat='+pt[0].toFixed(6)+'&lon='+pt[1].toFixed(6)+'&zoom=18');
+}
+function save(){try{localStorage.setItem(K,JSON.stringify({c:$('city').value,d:$('dist').value,s:$('sec').value,a:$('no1').value,b:$('no2').value}));}catch(e){}draw();}
+function spot(a,b,z){pt=[a,b];$('ll').value=a.toFixed(6)+', '+b.toFixed(6);$('llm').textContent='';if(map){if(mark)mark.setLatLng(pt);else mark=L_.circleMarker(pt,{radius:9,color:'#8a3b12',weight:3,fillOpacity:.25}).addTo(map);if(z)map.setView(pt,17);}draw();}
+var L_=window.L_;
+opts($('city'),C.map(function(x){return [x[0],x[1]];}),st.c||'B');$('no1').value=st.a||'';$('no2').value=st.b||'';
+load($('city').value,function(){dist(st.d);sec(st.s);draw();});
+$('city').onchange=function(){var c=this.value;dist();sec();load(c,function(){if($('city').value===c){dist();sec();save();}});var x=one(c);if(x&&map&&!pt)map.setView([x[2],x[3]],13);save();};
+$('dist').onchange=function(){sec();save();};$('sec').onchange=save;$('no1').oninput=$('no2').oninput=save;
+$('copy').onclick=function(){var x=name(),b=this,f=function(k){b.textContent=L(k);setTimeout(function(){b.textContent=L('q_copy');},2000);};if(!x)return;try{navigator.clipboard.writeText(x.c+x.d+x.s+' '+x.n+' 地號（地段代碼 '+x.code+'）').then(function(){f('sl_copied');},function(){f('sl_copyfail');});}catch(e){f('sl_copyfail');}};
+$('loc').onclick=function(){if(!navigator.geolocation){$('llm').textContent=L('q_noloc');return;}navigator.geolocation.getCurrentPosition(function(p){spot(p.coords.latitude,p.coords.longitude,1);},function(){$('llm').textContent=L('q_noloc');},{enableHighAccuracy:true,timeout:15000});};
+$('ll').onchange=function(){if(!this.value.trim()){return;}var m=this.value.match(/(\d+(?:\.\d+)?)[^\d.]+(\d+(?:\.\d+)?)/),a=m&&+m[1],b=m&&+m[2];if(m&&a>100){var t=a;a=b;b=t;}if(m&&a>=21&&a<=27&&b>=118&&b<=123)spot(a,b,1);else $('llm').textContent=L('q_badll');};
+/* 地圖:國土測繪中心免申請的 WMTS 圖層 */
+if(L_){
+ var W=function(id,o){return L_.tileLayer('https://wmts.nlsc.gov.tw/wmts/'+id+'/default/GoogleMapsCompatible/{z}/{y}/{x}',Object.assign({maxZoom:20,maxNativeZoom:19,attribution:'<a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">內政部國土測繪中心</a>'},o));};
+ var c0=one($('city').value)||C[3];map=L_.map('map',{scrollWheelZoom:false}).setView([c0[2],c0[3]],13);map.attributionControl.setPrefix('');
+ var base={q_l_map:W('EMAP5'),q_l_photo:W('PHOTO2')},ov={q_l_sect:W('LANDSECT',{opacity:.9}),q_l_z1:W('nURBAN1',{opacity:.5}),q_l_z2:W('nURBAN2',{opacity:.5}),q_l_geo:W('GeoSensitive',{opacity:.5}),q_l_liq:W('SoilLiquefaction',{opacity:.5})},ctl,good=0,bad=0;
+ base.q_l_map.addTo(map);ov.q_l_sect.addTo(map);
+ [base,ov].forEach(function(g){for(var k in g)g[k].on('tileload',function(){good++;$('tile').textContent='';}).on('tileerror',function(){if(++bad>3&&!good)$('tile').textContent=L('q_tile');});});
+ var layers=function(){if(ctl)ctl.remove();var f=function(g){var o={};for(var k in g)o[L(k)]=g[k];return o;};ctl=L_.control.layers(f(base),f(ov),{collapsed:innerWidth<700}).addTo(map);};
+ map.on('click',function(e){spot(e.latlng.lat,e.latlng.lng);});
+}
+window.calc=function(){draw();if(layers)layers();};window.calc();
+})();</script>
 </body>
 </html>

@@ -106,3 +106,16 @@ a.tcard:hover{border-color:rgba(107,74,48,.35)}
 @media(max-width:1023px){.mini{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:6px 18px;border-radius:16px;background:var(--acc);color:#fbf7f0;text-decoration:none;font-size:14px;line-height:1.35;box-shadow:0 4px 16px rgba(84,61,38,.25);transition:opacity .2s}.mini b{font-size:20px;white-space:nowrap}.mini.off,.mini.none{opacity:0;pointer-events:none}}
 @media(min-width:1024px){.calc .rcol{position:sticky;top:16px}.calc .rcol .result{position:static}}
 @media print{.two{display:block!important}.form{columns:auto!important}body,.page{background:#fff!important;box-shadow:none!important}.top .right,.crumbs,.skip-link,.acts,.btnrow,.related,.src,.mini,footer .btn,.lnote,.form .hint,.hero .lead{display:none!important}.page,main,footer{max-width:none!important}section{padding:10px 0;border:0}.pr-only{display:block}.calc{display:block!important}.form{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px}.fbox,.result{box-shadow:none;break-inside:avoid;padding:10px 14px}.result{break-inside:auto}.field{margin-bottom:6px;grid-template-columns:1.2fr 1fr;align-items:center}.field input,.field select{min-height:28px!important;font-size:13px!important;padding:0 6px!important}.field label,.check,.rows{font-size:13px}.rcol{margin-top:12px}.cmp{grid-template-columns:repeat(3,1fr)!important;gap:8px}.sched{max-height:none}}
+
+/* 地籍圖查詢 */
+.qmap{display:grid;gap:14px}.qmap h2{font-family:'Noto Serif TC',serif;font-size:20px;margin:0 0 12px}
+.q3{display:grid;gap:0 14px}.q3 .field{margin-bottom:12px}
+@media(min-width:700px){.q3{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.field input[type=text]{width:100%;min-width:0;min-height:46px;padding:0 12px;border:1px solid rgba(107,74,48,.25);border-radius:12px;background:#fffdf9;font:inherit;font-size:16px;color:var(--ink)}
+.qnow{margin:12px 0;font-size:17px;line-height:1.5}.qnow .sub{display:block;font-size:13px;color:var(--ink2)}
+.btn[aria-disabled=true],.btn:disabled{opacity:.45;pointer-events:none}
+#map{height:420px;border-radius:14px;border:1px solid var(--line);z-index:0;margin-top:12px}
+#map .leaflet-control-layers{font:14px/1.7 'Noto Sans TC',sans-serif}
+.hint.warn{color:#8a3b12}.hint.warn:empty,#tile:empty{display:none}
+.qmap .btnrow{margin-top:12px}
+@media(max-width:699px){.qmap .unit:has(#loc){flex-wrap:wrap}.qmap #ll{flex:1 1 100%}.qmap .btnrow .btn{flex:1 1 100%;text-align:center}}

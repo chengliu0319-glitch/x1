@@ -46,4 +46,21 @@ o=sl({acq:'2005-01-01',oldMode:'std'});eq('舊制標準',o.at(128e5).ht,8e5*.3*.
 o=sl({area:600,den:1,prev:20000,lself:'life'});eq('300㎡',o.lt,o.inc*.5*.1+o.ltGen*.5);
 // 房屋稅
 eq('房屋稅',E.houseRate('one',1,'tpe',4e6),.012,0);eq('空屋六都3戶',E.houseRate('other',3,'txg',1),.038,0);eq('空屋其他1戶',E.houseRate('other',1,'oth',1),.026,0);
+// 農地、農舍。例子:東森國際地產試算(3,000㎡、前次 1,200、指數 135%、現值 3,500 -> 漲價 564 萬、稅約 119 萬)
+const fm=o=>E.farm(Object.assign({mode:'sell',area:3000,num:1,den:1,now:3500,prev:1200,prevYm:'2001-06',acq:'2001-06-01',date:'2026-12-27',cpi:135,v2000:0,hasH:false,hval:0,hprice:0,hcost:0,pct:20,hdone:'',marg:.12,price:13e6,how:'buy',inhAcq:'',cost:9e6,improve:0,res:true,buyer:'p',agent:0,scr:35e4,used:0,heir:true,year:'2027',other:3e7,spouse:true,kids:2,decl:0,city:'txg',use:'one'},o));
+let f=fm({});eq('農地漲價',f.inc,5640000);eq('農地土增稅',f.lt0,564e4*.28-486e4*.08);eq('農用不課徵',f.yes.tax,0);eq('舊制土地免所得稅',f.no.land,0);
+eq('賣給公司不能免',fm({buyer:'co'}).yes.tax,f.no.tax);
+// 2020 年取得:(1,300-900-35-漲價)×20%;漲價 = 3000×(3500-3100×1.10)=27 萬
+f=fm({acq:'2020-01-01',prev:3100,prevYm:'2020-01',cpi:110});eq('農地房地合一',f.no.land,(13e6-9e6-35e4-27e4)*.2);eq('農地免房地合一',f.yes.land,0);
+// 農舍一律舊制:(300-220)萬 ×12%,不看取得日期
+f=fm({hasH:true,hval:6e5,hprice:3e6,hcost:22e5,scr:0,acq:'2020-01-01'});eq('農舍所得稅',f.yes.tax,8e5*.12);eq('農舍沒成本用現值比例',fm({hasH:true,hval:6e5,hprice:3e6}).yes.house,6e5*.2*.12);
+eq('農舍5年鎖定',fm({hasH:true,hdone:'2023-01-01'}).locked?1:0,1,0);eq('農舍滿5年',fm({hasH:true,hdone:'2021-12-01'}).locked?1:0,0,0);
+eq('2000 年原地價',fm({v2000:2000,cpi:140}).inc,3000*(3500-2800));
+// 贈與、繼承、持有
+f=fm({mode:'gift',hasH:true,hval:6e5});eq('農地贈與有農用',f.yes.gt,0);eq('農地贈與沒農用',f.no.gt,(10.5e6+6e5-f.lt0-36000-273e4)*.1);
+f=fm({mode:'inherit'});eq('農地繼承補稅',f.back,105e4);eq('農地地價稅',fm({mode:'hold',decl:2e6}).no.land,2e6*.015-1741000*.005);
+// 遺產稅 2026-09 新制。工商時報例:遺產 4,000 萬、贈與長孫 200 萬、稅 200 萬 -> 受贈人 10 萬
+f=es({cash:38e6,gift2:2e6});eq('受贈人比例',f.giftee,f.tax*.05);eq('配偶贈與計入請求權',es({cash:2e7,gift2:5e6,gift2s:5e6,mar:1e7,smar:2e6}).claim,65e5);
+eq('高價住宅每坪',sl({acq:'2010-01-01',city:'tpe',oldMode:'std',ping:10}).at(13e6).o.kind==='hi'?1:0,1,0);
+eq('新竹縣 1% 門檻',E.houseRate('one',1,'hsq',18e5),.012,0);
 console.log(n+' 項,失敗 '+bad);
