@@ -1,9 +1,9 @@
 /* 全站搜尋(2026-12-27)
-   - 首頁:大照片下面的搜尋框,加上右上角的放大鏡;其他頁:頁首的「搜尋」按鈕。
-   - 要搜尋哪些頁由 sitemap.xml 決定,內容在使用者點進搜尋框時才讀,所以頁面改了不用另外更新索引。
-     新增頁面時,把網址加進 sitemap.xml,並在 </body> 前放 <script src="(路徑)/search.js" defer></script>。
-   - 連結後面的 #go= 是要跳到的小標,頁面打開後由這支程式捲過去。
-   - 輸入的字只在瀏覽器裡比對,不會傳出去。 */
+   - 首頁：大照片下面的搜尋框，加上右上角的放大鏡；其他頁：頁首的「搜尋」按鈕。
+   - 要搜尋哪些頁由 sitemap.xml 決定，內容在使用者點進搜尋框時才讀，所以頁面改了不用另外更新索引。
+     新增頁面時，把網址加進 sitemap.xml,並在 </body> 前放 <script src="(路徑)/search.js" defer></script>。
+   - 連結後面的 #go= 是要跳到的小標，頁面打開後由這支程式捲過去。
+   - 輸入的字只在瀏覽器裡比對，不會傳出去。 */
 (function () {
   'use strict';
   var ROOT = new URL('.', document.currentScript.src).href;
@@ -28,7 +28,7 @@
   function lang() { var l = document.documentElement.lang; return UI[l] ? l : /^zh-(cn|hans)/i.test(l) ? 'zh-CN' : 'zh-TW'; }
   function T(k) { return UI[lang()][k]; }
 
-  /* ---------- 字的整理:繁簡視為同一個字,長度不變,標示關鍵字時位置才對得上 ---------- */
+  /* ---------- 字的整理：繁簡視為同一個字，長度不變，標示關鍵字時位置才對得上 ---------- */
   var FROM = '丟並亂亞佔併來侶係個們倫側傑備傳債僅價儀億償優儲兌兒內兩冊凍別刪則創剷劃劍動務勞勢匯區協卻參員問啟喪喬單嗎嘯嚀嚴囑國圍園圓圖團執報場塊塗塵墊壓夠夢夾奧婁婦孫學實寧審寫寬寵將專尋對導層屬島師帳帶幣幫幾庫廚廟廠廢廣廳張強彈彙後徑從復徵愛態慣慮憂憑憲應戰戶拋捲掃掛採揚換損搶撥擁擇擊擋擔據擬擺擾攏攝攤敗數斷於昇時晉暫書會東査條棄棟業極構槍槓樓標樣樹機橫檔檢檯檳檻櫚欄權歲歷歸殺氣決沒況淨減測準溝溫滯滾滿漁漲漸潔潛潤澀濟濤濱灘灣災為烏無煩熱燈燒營爛爭爾牆狀狹獄獨獲獻現環產産畝畫異當疊療發盜盡監盤眾瞞碩確碼磯礎礙祿禮稅種稱積窪竊筆節範築簡簽籠紀約紅紋納紐紓純紙級紛細紹終組結絕絡給統經綜綠維綱網綴緊緒線締編緩練縣縫縮總績織繕繪繫繰繳繼續罰罵羅義習聖聞聯聲職聽脫腦腳臨臺與興舉舊華菸萊萬蓋蕩薩藍藥蘆蘇蘭處虛號虧螢術衛衝裏補裝裡製複襲見規視親覺覽觀觸訂計訊討訓託記訪設許訴診註証詐評詢試詩話該詳誌認誕語誠誤誦說説誰課調談請論諧諮諱諸諾謄講證識譯議護讀變讓豬貓貝負財貢貨責貴買貸費貼貿賃資賊賓賠賣賦質賺購贈跡蹤躉車軍軒較載輔輕輩輪輯輸轉辦農這連週進遊運過達違遞遠適遲遷選遺邁還邊邏郵鄰醫釋針鈕銀銖銷鋪錄錢錨錯録鍰鍵鎊鎖鎮鏈鏡鐘鐵鑑鑰長門閉開閒間閣閱關陰陸隊階際隨險隱隻雖雙雜離難電霧靈靜韓響頁頂頃項順須預頓領頭頻題額顏願類顧顯風颱飛飯飾養餘館饋馬駐駕騙驅驗驟髒體髮鬆鬧麼黃點黨齊齋齡龍', TO = '丢并乱亚占并来侣系个们伦侧杰备传债仅价仪亿偿优储兑儿内两册冻别删则创铲划剑动务劳势汇区协却参员问启丧乔单吗啸咛严嘱国围园圆图团执报场块涂尘垫压够梦夹奥娄妇孙学实宁审写宽宠将专寻对导层属岛师帐带币帮几库厨庙厂废广厅张强弹汇后径从复征爱态惯虑忧凭宪应战户抛卷扫挂采扬换损抢拨拥择击挡担据拟摆扰拢摄摊败数断于升时晋暂书会东查条弃栋业极构枪杠楼标样树机横档检台槟槛榈栏权岁历归杀气决没况净减测准沟温滞滚满渔涨渐洁潜润涩济涛滨滩湾灾为乌无烦热灯烧营烂争尔墙状狭狱独获献现环产产亩画异当叠疗发盗尽监盘众瞒硕确码矶础碍禄礼税种称积洼窃笔节范筑简签笼纪约红纹纳纽纾纯纸级纷细绍终组结绝络给统经综绿维纲网缀紧绪线缔编缓练县缝缩总绩织缮绘系缲缴继续罚骂罗义习圣闻联声职听脱脑脚临台与兴举旧华烟莱万盖荡萨蓝药芦苏兰处虚号亏萤术卫冲里补装里制复袭见规视亲觉览观触订计讯讨训托记访设许诉诊注证诈评询试诗话该详志认诞语诚误诵说说谁课调谈请论谐咨讳诸诺誊讲证识译议护读变让猪猫贝负财贡货责贵买贷费贴贸赁资贼宾赔卖赋质赚购赠迹踪趸车军轩较载辅轻辈轮辑输转办农这连周进游运过达违递远适迟迁选遗迈还边逻邮邻医释针钮银铢销铺录钱锚错录锾键镑锁镇链镜钟铁鉴钥长门闭开闲间阁阅关阴陆队阶际随险隐只虽双杂离难电雾灵静韩响页顶顷项顺须预顿领头频题额颜愿类顾显风台飞饭饰养余馆馈马驻驾骗驱验骤脏体发松闹么黄点党齐斋龄龙', MAP = { '臺': '台' };
   for (var i = 0; i < FROM.length; i++) MAP[FROM[i]] = TO[i];
   function norm(s) {
@@ -48,7 +48,7 @@
     newzealand: '紐西蘭 新西蘭 new_zealand newzealand ニュージーランド 뉴질랜드', canada: '加拿大 canada カナダ 캐나다', uk: '英國 united_kingdom england britain uk イギリス 영국',
     usa: '美國 united_states america usa アメリカ 미국', dubai: '杜拜 迪拜 阿聯 阿聯酋 dubai uae ドバイ 두바이'
   };
-  /* 「說法 說法 | 網站上的用字」:左邊任何一個說法出現,就去找右邊的字(左邊的中文字本身也會找) */
+  /* 「說法 說法 | 網站上的用字」：左邊任何一個說法出現，就去找右邊的字(左邊的中文字本身也會找) */
   var SYN = [
     '賣房子 賣房 賣屋 售屋 出售 賣掉 sell selling 売却 매도 | 賣房',
     '買房子 買房 買屋 購屋 置產 buy buying 購入 매수 부동산 | 買房 購屋',
@@ -78,7 +78,7 @@
     '陷阱 詐騙 被騙 風險 小心 注意 scam risk 詐欺 사기 | 陷阱 注意 避開',
     '新聞 最新消息 時事 news ニュース 뉴스 | 購屋新聞',
     '比較 哪一國 哪國 哪個國家 推薦 compare 比較 비교 | 比較',
-    '聯絡 聯繫 連絡 電話 手機 找你 預約 諮詢 line email contact phone 連絡先 問い合わせ 연락처 문의 | 與我聯繫 電話',
+    '聯絡 聯繫 連絡 電話 手機 找你 預約 諮詢 line email contact phone 連絡先 問い合わせ 연락처 문의 | 聯絡我 電話',
     '作品 案例 裝潢 格局 改造 設計 翻新 portfolio renovation リフォーム 인테리어 | 格局 改造 作品',
     '關於你 你是誰 經歷 何文正 about プロフィール 소개 | 關於我',
     '保單 保險 insurance 保険 보험 | 保險 保單',
@@ -118,12 +118,12 @@
       else if (hit.alt) add('g' + hit.g, hit.alt, /[㐀-鿿]/.test(hit.w) ? hit.w : null);
     }
     rest.split(' ').forEach(function (w) { if (w && (w.length > 1 || (CJK.test(w) && !r.terms.length && !r.nc))) add('w' + w, [w], null); });
-    /* 整句都是口頭語時,就照原字找 */
+    /* 整句都是口頭語時，就照原字找 */
     if (!r.terms.length && !r.nc && !r.tw && !r.ab && s) add('w' + s, [s], null);
     return r;
   }
 
-  /* ---------- 讀取頁面,切成一段一段 ---------- */
+  /* ---------- 讀取頁面，切成一段一段 ---------- */
   var HEAD = 'h1,h2,h3,h4,summary,.section-subtitle,.service-title,.faq-question,.list li>b,.key>b';
   var SKIP = 'script,style,noscript,template,.related,details.src,.mapdata,.lang-switch,.section-title,.crumbs,.bar';
   function clean(s) { return s.replace(/\s+/g, ' ').trim(); }
@@ -134,7 +134,7 @@
   function heads(root) {
     return Array.prototype.filter.call(root.querySelectorAll(HEAD), function (h) { return !h.closest('.related,details.src,.lang-switch,.site-nav,.ss') && !h.matches('.section-title,.hero-role') && clean(h.textContent); });
   }
-  /* 跳轉用的記號:有翻譯代號的用代號(換語言也找得到),沒有的用小標文字;同名的加上第幾個 */
+  /* 跳轉用的記號：有翻譯代號的用代號(換語言也找得到)，沒有的用小標文字；同名的加上第幾個 */
   function key(h) { var d = h.hasAttribute('data-i18n') ? h : h.querySelector('[data-i18n]'); return d ? 'k:' + d.getAttribute('data-i18n') : label(h); }
   function rank(h) { return h.matches('h1') ? 1 : h.matches('h2,.section-subtitle') ? 2 : h.matches('h3,summary,.faq-question') ? 3 : 4; }
 
@@ -191,7 +191,7 @@
     while ((i = s.indexOf(w, i + 1)) >= 0) { if (!en || !(/[a-z0-9]/.test(s[i - 1] || '') || /[a-z0-9]/.test(s[i + w.length] || ''))) n++; }
     return n;
   }
-  /* 小標和輸入的句子最長連續相同的字數:越像原句,越往前排 */
+  /* 小標和輸入的句子最長連續相同的字數：越像原句，越往前排 */
   function common(a, b) {
     var best = 0;
     for (var i = 0; i < b.length - best; i++) while (i + best < b.length && b[i] !== ' ' && a.indexOf(b.substr(i, best + 1)) >= 0) best++;
@@ -199,7 +199,7 @@
   }
   function find(q) {
     var p = parse(q), terms = p.terms, N = DATA.length;
-    /* 整個詞找不到時,拆成兩個字一組再找 */
+    /* 整個詞找不到時，拆成兩個字一組再找 */
     terms = [].concat.apply([], terms.map(function (t) {
       if (t.alt.length > 1 || t.alt[0].length < 3 || !CJK.test(t.alt[0]) || DATA.some(function (e) { return (e.nh + e.nb).indexOf(t.alt[0]) >= 0; })) return [t];
       var w = t.alt[0], g = []; for (var i = 0; i < w.length - 1; i++) { var b = w.substr(i, 2); if (DATA.some(function (e) { return (e.nh + e.nb).indexOf(b) >= 0; })) g.push({ alt: [b] }); }
@@ -306,7 +306,7 @@
         li.appendChild(a); list.appendChild(li);
       });
     }
-    /* go = 按下搜尋:跳到最符合的那一段;只對上一部分字時不亂跳,留在清單讓人選 */
+    /* go = 按下搜尋：跳到最符合的那一段；只對上一部分字時不亂跳，留在清單讓人選 */
     function run(go) {
       var q = input.value.trim(), my = ++turn; clearTimeout(timer);
       if (!q) { last = null; list.textContent = ''; info.textContent = ''; if (go) input.focus(); return; }
@@ -335,10 +335,10 @@
     if (h.matches('.faq-question') && h.getAttribute('aria-expanded') === 'false') h.click();
     var bar = document.querySelector('nav.bar'), top = IS_HOME ? 72 : (bar ? bar.offsetHeight : 0) + 16;
     var box = h.matches('.list li>b,.key>b,.zone>h4') ? h.parentElement : h;
-    /* 試算頁有些欄位要選了才出現:還沒出現時,跳到它外面那一塊 */
+    /* 試算頁有些欄位要選了才出現：還沒出現時，跳到它外面那一塊 */
     while (!box.getClientRects().length && box.parentElement) box = box.parentElement;
     function go() { window.scrollTo({ top: Math.max(0, box.getBoundingClientRect().top + window.pageYOffset - top), behavior: 'auto' }); }
-    /* 字型、地圖載入後版面會動,使用者還沒自己捲動前再對準一次 */
+    /* 字型、地圖載入後版面會動，使用者還沒自己捲動前再對準一次 */
     var moved = false; ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (v) { window.addEventListener(v, function () { moved = true; }, { passive: true, once: true }); });
     document.documentElement.style.scrollBehavior = 'auto'; go();
     again.forEach(clearTimeout);
@@ -385,7 +385,7 @@
     var t = function () { b.lastChild.textContent = T('b'); b.setAttribute('aria-label', T('b')); }; t(); parts.push(t); return b;
   }
   if (IS_HOME) {
-    var hero = document.getElementById('hero'), sec = mk('section', 'ss-home'), box = mk('div', 'ss'), h2 = mk('h2'), sub = mk('p', 'ss-sub'); sec.id = 'search';
+    var hero = document.getElementById('ask') || document.getElementById('hero'), sec = mk('section', 'ss-home'), box = mk('div', 'ss'), h2 = mk('h2'), sub = mk('p', 'ss-sub'); sec.id = 'search';
     box.appendChild(h2); box.appendChild(sub); sec.appendChild(box); hero.parentNode.insertBefore(sec, hero.nextSibling);
     var inline = build(box), tx = function () { h2.textContent = T('t'); sub.textContent = T('s'); inline.text(); }; tx(); parts.push(tx);
     var fix = opener(), ls = document.getElementById('langSwitch'), nav = document.querySelector('#siteNav summary'); fix.classList.add('ss-fix'); document.body.appendChild(fix);
