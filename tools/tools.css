@@ -116,3 +116,7 @@ a.tcard:hover{border-color:rgba(107,74,48,.35)}
 .lnmsg{flex-basis:100%;padding:12px 16px;border-left:3px solid var(--acc);background:#fffdf9;font-size:15px;line-height:1.7}
 .lnmsg[hidden]{display:none}
 .lnmsg a{font-weight:700;color:var(--acc)}
+/* 越南文、菲律賓文字比較長:小手機的頁首按鈕縮小,免得被切掉 */
+@media(max-width:400px){html[lang="vi"] .top .right,html[lang="fil"] .top .right{gap:6px}html[lang="vi"] .lang-switch summary,html[lang="vi"] .top .back,html[lang="fil"] .lang-switch summary,html[lang="fil"] .top .back{padding:0 8px;font-size:14px;white-space:nowrap}html[lang="vi"] .top .home,html[lang="fil"] .top .home{letter-spacing:.08em !important}}
+/* 用空格分字的語言不要從字的中間斷開 */
+html:not([lang^="zh"]):not([lang="ja"]) .rows td:first-child,html:not([lang^="zh"]):not([lang="ja"]) .rows td:first-child .sub{word-break:normal;overflow-wrap:break-word}
