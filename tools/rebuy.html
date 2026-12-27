@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>重購退稅試算|何文正</title>
+<meta name="description" content="賣掉自住的房子、兩年內再買一間自住，不管先買還是先賣，繳過的房地合一稅和土地增值稅可以申請退回。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=cwTeXKai&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../global/style.css?v=luxe2">
+<link rel="stylesheet" href="tools.css?v=10">
+</head>
+<body data-title="c12_t"><a class="skip-link" href="#main"><span data-i18n="skip">跳到主要內容</span></a><div class="page">
+<header class="top"><a class="home" href="../">何文正</a><div class="right"><details class="lang-switch" id="langSwitch"><summary aria-label="Language / 語言"><span id="langCurrent">繁體中文</span></summary><div class="lang-menu"><button type="button" data-lang="zh-Hant" lang="zh-TW">繁體中文</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-Hans" lang="zh-CN">简体中文</button><button type="button" data-lang="ja" lang="ja">日本語</button><button type="button" data-lang="ko" lang="ko">한국어</button></div></details><a class="back" href="./"><span data-i18n="list_back">← 工具列表</span></a></div></header>
+<nav class="crumbs" aria-label="目前位置"><a href="../"><span data-i18n="crumb_home">首頁</span></a><span class="sep">›</span><a href="./"><span data-i18n="crumb_tools">稅費試算工具</span></a><span class="sep">›</span><span aria-current="page"><span data-i18n="c12_t">重購退稅試算</span></span></nav>
+<main id="main">
+<section class="hero"><h1><span data-i18n="c12_t">重購退稅試算</span></h1><p class="lead"><span data-i18n="rb_lead">賣掉自住的房子、兩年內再買一間自住，不管先買還是先賣，繳過的房地合一稅和土地增值稅可以申請退回。</span>
+<span data-i18n="unit_wan_hint">金額單位是萬元(新台幣)，改任何一格，結果會馬上更新。</span></p></section><section class="calc"><div class="form"><div class="fbox"><h3><span data-i18n="rb_b1">賣掉的房子</span></h3><div class="field"><label for="oldP"><span data-i18n="rb_oldp">賣出總價</span></label><div class="unit"><input id="oldP" type="number" inputmode="decimal" step="any" min="0" value="1500"><span data-i18n="unit_wan">萬</span></div></div><div class="field"><label for="htax"><span data-i18n="rb_htax">繳了多少房地合一稅</span></label><div class="unit"><input id="htax" type="number" inputmode="decimal" step="any" min="0" value="40"><span data-i18n="unit_wan">萬</span></div></div><div class="field"><label for="ltax"><span data-i18n="rb_ltax">繳了多少土地增值稅</span></label><div class="unit"><input id="ltax" type="number" inputmode="decimal" step="any" min="0" value="25"><span data-i18n="unit_wan">萬</span></div></div><div class="field"><label for="oldL"><span data-i18n="rb_oldl">賣出土地的申報移轉現值</span></label><div class="unit"><input id="oldL" type="number" inputmode="decimal" step="any" min="0" value="120"><span data-i18n="unit_wan">萬</span></div><div class="hint" data-i18n="rb_l_h">土地增值稅單上有，通常是公告土地現值 × 持分面積。</div></div><div class="field"><label for="d1"><span data-i18n="rb_d1">賣出的過戶登記日</span></label><input id="d1" type="date"><div class="hint" data-i18n="rb_d_h">還沒買或還沒賣就空白，會告訴你最晚期限。</div></div></div><div class="fbox"><h3><span data-i18n="rb_b2">新買的房子</span></h3><div class="field"><label for="newP"><span data-i18n="rb_newp">買進總價</span></label><div class="unit"><input id="newP" type="number" inputmode="decimal" step="any" min="0" value="1200"><span data-i18n="unit_wan">萬</span></div></div><div class="field"><label for="newL"><span data-i18n="rb_newl">新買土地的申報移轉現值</span></label><div class="unit"><input id="newL" type="number" inputmode="decimal" step="any" min="0" value="110"><span data-i18n="unit_wan">萬</span></div><div class="hint" data-i18n="rb_l_h">土地增值稅單上有，通常是公告土地現值 × 持分面積。</div></div><div class="field"><label for="d2"><span data-i18n="rb_d2">買進的過戶登記日</span></label><input id="d2" type="date"><div class="hint" data-i18n="rb_d_h">還沒買或還沒賣就空白，會告訴你最晚期限。</div></div></div><div class="fbox"><h3><span data-i18n="rb_b3">條件檢查</span></h3><label class="check"><input id="q1" type="checkbox" checked><span data-i18n="rb_q1">本人、配偶或未成年子女在兩間房子都有設籍並實際居住</span></label><label class="check"><input id="q2" type="checkbox" checked><span data-i18n="rb_q2">賣出前 1 年內沒有出租或營業</span></label><label class="check"><input id="q3" type="checkbox" checked><span data-i18n="rb_q3">兩塊土地登記在同一個人名下（土地增值稅要求）</span></label><label class="check"><input id="q4" type="checkbox" checked><span data-i18n="rb_q4">新買的土地：都市 300㎡ 以內，非都市 700㎡ 以內（土地增值稅要求）</span></label></div></div><div class="rcol"><div class="result" id="out" aria-live="polite"></div><div class="acts" id="acts"></div></div></section><section><div class="note-box"><b><span data-i18n="none_note">這裡沒有算到的</span></b><span data-i18n="rb_note">舊制（2015 年底以前取得）的重購退稅走綜合所得稅，要新買價格高於賣價才行，這裡沒有算。</span></div><details class="src"><summary><span data-i18n="src">資料出處</span></summary><ul><li><a href="https://www.ctee.com.tw/news/20261016701281-430103" target="_blank" rel="noopener">工商時報:房地合一稅、土增稅重購退稅比較(2026-10-16)</a></li><li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-secret/PqK81rD" target="_blank" rel="noopener">財政部稅務入口網:自用住宅重購退稅</a></li><li><a href="https://www.etax.nat.gov.tw/etwmain/announcement/news/zKZN0kQ" target="_blank" rel="noopener">財政部稅務入口網:重購退稅 2 年期限怎麼算</a></li><li><a href="https://download.tax.nat.gov.tw/irn/IRN2_QA.pdf" target="_blank" rel="noopener">財政部:房地合一稅申報問答</a></li></ul></details></section>
+<section class="related"><h2><span data-i18n="rel">你可能也想看</span></h2><div class="rgrid"><a class="rcard" href="sell.html"><b><span data-i18n="c2_t">賣房稅費試算</span></b><span><span data-i18n="c2_d">扣掉稅、仲介費和貸款，實際拿到多少。物價指數自動帶入，舊制、繼承、特殊情形都能算。</span></span></a><a class="rcard" href="buy.html"><b><span data-i18n="c11_t">買房總花費與房貸</span></b><span><span data-i18n="c11_d">買這間房子，自備款、稅和費用總共要準備多少現金，每個月房貸繳多少。</span></span></a><a class="rcard" href="hold.html"><b><span data-i18n="c13_t">每年房屋稅、地價稅</span></b><span><span data-i18n="c13_d">自住、出租、空著，一年各要繳多少稅。出租的話，扣完稅報酬率剩多少。</span></span></a></div></section>
+</main>
+<footer><p><span data-i18n="disc">試算只供參考，實際金額以稅單、地政事務所和個案狀況為準。</span></p><p class="lnote"><span data-i18n="lang_note">稅務和登記的正式用語以中文為準。</span></p><p><a class="btn" href="../#contact"><span data-i18n="contact">跟我聯絡</span></a></p><p class="copy">© 2026 何文正</p></footer>
+</div>
+<script src="strings.js?v=10"></script>
+<script src="cpi.js?v=10"></script>
+<script src="engine.js?v=10"></script>
+<script src="core.js?v=10"></script>
+<script>function calc(){
+ var i={d1:T.s('d1'),d2:T.s('d2')};['oldP','htax','ltax','oldL','newP','newL'].forEach(function(k){i[k]=Math.max(0,T.w(k));});
+ var o=E.rebuy(i),q=[1,2,3,4].map(function(k){return T.c('q'+k);}),m=[];
+ var hOK=q[0]&&q[1]&&o.inTime!==false,lOK=hOK&&q[2]&&q[3],h=hOK?o.h:0,l=lOK?o.l:0;
+ function f(d){return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate();}
+ var miss=q.map(function(v,k){return v?'':L('rb_q'+(k+1));}).filter(Boolean);
+ if(miss.length)m.push(['warn',L('rb_no')+'\n· '+miss.join('\n· ')]);
+ if(o.both)m.push(o.inTime?['ok',L('rb_ok')]:['warn',L('rb_late')]);
+ else if(o.deadline)m.push(['',L('rb_dl',f(o.deadline))]);
+ m.push(['',L('rb_dl_l')],['',o.until?L('rb_hold',f(o.until)):L('rb_hold0')],['',L('rb_where')]);
+ document.getElementById('out').innerHTML='<h3>'+L('rb_r_title')+'</h3><div class="big">'+T.wan(h+l)+'</div><table class="rows">'
+ +T.row(L('rb_r_h'),h,!i.newP?'':i.oldP&&i.newP>=i.oldP?L('rb_r_h1'):L('rb_r_h2',i.oldP?Math.round(i.newP/i.oldP*1000)/10:0))
+ +T.row(L('rb_r_l'),l,L('rb_r_l1',T.wan(o.need)))+T.sum(L('rb_r_title'),h+l)+'</table>'
+ +m.map(function(x){return '<p class="msg '+x[0]+'">'+x[1]+'</p>';}).join('');
+}
+T.bind(calc,{acts:1});</script>
+</body>
+</html>

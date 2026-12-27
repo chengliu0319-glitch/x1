@@ -9,23 +9,55 @@ var T={
   c:function(id){var e=document.getElementById(id);return !!(e&&e.checked);},
   s:function(id){var e=document.getElementById(id);return e?e.value:'';},
   short:function(n){var neg=n<0?'−':'';n=Math.abs(n);if(CUR==='en')return neg+nf(n/1e6,2);return neg+nf(n/10000,1);},
-  money:function(n){n=Math.round(n);var neg=n<0?'−':'',a=Math.abs(n);var r=neg+L('m_yuan',nf(a));if(a>=10000)r+='<span class="sub">'+neg+L('m_about',T.short(a))+'</span>';return r;},
-  wan:function(n){if(n<0)return '−'+T.wan(-n);var s=T.short(n);if(CUR==='en')return 'NT$'+s+'M';if(CUR==='ja')return s+'万元';if(CUR==='ko')return s+'만';return s+(CUR==='zh-Hans'?' 万':' 萬');},
+  money:function(n){n=Math.round(n);var neg=n<0?'−':'',a=Math.abs(n);var r=neg+L('m_yuan',nf(a));if(a>=(CUR==='en'?1e6:10000))r+='<span class="sub">'+neg+L('m_about',T.short(a))+'</span>';return r;},
+  wan:function(n){if(n<0)return '−'+T.wan(-n);if(CUR==='en'&&n<1e6)return 'NT$'+nf(n);var s=T.short(n);if(CUR==='en')return 'NT$'+s+'M';if(CUR==='ja')return s+'万元';if(CUR==='ko')return s+'만';return s+(CUR==='zh-Hans'?' 万':' 萬');},
   months:function(a,b){if(!a||!b)return null;var x=a.split('-'),y=b.split('-');return (y[0]-x[0])*12+(y[1]-x[1]);},
-  lvit:function(a,b,years,self){
-    if(a<=0)return {tax:0,tier:L('lv_none')};
-    if(self)return {tax:a*0.10,tier:L('lv_self')};
-    var r=b>0?a/b:99,k=years>40?3:years>30?2:years>20?1:0;
-    var t2=[[.30,.10],[.28,.08],[.27,.07],[.26,.06]][k],t3=[[.40,.30],[.36,.24],[.34,.21],[.32,.18]][k];
-    if(r<1)return {tax:a*0.20,tier:L('lv_t1')};
-    if(r<2)return {tax:a*t2[0]-b*t2[1],tier:L('lv_t2')};
-    return {tax:a*t3[0]-b*t3[1],tier:L('lv_t3')};
-  },
-  hrate:function(years,resident){if(!resident)return years<=2?.45:.35;return years<=2?.45:years<=5?.35:years<=10?.20:.15;},
-  estateTax:function(net){if(net<=0)return 0;if(net<=56210000)return net*.10;if(net<=112420000)return net*.15-2810500;return net*.20-8431500;},
   giftTax:function(net){if(net<=0)return 0;if(net<=28110000)return net*.10;if(net<=56210000)return net*.15-1405500;return net*.20-4216000;},
   row:function(label,amt,sub){return '<tr><td>'+label+(sub?'<span class="sub">'+sub+'</span>':'')+'</td><td>'+T.money(amt)+'</td></tr>';},
-  bind:function(fn){window.calc=fn;document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',fn);e.addEventListener('change',fn);});fn();}
+  sum:function(label,amt){return '<tr class="sum"><td>'+label+'</td><td>'+T.money(amt)+'</td></tr>';},
+  bar:function(seg){var tot=seg.reduce(function(x,y){return x+y[1];},0)||1;seg=seg.filter(function(x){return x[1]>0;});return '<div class="bar" role="img" aria-label="'+seg.map(function(x){return x[2]+' '+T.wan(x[1]);}).join(', ')+'">'+seg.map(function(x){return '<i style="width:'+(x[1]/tot*100)+'%;background:'+x[0]+'"></i>';}).join('')+'</div><div class="legend">'+seg.map(function(x){return '<span><b style="background:'+x[0]+'"></b>'+x[2]+'</span>';}).join('')+'</div>';},
+  /* 物價指數那一格下面的說明:自動帶入多少、從哪個月到哪個月 */
+  cpiHint:function(id,typed,from,auto,to){var e=document.getElementById(id),d=E.D(from);if(!e)return;if(typed>0||!d){e.textContent='';return;}if(auto===null){e.textContent=L('cpi_old');return;}
+    var y=function(x){return x.getFullYear()+'/'+(x.getMonth()+1);},t=E.D(to),last=E.D(E.CPI_AT);if(!t||t>last)t=last;e.textContent=L('cpi_auto',auto,y(d),y(t));},
+  /* 結果的文字版:標題、每一列的項目和金額 */
+  text:function(){var o=[document.title.split('|')[0]];document.querySelectorAll('#out .result,#out.result').forEach(function(r){r.querySelectorAll('h3,.rows tr').forEach(function(x){if(x.tagName==='H3'){var n=x;while((n=n.nextElementSibling)&&n.tagName!=='H3')if(n.matches('.rows')){o.push('','【'+x.textContent+'】');break;}return;}
+    var c=[].map.call(x.children,function(td){return td.firstElementChild&&td.firstChild===td.firstElementChild?td.textContent:[].filter.call(td.childNodes,function(n){return n.nodeType===3;}).map(function(n){return n.data;}).join('');});o.push(c.join('  '));});});
+    var s=document.getElementById('sum');if(s&&s.textContent)o.push('',s.firstElementChild.textContent);
+    return o.concat('',L('disc'),L('ac_from')+' '+L('name')+' '+location.href.split('#')[0].split('?')[0]).join('\n');},
+  run:function(){},
+  /* opt.acts:加上保存、分享、列印;opt.before:讀完資料、第一次計算之前要做的事 */
+  bind:function(fn,opt){
+    opt=opt||{};var all=[].slice.call(document.querySelectorAll('main input,main select')),f=all.filter(function(e){return e.id;});
+    var get=function(e){return e.type==='checkbox'?(e.checked?'1':'0'):e.value;},set=function(e,v){if(e.type==='checkbox'){e.checked=v==='1';return;}var o=e.value;e.value=v;if(e.tagName==='SELECT'&&e.selectedIndex<0)e.value=o;};
+    var K='tool:'+(location.pathname.split('/').pop()||'').replace('.html',''),def={},go=fn;
+    if(opt.acts){
+      f.forEach(function(e){def[e.id]=get(e);});
+      var h=new URLSearchParams(location.hash.slice(1)),src=null;
+      if(f.some(function(e){return h.has(e.id);}))src=function(id){return h.get(id);};
+      else try{var sv=JSON.parse(localStorage.getItem(K)||'null');if(sv)src=function(id){return sv[id]===undefined?null:String(sv[id]);};}catch(e){}
+      if(src)f.forEach(function(e){var v=src(e.id);if(v!==null)set(e,v);});
+      if(opt.before)opt.before();
+      go=function(){fn();mini();};
+    }
+    function save(){if(!opt.acts)return;var o={};f.forEach(function(e){o[e.id]=get(e);});try{localStorage.setItem(K,JSON.stringify(o));}catch(e){}}
+    function link(){var p=new URLSearchParams();f.forEach(function(e){if(get(e)!==def[e.id]||(e.type==='date'&&e.value))p.set(e.id,get(e));});if(!p.toString())p.set(f[0].id,get(f[0]));return location.href.split('#')[0].split('?')[0]+'#'+p;}
+    function flash(b,k,back){b.textContent=L(k);setTimeout(function(){b.textContent=L(back);},2000);}
+    function copy(b,t,ok,back){try{navigator.clipboard.writeText(t).then(function(){flash(b,ok,back);},function(){flash(b,'sl_copyfail',back);});}catch(e){flash(b,'sl_copyfail',back);}}
+    function mini(){var m=document.getElementById('mini');if(!m)return;var r=document.querySelector('#out .best')||document.getElementById('out'),b=r.querySelector('.big'),t=r.querySelector('h3');m.innerHTML=b?'<span>'+t.textContent+'</span><b>'+b.textContent+'</b>':'';m.classList.toggle('none',!b);}
+    if(opt.acts){
+      var A=document.getElementById('acts'),bt=function(k,on,gh){var b=document.createElement('button');b.type='button';b.className='btn'+(gh?' ghost':'');b.setAttribute('data-i18n',k);b.textContent=L(k);b.onclick=function(){on(b);};A.appendChild(b);};
+      bt('ac_copy',function(b){copy(b,T.text(),'sl_copied','ac_copy');});
+      bt('ac_share',function(b){var u=link();if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({title:document.title,url:u}).catch(function(){});else copy(b,u,'ac_linked','ac_share');},1);
+      bt('ac_print',function(){print();},1);
+      if(!opt.noreset)bt('ac_reset',function(){f.forEach(function(e){set(e,def[e.id]);});go();save();},1);
+      A.insertAdjacentHTML('beforeend','<p class="hint" data-i18n="ac_hint">'+L('ac_hint')+'</p>');
+      var mi=document.createElement('a');mi.id='mini';mi.className='mini';mi.href='#out';document.body.appendChild(mi);
+      mi.onclick=function(e){e.preventDefault();(document.querySelector('#out .best')||document.getElementById('out')).scrollIntoView({behavior:'smooth',block:'start'});};
+      if(window.IntersectionObserver)new IntersectionObserver(function(x){mi.classList.toggle('off',x[0].isIntersecting||x[0].boundingClientRect.top<0);}).observe(document.getElementById('out'));
+      document.querySelector('footer').insertAdjacentHTML('beforeend','<p class="pr-only">'+L('pr_by')+' '+L('name')+' · 0970-850-319 · LINE cheng850319</p>');
+    }
+    window.calc=T.run=go;all.forEach(function(e){['input','change'].forEach(function(v){e.addEventListener(v,function(){go();save();});});});go();
+  }
 };
 (function(){
   function pick(){var q=new URLSearchParams(location.search).get('lang');if(q&&LANGS[q])return q;try{var s=localStorage.getItem('lang');if(s&&LANGS[s])return s;}catch(e){}var n=(navigator.language||'zh-TW').toLowerCase();if(/^zh-(cn|sg|hans)/.test(n))return 'zh-Hans';if(/^zh/.test(n))return 'zh-Hant';if(/^ja/.test(n))return 'ja';if(/^ko/.test(n))return 'ko';return 'en';}
