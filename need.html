@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>說說你的需求|何文正</title>
+<meta name="description" content="買房、賣房、過戶繼承、土地，聯絡何文正之前先點一點你的需求和遇到的問題。寫完用 LINE 傳，也可以直接打電話。">
+<link rel="canonical" href="https://chengliu0319-glitch.github.io/x1/need.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=cwTeXKai&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="global/style.css?v=20261227c">
+<style>
+.need{max-width:760px}
+.pos{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;color:var(--ink2);margin-bottom:8px}
+.pbar{height:4px;background:rgba(107,74,48,.14);margin-bottom:26px}
+.pbar i{display:block;height:100%;background:var(--acc);transition:width .2s}
+.need h2{margin-bottom:6px}
+.need h2:focus{outline:none}
+.sub{color:var(--ink2);font-size:16px;margin-bottom:22px}
+.q{padding:18px 0;border-top:1px solid var(--line)}
+.q .t{display:block;font-weight:700;font-size:17px}
+.q .t small{font-weight:400;font-size:14px;color:var(--ink2);margin-left:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.opts button{min-height:44px;padding:8px 16px;border:1px solid rgba(107,74,48,.28);border-radius:8px;background:#fffdf9;color:var(--ink);font:inherit;font-size:16px;line-height:1.4;cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fbf7f0}
+.need input,.need textarea{display:block;width:100%;margin-top:10px;min-height:48px;padding:10px 14px;border:1px solid rgba(107,74,48,.28);border-radius:8px;background:#fffdf9;color:var(--ink);font:inherit;font-size:16px;line-height:1.6}
+.need textarea{min-height:104px;resize:vertical}
+#msg{min-height:420px}
+.need input:focus-visible,.need textarea:focus-visible,.need button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.nav .btn{border:1px solid var(--acc);font-family:inherit;cursor:pointer}
+.nav .btn.ghost{background:transparent;color:var(--ink);border-color:rgba(107,74,48,.28);box-shadow:none}
+.after{margin-top:16px;padding:14px 18px;border-left:3px solid var(--acc);background:var(--paper)}
+.after a{font-weight:700;color:var(--acc)}
+.small{font-size:15px;color:var(--ink2);margin-top:14px}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;max-width:420px}
+.ways button{min-height:54px;border:1px solid var(--acc);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.ways button[aria-pressed=true]{background:var(--acc);color:#fbf7f0}
+.direct{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-top:10px;font-size:16px}
+.direct a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--acc);text-underline-offset:3px}
+.mic{display:flex;align-items:center;justify-content:center;width:100%;min-height:72px;border:0;border-radius:8px;background:var(--acc);color:#fbf7f0;font:inherit;font-size:20px;font-weight:700;cursor:pointer}
+.mic.on{background:#8a2f2f}
+.mst{min-height:1.8em;margin:10px 0 0;font-size:16px}
+.points{margin:0 0 20px 1.2em}
+.direct a[hidden]{display:none}
+section.hero{padding-bottom:1.75rem}section.hero+section{padding-top:1.75rem}
+.clear{border:0;background:none;font:inherit;font-size:15px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;min-height:44px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.pbar i{transition:none}}
+</style>
+</head>
+<body><a class="skip-link" href="#main">跳到主要內容</a><div class="page">
+<header class="top"><a class="home" href="./">何文正</a><a class="back" href="./">← 回首頁</a></header>
+<nav class="crumbs" aria-label="目前位置"><a href="./">首頁</a><span class="sep">›</span><span aria-current="page">說說你的需求</span></nav>
+<main id="main">
+<section class="hero"><h1>先說說你的狀況</h1><p class="lead">想找什麼、遇到什麼問題，說個大概就好。用勾的、用說的都可以，我看過再回你。</p><div class="ways" id="ways" role="group" aria-label="選一種方式"><button type="button" data-m="tick" aria-pressed="true">用勾的</button><button type="button" data-m="say" aria-pressed="false">用說的</button></div><div class="direct" id="direct"><span>不想填，</span><a href="https://line.me/ti/p/~cheng850319" target="_blank" rel="noopener" data-via="line">直接用 LINE 找我</a><a href="tel:+886970850319" data-via="tel">直接打 0970-850-319</a><a href="https://www.instagram.com/estate16888" target="_blank" rel="noopener" data-via="ig">直接開 Instagram</a></div></section>
+<section><div class="need" id="need"><noscript>這張表要開啟 JavaScript 才能填，也可以用上面的方式直接找我。</noscript></div></section>
+<section class="related"><h2>你可能也想看</h2><div class="rgrid"><a class="rcard" href="tools/buy.html"><b>買房總花費與房貸</b><span>自備款、稅和費用總共要準備多少，每個月房貸繳多少。</span></a><a class="rcard" href="global/compare.html"><b>12 國比較</b><span>勾你在意的條件，看哪幾國買得到。</span></a></div></section>
+</main>
+<footer><p>你填的內容只留在自己的手機或電腦，網站不會收到。要等你自己按傳送，我才看得到。用說的時候，聲音由手機或瀏覽器的語音服務轉成文字，網站不錄音。</p><p><a class="btn" href="./#contact">跟我聯絡</a></p><p class="copy">© 2026 何文正</p></footer>
+</div>
+<script src="tools/line.js?v=1"></script>
+<script>(function(){
+var KEY='need:v1',C={japan:'日本',malaysia:'馬來西亞',thailand:'泰國',vietnam:'越南',philippines:'菲律賓',singapore:'新加坡',australia:'澳洲',newzealand:'紐西蘭',canada:'加拿大',uk:'英國',usa:'美國',dubai:'杜拜'};
+var A={},step=0,mode='tick',rec=null,box=document.getElementById('need');
+function has(k,v){return [].concat(A[k]||[]).indexOf(v)>=0;}
+var tw=function(){return A.where!=='國外';},ab=function(){return A.where==='國外'||A.where==='台灣和國外都看';},land=function(){return has('type','土地');},home=function(){return !(A.type&&A.type.length&&A.type.every(function(x){return /土地|店面|廠房/.test(x);}));};
+/* k:代號 q:問題 n:傳給 LINE 時的短標題 t:one 單選、many 複選、text、long  o:選項 when:什麼時候才問 */
+var TOP={buy:'買房子',sell:'賣房子',fam:'過戶、繼承、贈與',land:'土地、農地',reno:'格局改造、整理房子',ask:'還不確定，先問問看'};
+var is=function(k){return function(){return A.topic===TOP[k];};},CITY=['臺北市','新北市','基隆市','桃園市','新竹市','新竹縣','苗栗縣','臺中市','彰化縣','南投縣','雲林縣','嘉義市','嘉義縣','臺南市','高雄市','屏東縣','宜蘭縣','花蓮縣','臺東縣','離島'];
+var STEPS=[
+{h:'先說大概',s:'點一個最接近的，後面我只問跟這件事有關的。',q:[
+ {k:'topic',q:'想找我談什麼？',n:'想談',t:'one',o:Object.keys(TOP).map(function(k){return TOP[k];})},
+ {k:'prob',q:'現在遇到什麼問題？',n:'遇到的問題',t:'long',max:600,ph:'用平常講話的方式寫就好'}]},
+{h:'買在哪裡',when:is('buy'),s:'先抓個大方向，之後可以改。',q:[
+ {k:'where',q:'想買在哪裡？',n:'範圍',t:'one',o:['台灣','國外','台灣和國外都看','還沒決定']},
+ {k:'city',q:'哪些縣市？',n:'縣市',t:'many',when:tw,o:CITY},
+ {k:'area',q:'有想好的區域或路段嗎？',n:'區域',t:'text',when:tw,ph:'例如：公司在哪附近、離爸媽家近一點'},
+ {k:'country',q:'哪些國家？',n:'國家',t:'many',when:ab,o:Object.keys(C).map(function(k){return C[k];}).concat('還沒想好')},
+ {k:'why',q:'買來做什麼？',n:'用途',t:'many',o:['自己住','給孩子','給爸媽住','換房子','出租收租金','長期放著','退休去住','孩子念書','開店或辦公']}]},
+{h:'什麼樣的房子',when:is('buy'),s:'沒有概念就點「都可以」。',q:[
+ {k:'type',q:'想看哪一種？',n:'類型',t:'many',o:['電梯大樓','公寓（沒電梯）','透天、別墅','土地','店面、辦公室','廠房','都可以']},
+ {k:'land',q:'土地要做什麼用？',n:'土地用途',t:'one',when:land,o:['蓋自己住的房子','種東西','蓋廠房','先放著','還不確定']},
+ {k:'age',q:'新的還是舊的？',n:'新舊',t:'many',when:home,o:['預售屋','新成屋','10 年內','10 到 30 年','老房子，可以自己整理','都可以']},
+ {k:'size',q:'室內大概要多大？',n:'室內坪數',t:'one',when:home,h:'不含公設和車位',o:['15 坪以下','15 到 25 坪','25 到 35 坪','35 到 50 坪','50 坪以上','不確定']},
+ {k:'room',q:'要幾間房？',n:'房間',t:'one',when:home,o:['套房或 1 房','2 房','3 房','4 房以上','不確定']},
+ {k:'car',q:'車位呢？',n:'車位',t:'one',o:['一定要平面車位','機械車位也可以','附近租得到就好','不用','要兩個以上']},
+ {k:'live',q:'誰會住進去？',n:'誰要住',t:'many',when:home,o:['我自己','另一半','學齡前的小孩','上學的小孩','長輩','行動不方便的家人','貓狗','會租給別人']}]},
+{h:'你在意什麼',when:is('buy'),s:'點完我就知道哪些不用帶你看。',q:[
+ {k:'want',q:'哪幾件對你最重要？',n:'在意',t:'many',o:['離捷運或車站近','上班方便','學區','買東西方便','安靜','採光、通風','格局方正','公設比低','管理好','有電梯','離醫院近','停車方便','以後好賣','租金報酬']},
+ {k:'must',q:'如果只能留一個條件，是哪一個？',n:'最不能少的',t:'text',ph:'例如：一定要有電梯，媽媽膝蓋不好'},
+ {k:'no',q:'哪些你不能接受？',n:'不能接受',t:'many',o:['頂樓','一樓','4 樓','西曬','漏水','凶宅','太多套房或出租戶','靠近大馬路','靠近廟','靠近墓地、殯儀館','靠近高壓電塔、基地台','靠近加油站','要大整修']},
+ {k:'why2',q:'現在住的地方，最想改掉什麼？',n:'現在住處的問題',t:'text',ph:'例如：房間不夠、隔壁很吵'}]},
+{h:'預算',when:is('buy'),s:'抓大概就好。知道範圍，我才不會帶你看買不下手的。',q:[
+ {k:'price',q:'總價最多多少？',n:'總價（台幣）',t:'one',h:'台幣',o:['500 萬以下','500 到 1,000 萬','1,000 到 1,500 萬','1,500 到 2,000 萬','2,000 到 3,000 萬','3,000 到 5,000 萬','5,000 萬以上','還不知道']},
+ {k:'cash',q:'手上可以拿出來的現金？',n:'可動用現金',t:'one',o:['100 萬以下','100 到 300 萬','300 到 500 萬','500 到 1,000 萬','1,000 到 2,000 萬','2,000 萬以上','還在算']},
+ {k:'loan',q:'要貸款嗎？',n:'貸款',t:'one',o:['要','不用','看利率再決定','不確定貸不貸得到']},
+ {k:'pay',q:'每個月繳多少還過得舒服？',n:'每月可負擔',t:'one',when:function(){return A.loan!=='不用';},o:['2 萬以下','2 到 3 萬','3 到 5 萬','5 到 8 萬','8 萬以上','不知道']},
+ {k:'own',q:'名下現在有幾間房子？',n:'名下房子',t:'one',h:'會影響貸款成數和稅',o:['沒有','1 間','2 間','3 間以上']},
+ {k:'sell',q:'要先賣掉一間才能買嗎？',n:'先賣再買',t:'one',when:function(){return A.own&&A.own!=='沒有';},o:['要先賣','可以先買','還沒想好']}]},
+{h:'現在走到哪',when:is('buy'),s:'最後要緊的一段，卡在哪裡直接講。',q:[
+ {k:'time',q:'希望什麼時候買到？',n:'時間',t:'one',o:['越快越好','3 個月內','半年內','1 年內','遇到喜歡的再說','只是先了解']},
+ {k:'seen',q:'看過幾間了？',n:'看屋經驗',t:'one',o:['還沒開始看','1 到 5 間','6 到 20 間','超過 20 間']},
+ {k:'pick',q:'有看中的嗎？',n:'看中的物件',t:'long',ph:'貼網址、寫社區名字或大概地址都可以'},
+ {k:'stuck',q:'現在卡在哪裡？',n:'卡在',t:'many',o:['不知道價錢合不合理','怕買貴','貸款','頭期款','稅看不懂','怕合約有問題','格局不滿意','家人意見不一樣','找不到喜歡的','不知道從哪裡開始']},
+ {k:'who',q:'誰要一起決定？',n:'一起決定的人',t:'many',o:['我自己決定','另一半','爸媽','孩子','兄弟姊妹','合夥人']},
+ {k:'visit',q:'去過那個國家嗎？',n:'對當地熟不熟',t:'one',when:ab,o:['沒去過','去玩過','住過','有家人在那裡']}]},
+{h:'要賣的房子',when:is('sell'),s:'數字不確定就跳過，見面再一起查。',q:[
+ {k:'sCity',q:'房子在哪裡？',n:'縣市',t:'one',o:CITY},
+ {k:'sArea',q:'哪一區、哪個社區或路段？',n:'位置',t:'text',ph:'門牌不用寫完整'},
+ {k:'sType',q:'是哪一種？',n:'類型',t:'one',o:['電梯大樓','公寓（沒電梯）','透天、別墅','店面、辦公室','其他']},
+ {k:'sGot',q:'當初怎麼來的？',n:'取得方式',t:'one',h:'會影響稅怎麼算',o:['自己買的','繼承','家人贈與']},
+ {k:'sYear',q:'大概哪一年拿到的？',n:'取得年份',t:'text',ph:'例如：2018 年'},
+ {k:'sPrice',q:'希望賣多少？',n:'期望價格',t:'text',ph:'例如：1,500 萬上下，或還不知道行情'},
+ {k:'sLoan',q:'還有貸款嗎？',n:'貸款',t:'one',o:['沒有','還有一些','不確定剩多少']},
+ {k:'sUse',q:'現在誰在用？',n:'使用狀況',t:'one',o:['自己住','空著','出租中','家人在住']},
+ {k:'sStage',q:'走到哪一步了？',n:'進度',t:'one',o:['還在想要不要賣','想先知道行情','已經委託仲介','有人出價了']},
+ {k:'sWhy',q:'為什麼想賣？',n:'原因',t:'many',o:['要換房子','需要用錢','家人要分','不住了','覺得價錢不錯']},
+ {k:'sTime',q:'希望多久賣掉？',n:'時間',t:'one',o:['越快越好','半年內','1 年內','價錢對了再賣']}]},
+{h:'家裡的狀況',when:is('fam'),s:'只要大概，不用寫家人的全名。',q:[
+ {k:'fWhat',q:'現在是哪一種情形？',n:'情形',t:'one',o:['長輩還在，想先安排','想現在過戶給孩子','家人過世，要辦繼承','過世很久了，一直沒辦','還沒決定怎麼做']},
+ {k:'fAsset',q:'有哪些要處理？',n:'要處理的',t:'many',o:['房子','建地','農地','現金、存款','保單','股票','還有貸款']},
+ {k:'fCity',q:'房子或土地在哪裡？',n:'縣市',t:'many',o:CITY},
+ {k:'fWho',q:'有幾個人要分？',n:'幾個人分',t:'one',o:['1 個','2 個','3 個','4 個以上','不確定']},
+ {k:'fAgree',q:'家人的意見一樣嗎？',n:'家人意見',t:'one',o:['都講好了','還沒開口談','有人不同意','聯絡不到其中一個人']},
+ {k:'fCare',q:'最擔心什麼？',n:'擔心',t:'many',o:['稅太重','孩子以後要賣，稅更高','家人吵架','過了以後長輩沒保障','不知道先跑哪裡','超過期限會被罰']}]},
+{h:'土地的狀況',when:is('land'),s:'有地號我查得比較快，沒有也沒關係。',q:[
+ {k:'lDo',q:'想怎麼處理？',n:'想做的事',t:'many',o:['想買地','想賣地','農地變建地','蓋農舍','農地工廠合法化','跟別人共有，想分開','公設保留地','繼承或過戶']},
+ {k:'lCity',q:'土地在哪裡？',n:'縣市',t:'one',o:CITY},
+ {k:'lNo',q:'地段、地號或附近地標',n:'地段地號',t:'text',ph:'例如：北屯區○○段 123 地號'},
+ {k:'lKind',q:'是哪一種地？',n:'種類',t:'one',o:['農地','建地','山坡地','工業用地','不知道']},
+ {k:'lSize',q:'大概多大？',n:'面積',t:'text',ph:'幾坪、幾分地都可以'},
+ {k:'lNow',q:'現在地上有什麼？',n:'現況',t:'many',o:['空地','有在種東西','有房子','有工廠或鐵皮屋','別人在使用','不清楚']},
+ {k:'lOwn',q:'地是誰的？',n:'所有權',t:'one',o:['我自己的','家人的','好幾個人共有','還沒買']}]},
+{h:'房子要怎麼改',when:is('reno'),s:'有格局圖或照片，等一下在 LINE 接著傳就好。',q:[
+ {k:'rCity',q:'房子在哪裡？',n:'縣市',t:'one',o:CITY},
+ {k:'rSize',q:'室內大概多大？',n:'室內坪數',t:'one',o:['15 坪以下','15 到 25 坪','25 到 35 坪','35 坪以上','不確定']},
+ {k:'rAge',q:'屋齡大概多久？',n:'屋齡',t:'one',o:['10 年內','10 到 30 年','30 年以上','不確定']},
+ {k:'rWhat',q:'想改什麼？',n:'想改的',t:'many',o:['房間不夠','客廳太小','廚房或浴室','採光、通風','收納','漏水、管線老舊','給長輩住比較安全','整理好要賣或出租']},
+ {k:'rMoney',q:'大概想花多少？',n:'預算',t:'text',ph:'還沒概念也可以寫不知道'}]},
+{h:'怎麼找你',s:'用 LINE 回你的話，電話可以不填。身分證字號、銀行帳號這些都不用寫。',q:[
+ {k:'name',q:'怎麼稱呼你？',n:'稱呼',t:'text',ph:'例如：陳先生、Amy',max:30},
+ {k:'by',q:'希望我怎麼跟你聯絡？',n:'聯絡方式',t:'one',o:['LINE 打字','LINE 通話','打電話','見面談']},
+ {k:'tel',q:'電話',n:'電話',t:'text',mode:'tel',max:30,when:function(){return A.by==='打電話'||A.by==='見面談';}},
+ {k:'hour',q:'什麼時候方便？',n:'方便時間',t:'many',o:['平日白天','平日晚上','週末白天','週末晚上','都可以']},
+ {k:'more',q:'還有什麼想讓我知道的？',n:'其他',t:'long',ph:'上面沒問到的，想到什麼寫什麼'}]}
+];
+function steps(){return STEPS.filter(function(s){return !s.when||s.when();});}
+var U=new URLSearchParams(location.search),VIA=U.get('via'),FROM='';try{FROM=sessionStorage.getItem('need:from')||'';}catch(e){}
+function shown(s){return s.q.filter(function(x){return !x.when||x.when();});}
+function val(x){var v=A[x.k];return Array.isArray(v)?v.join('、'):String(v||'').trim();}
+function build(){
+  var d=new Date(),o=['何文正，你好。這是我的需求'+(val({k:'name'})?'｜'+val({k:'name'}):''),d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()],skip=[];
+  if(FROM)o.push('從這一頁來：'+FROM);
+  steps().forEach(function(s){var r=[];shown(s).forEach(function(x){var v=val(x);if(v)r.push(x.n+'：'+v);else skip.push(x.n);});if(r.length)o.push('','【'+s.h+'】',r.join('\n'));});
+  if(skip.length)o.push('','還沒填：'+skip.join('、'));
+  return o.join('\n');
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({a:A,s:step}));}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e;}
+function btn(x,c,f){var b=el('button',c,x);b.type='button';b.onclick=f;return b;}
+function go(n){if(rec){var r=rec;rec=null;try{r.abort();}catch(e){}}step=n;save();draw();var h=box.querySelector('h2');h.focus({preventScroll:true});box.scrollIntoView({block:'start'});}
+function choose(x,v){
+  if(x.t==='one'){if(A[x.k]===v)delete A[x.k];else A[x.k]=v;}
+  else{var a=[].concat(A[x.k]||[]),i=a.indexOf(v),only=/^(都可以|還沒想好|我自己決定)$/;
+    if(i>=0)a.splice(i,1);else a=only.test(v)?[v]:a.filter(function(y){return !only.test(y);}).concat(v);
+    a.sort(function(p,q){return x.o.indexOf(p)-x.o.indexOf(q);});if(a.length)A[x.k]=a;else delete A[x.k];}
+  save();draw();var b=document.getElementById('o-'+x.k+'-'+x.o.indexOf(v));if(b)b.focus({preventScroll:true});
+}
+function ask(x){
+  var d=el('div','q'),id='q-'+x.k,many=x.t==='many',pick=many||x.t==='one',t=el(pick?'span':'label','t',x.q),note=[many?'可以選好幾個':'',x.h||''].filter(Boolean).join('，');
+  if(note)t.appendChild(el('small','',note));d.appendChild(t);
+  if(pick){t.id=id;var g=el('div','opts');g.setAttribute('role','group');g.setAttribute('aria-labelledby',id);
+    x.o.forEach(function(v,i){var b=btn(v,'',function(){choose(x,v);});b.id='o-'+x.k+'-'+i;b.setAttribute('aria-pressed',has(x.k,v)?'true':'false');g.appendChild(b);});d.appendChild(g);}
+  else{var f=el(x.t==='long'?'textarea':'input');f.id=id;t.htmlFor=id;f.maxLength=x.max||(x.t==='long'?300:80);if(x.ph)f.placeholder=x.ph;if(x.mode)f.type=x.mode;f.value=A[x.k]||'';
+    f.oninput=function(){if(f.value.trim())A[x.k]=f.value;else delete A[x.k];save();};d.appendChild(f);}
+  return d;
+}
+/* 用說的:瀏覽器有語音辨識就用;LINE、IG、FB 裡面的瀏覽器常常不能用,改請他用鍵盤上的麥克風 */
+function talk(){
+  box.textContent='';var h=el('h2','','用說的');h.tabIndex=-1;box.appendChild(h);
+  box.appendChild(el('p','sub','像平常講電話那樣說就好。不知道怎麼開頭，可以照這幾件事講：'));
+  var u=el('ul','points');['你叫什麼名字，想買、想賣，還是別的事','在哪裡，預算或價錢大概多少','誰要住，或誰要一起決定','現在卡在哪裡，最擔心什麼'].forEach(function(x){u.appendChild(el('li','',x));});box.appendChild(u);
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition,inApp=/Line\/|Instagram|FBAN|FBAV|FB_IAB|; wv\)/i.test(navigator.userAgent),ok=!!SR&&!inApp;
+  var st=el('p','mst'),f=el('textarea');st.setAttribute('role','status');f.id='q-say';f.maxLength=600;f.setAttribute('aria-label','你說的內容');f.placeholder='你說的話會出現在這裡，也可以直接打字';f.value=A.prob||'';
+  function keep(){if(f.value.trim())A.prob=f.value;else delete A.prob;save();}
+  function keyboard(x){st.textContent=x+'點下面的空白框，再按手機鍵盤上的麥克風，一樣可以用說的。';}
+  f.oninput=keep;
+  if(ok){var b=btn('按一下，開始說','mic',function(){
+      if(rec){rec.stop();return;}
+      var base=f.value.trim()?f.value.trim()+' ':'',got=false,r=rec=new SR(),w;
+      function quiet(ms){clearTimeout(w);w=setTimeout(function(){if(rec===r&&!got){done();try{r.abort();}catch(e){}keyboard('沒有收到聲音。');}},ms);}
+      function done(){clearTimeout(w);if(rec===r)rec=null;b.textContent=f.value.trim()?'接著說':'按一下，開始說';b.classList.remove('on');}
+      r.lang='zh-TW';r.interimResults=true;r.continuous=false;r.onstart=function(){quiet(12000);};
+      r.onresult=function(e){if(rec!==r)return;got=true;var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;f.value=(base+t).slice(0,600);keep();};
+      r.onerror=function(e){if(rec!==r)return;done();if(/not-allowed|service-not-allowed/.test(e.error))keyboard('麥克風沒有開。');else if(e.error!=='aborted')keyboard('這次沒有聽到。');};
+      r.onend=function(){if(rec!==r)return;done();if(got)st.textContent='聽到了。看一下有沒有聽錯，字可以直接改。還有要補的，再按一次接著說。';else keyboard('這次沒有聽到。');};
+      try{r.start();b.textContent='我在聽，說完按這裡';b.classList.add('on');st.textContent='停下來一會兒會自動結束，再按就能接著說。';quiet(30000);}catch(e){done();keyboard('這支手機打不開語音。');}
+    });box.appendChild(b);}
+  else keyboard('');
+  box.appendChild(st);box.appendChild(f);
+  box.appendChild(el('p','small','聲音會交給你的手機或瀏覽器（通常是 Apple 或 Google）轉成文字，我的網站不錄音，也不會留。身分證字號、銀行帳號不要講。'));
+  var n=el('div','nav');n.appendChild(btn('看整理好的內容','btn',function(){go(steps().length);}));n.appendChild(btn('再勾幾題','btn ghost',function(){way('tick');go(0);}));box.appendChild(n);
+  box.appendChild(el('p','small','想讓我直接聽你講，也可以進 LINE 按麥克風，傳語音訊息給我。'));
+}
+function way(m){if(rec){var r=rec;rec=null;try{r.abort();}catch(e){}}mode=m;document.querySelectorAll('#ways button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===m?'true':'false');});}
+document.querySelectorAll('#ways button').forEach(function(b){b.onclick=function(){way(b.dataset.m);if(step>=steps().length)step=0;save();draw();box.scrollIntoView({block:'start'});};});
+function draw(){
+  if(mode==='say'&&step<steps().length){talk();return;}
+  var all=steps(),last=step>=all.length,s=all[step];box.textContent='';
+  var p=el('div','pos');p.appendChild(el('span','',last?'填好了':A.topic?'第 '+(step+1)+' 步，共 '+all.length+' 步':'第 1 步'));if(!last)p.appendChild(el('span','','每一題都可以跳過'));box.appendChild(p);
+  var pb=el('div','pbar'),i=el('i');i.style.width=(last?100:step/all.length*100)+'%';pb.appendChild(i);box.appendChild(pb);
+  var h=el('h2','',last?'傳給我之前，先看一眼':s.h);h.tabIndex=-1;box.appendChild(h);
+  box.appendChild(el('p','sub',last?'這就是我會收到的內容。想改可以直接改，不想讓我知道的也可以刪掉。':s.s));
+  var n=el('div','nav');
+  if(!last){shown(s).forEach(function(x){box.appendChild(ask(x));});
+    n.appendChild(btn(step===all.length-1?'看整理好的內容':'下一步','btn',function(){go(step+1);}));}
+  else{var m=el('textarea');m.id='msg';m.setAttribute('aria-label','要傳給何文正的內容');m.value=build();box.appendChild(m);
+    var a=el('a','btn','用 LINE 傳給何文正'),af=el('div','after');af.hidden=true;af.setAttribute('role','status');
+    lineBind(a,function(){return m.value;},af,function(k){return {phone:LINE_OA?'LINE 打開後，按傳送我就收到了。如果是空白的，內容已經幫你複製好，貼上就可以。還沒加我好友的話：':'LINE 會問你要傳給誰，選我，再按傳送，我就收到了。名單裡找不到我，先加我好友，再回來按一次。如果打開是空白的，內容已經幫你複製好，貼上就可以。',
+      pc:'內容複製好了。打開電腦上的 LINE，貼到跟我的聊天室再送出。還沒加我好友的話：',pcfail:'這個瀏覽器不能自動複製，請把上面的文字選起來複製，再貼到 LINE 給我。還沒加我好友的話：',add:'加我 LINE（cheng850319）'}[k];});
+    n.appendChild(a);
+    if(VIA==='tel'||A.by==='打電話'){var tl=el('a','btn ghost','打 0970-850-319');tl.href='tel:+886970850319';n.appendChild(tl);}
+    if(VIA==='ig'){var ig=el('a','btn ghost','複製內容，打開 Instagram');ig.href='https://www.instagram.com/estate16888';ig.target='_blank';ig.rel='noopener';ig.onclick=function(){try{navigator.clipboard.writeText(m.value).catch(function(){});}catch(e){}af.textContent='內容複製好了。在 Instagram 按「發送訊息」，貼上再送出，我就看得到。';af.hidden=false;};n.appendChild(ig);}
+    box.appendChild(n);box.appendChild(af);
+    if(VIA==='tel'||A.by==='打電話')box.appendChild(el('p','small','要打電話的話，先用 LINE 傳過來再打，我接起來就知道你的狀況。'));
+    box.appendChild(el('p','small','房子的照片、格局圖或謄本，傳完這則之後，直接在 LINE 接著傳給我就好。'));}
+  if(step>0)n.appendChild(btn('上一步','btn ghost',function(){go(mode==='say'?0:step-1);}));
+  if(!last){if(step<all.length-1&&Object.keys(A).length)n.appendChild(btn('寫到這裡就好','btn ghost',function(){go(all.length);}));box.appendChild(n);}
+  if(Object.keys(A).length){var c=btn('全部清掉重填','clear',function(){if(c.dataset.sure){A={};go(0);}else{c.dataset.sure=1;c.textContent='確定清掉？再按一次';}});box.appendChild(c);}
+}
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.a){A=sv.a;step=Math.max(0,sv.s|0);}}catch(e){}
+/* 從別的頁面過來:先點好那一頁的主題和國家 */
+step=Math.min(step,steps().length);
+var c=U.get('c'),t=C[c]?'buy':U.get('t'),h0=JSON.stringify(A);
+if(TOP[t])A.topic=TOP[t];
+if(C[c]){if(!A.where||A.where==='還沒決定')A.where='國外';else if(A.where==='台灣')A.where='台灣和國外都看';if(!has('country',C[c]))A.country=[].concat(A.country||[]).filter(function(x){return x!=='還沒想好';}).concat(C[c]);}
+if(JSON.stringify(A)!==h0)step=0;
+/* 從 LINE、電話或 IG 按進來的,只留那一個直接聯絡的按鈕 */
+if(/^(line|tel|ig)$/.test(VIA))document.querySelectorAll('#direct a').forEach(function(a){a.hidden=a.dataset.via!==VIA;});
+draw();
+})();</script>
+<script src="search.js?v=20261227c" defer></script>
+</body>
+</html>
