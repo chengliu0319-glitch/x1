@@ -226,7 +226,7 @@ STR["fil"]={
 "tf_least":" (pinakamababa ngayon)",
 "tf_now":"Babayaran ngayon",
 "tf_gt":"Gift tax (贈與稅)",
-"tf_gt_s":"bawas na ang land value increment tax at deed tax na bayad ng anak, at ang allowance",
+"tf_gt_s":"bawas na ang land value increment tax at deed tax na bayad ng anak, at ang allowance. Kung magulang ang magbayad, ituturing din itong regalo",
 "tf_lv":"Land value increment tax (土地增值稅)",
 "tf_lv_g":"anak ang magbabayad; hindi puwede ang owner-occupied rate",
 "tf_deed":"Deed tax (契稅)",
