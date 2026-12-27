@@ -20,10 +20,11 @@ html[lang="zh-TW"] .nlnote{display:none}
 .nfreq{font-weight:600;color:var(--ink)}
 /* 台灣新聞:上方固定數字,下方一天一則往下讀 */
 .nnum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;border-top:1px solid var(--line)}
-.nnum div{padding:12px 0}
+.nnum div{padding:12px 10px 12px 0}
 .nnum dt,.nnum .nw{font-size:14px;color:var(--ink2)}
 .nnum dd{margin:0;font-size:22px;font-weight:700;line-height:1.5}
 .nnum .nw{font-weight:400}
+.nnum .nw a{color:inherit;text-underline-offset:3px}
 .nday{display:block}
 .nday .nitem{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:18px 0}
 .nday .nitem:first-child{padding-top:0}
