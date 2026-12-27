@@ -14,3 +14,6 @@ html[lang="zh-TW"] .nlnote{display:none}
 .nitem .nsrc{display:inline-block;margin-top:6px;font-size:14px;color:var(--acc)}
 .nitem .nsrc a{color:inherit}
 @media(min-width:1024px){.nlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nregions{margin-top:18px}
+.nregions .rlabel{font-size:14px;color:var(--ink2);margin:0 0 6px}
+.nregions .chips a{white-space:nowrap}
