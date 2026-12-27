@@ -24,6 +24,8 @@ for (const [k, [dir, code, name]] of Object.entries(LANG)) {
     .replace(`property="og:url" content="${BASE}"`, `property="og:url" content="${BASE}${dir}/"`)
     // 「直接問」只有中文,其他語言改成直接聯絡
     .replace('class="path path-ask" href="ask.html"', m => k === 'zh-Hans' ? m : 'class="path path-ask" href="#contact"')
+    // 「慢慢看」的路線只有中文,其他語言改成往下看首頁的整理
+    .replace('class="path path-read" href="read/"', m => k === 'zh-Hans' ? m : 'class="path path-read" href="#browse"')
     .replace(/((?:href|src)=")(?!https?:|#|mailto:|tel:|data:)(?:\.\/)?/g, '$1../');
   // 語言首頁:原本的中文放進字典,預設顯示這一頁的語言
   h = h.replace(/var D = \{.*?\}\}(?=[,;\n])/s, () => "var D = " + JSON.stringify({ ...D, 'zh-Hant': zh }));
