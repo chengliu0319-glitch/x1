@@ -53,6 +53,6 @@
 var lastPlan=null;
 document.getElementById('plan').addEventListener('change',function(){var q=this.value!=='bank',e=function(k,v){document.getElementById(k).value=v;};if(q===lastPlan)return;lastPlan=q;if(q){e('rate',2.275);e('years',40);e('grace',5);e('ltv',80);}else{e('rate',2.5);e('years',30);e('grace',0);}T.run();});
 T.bind(calc,{acts:1,ex:['price','hval','land','decl','income','deco','saved'],need:['price'],before:function(){lastPlan=T.s('plan')!=='bank';}});</script>
-<script src="../contact.js?v=3"></script><script src="../search.js?v=20261227c" defer></script>
+<script src="../contact.js?v=4"></script><script src="../search.js?v=20261227c" defer></script>
 </body>
 </html>
