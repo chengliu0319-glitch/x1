@@ -142,7 +142,7 @@
   function index(path, doc) {
     var main = doc.querySelector('main') || doc.body, home = path === '', out = [], count = {};
     var kind = (path.match(/^(global|news|tools|tax)\//) || [])[1] || (home ? 'home' : 'estate');
-    var ct = (path.match(/^(?:global|news)\/(\w+)\.html$/) || [])[1]; if (!COUNTRY[ct]) ct = null;
+    var ct = (path.match(/^(?:global(?:\/move)?|news)\/(\w+)\.html$/) || [])[1]; if (!COUNTRY[ct]) ct = null;
     var title = clean(doc.title.split(/[|｜]/)[0]);
     heads(main).forEach(function (h) { var k = key(h); count[k] = (count[k] || 0) + 1; h.__go = k + (count[k] > 1 ? '~' + count[k] : ''); });
     var cur = null, stack = [];
