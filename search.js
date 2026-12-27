@@ -12,14 +12,14 @@
 
   /* ---------- 介面文字 ---------- */
   var UI = {
-    'zh-TW': { b: '搜尋', t: '想找什麼？', s: '輸入關鍵字或想問的問題，按搜尋就會跳到那一段。', p: '例如：日本買房要繳什麼稅', x: '關閉', load: '搜尋中…', none: '找不到相關內容，換個說法試試，或直接問我。', ask: '跟我聯絡', fail: '內容讀取失敗，請檢查網路後再試一次。', n: ' 筆結果', part: '有些頁面沒讀到，結果可能不完整。', lang: '' },
-    'zh-CN': { b: '搜索', t: '想找什么？', s: '输入关键字或想问的问题，按搜索就会跳到那一段。', p: '例如：日本买房要缴什么税', x: '关闭', load: '搜索中…', none: '找不到相关内容，换个说法试试，或直接问我。', ask: '跟我联系', fail: '内容读取失败，请检查网络后再试一次。', n: ' 条结果', part: '有些页面没读到，结果可能不完整。', lang: '搜索结果以繁体中文显示。' },
-    en: { b: 'Search', t: 'What are you looking for?', s: 'Type a keyword or a question and press Search to jump to that section.', p: 'e.g. Japan property tax', x: 'Close', load: 'Searching…', none: 'Nothing found. Try other words, or ask me directly.', ask: 'Contact me', fail: 'Could not load the content. Check your connection and try again.', n: ' results', part: 'Some pages did not load, so results may be incomplete.', lang: 'Results are shown in Traditional Chinese.' },
-    ja: { b: '検索', t: '何をお探しですか？', s: 'キーワードや質問を入力して検索を押すと、該当箇所へ移動します。', p: '例：日本 税金', x: '閉じる', load: '検索中…', none: '見つかりませんでした。別の言葉で試すか、直接お問い合わせください。', ask: 'お問い合わせ', fail: '読み込みに失敗しました。通信環境を確認して、もう一度お試しください。', n: ' 件', part: '一部のページを読み込めなかったため、結果が不完全な場合があります。', lang: '検索結果は繁体字中国語で表示されます。' },
-    ko: { b: '검색', t: '무엇을 찾으세요?', s: '키워드나 질문을 입력하고 검색을 누르면 해당 부분으로 이동합니다.', p: '예: 일본 세금', x: '닫기', load: '검색 중…', none: '찾을 수 없습니다. 다른 단어로 검색하거나 직접 문의해 주세요.', ask: '문의하기', fail: '내용을 불러오지 못했습니다. 연결을 확인하고 다시 시도해 주세요.', n: '건', part: '일부 페이지를 불러오지 못해 결과가 불완전할 수 있습니다.', lang: '검색 결과는 번체 중국어로 표시됩니다.' },
-    vi: { b: 'Tìm', t: 'Bạn đang tìm gì?', s: 'Nhập từ khóa hoặc câu hỏi rồi bấm Tìm, trang sẽ nhảy đến đúng đoạn đó.', p: 'Ví dụ: thuế Nhật Bản', x: 'Đóng', load: 'Đang tìm…', none: 'Không tìm thấy. Bạn thử từ khác, hoặc hỏi thẳng tôi.', ask: 'Liên hệ tôi', fail: 'Không tải được nội dung. Bạn kiểm tra mạng rồi thử lại.', n: ' kết quả', part: 'Một số trang không tải được nên kết quả có thể thiếu.', lang: 'Kết quả hiển thị bằng tiếng Trung phồn thể.' },
-    fil: { b: 'Hanapin', t: 'Ano ang hinahanap ninyo?', s: 'Mag-type ng keyword o tanong at pindutin ang Hanapin para pumunta sa bahaging iyon.', p: 'Hal.: tax sa Japan', x: 'Isara', load: 'Naghahanap…', none: 'Walang nakita. Subukan ang ibang salita, o tanungin ako nang direkta.', ask: 'Kontakin ako', fail: 'Hindi ma-load ang laman. Tingnan ang internet at subukan ulit.', n: ' resulta', part: 'May mga page na hindi na-load kaya baka kulang ang resulta.', lang: 'Nasa Traditional Chinese ang mga resulta.' },
-    'zh-HK': { b: '搜尋', t: '想搵啲乜？', s: '輸入關鍵字或者想問嘅問題，撳搜尋就會跳到嗰一段。', p: '例如：日本買樓要交咩稅', x: '關閉', load: '搵緊…', none: '搵唔到相關內容，換個講法試下，或者直接問我。', ask: '聯絡我', fail: '內容讀取失敗，請檢查網絡之後再試一次。', n: ' 個結果', part: '有啲頁面讀唔到，結果可能唔齊。', lang: '搜尋結果以台灣繁體中文顯示。' }
+    'zh-TW': { b: '搜尋', t: '想找什麼？', s: '輸入關鍵字或想問的問題，再點你要看的那一段。', p: '例如：日本買房要繳什麼稅', x: '關閉', load: '搜尋中…', none: '找不到相關內容，換個說法試試，或直接問我。', ask: '跟我聯絡', fail: '內容讀取失敗，請檢查網路後再試一次。', n: ' 筆結果', part: '有些頁面沒讀到，結果可能不完整。', lang: '' },
+    'zh-CN': { b: '搜索', t: '想找什么？', s: '输入关键字或想问的问题，再点你要看的那一段。', p: '例如：日本买房要缴什么税', x: '关闭', load: '搜索中…', none: '找不到相关内容，换个说法试试，或直接问我。', ask: '跟我联系', fail: '内容读取失败，请检查网络后再试一次。', n: ' 条结果', part: '有些页面没读到，结果可能不完整。', lang: '搜索结果以繁体中文显示。' },
+    en: { b: 'Search', t: 'What are you looking for?', s: 'Type a keyword or a question, then tap the section you want.', p: 'e.g. Japan property tax', x: 'Close', load: 'Searching…', none: 'Nothing found. Try other words, or ask me directly.', ask: 'Contact me', fail: 'Could not load the content. Check your connection and try again.', n: ' results', part: 'Some pages did not load, so results may be incomplete.', lang: 'Results are shown in Traditional Chinese.' },
+    ja: { b: '検索', t: '何をお探しですか？', s: 'キーワードや質問を入力して、見たい項目を選んでください。', p: '例：日本 税金', x: '閉じる', load: '検索中…', none: '見つかりませんでした。別の言葉で試すか、直接お問い合わせください。', ask: 'お問い合わせ', fail: '読み込みに失敗しました。通信環境を確認して、もう一度お試しください。', n: ' 件', part: '一部のページを読み込めなかったため、結果が不完全な場合があります。', lang: '検索結果は繁体字中国語で表示されます。' },
+    ko: { b: '검색', t: '무엇을 찾으세요?', s: '키워드나 질문을 입력한 뒤 보고 싶은 항목을 누르세요.', p: '예: 일본 세금', x: '닫기', load: '검색 중…', none: '찾을 수 없습니다. 다른 단어로 검색하거나 직접 문의해 주세요.', ask: '문의하기', fail: '내용을 불러오지 못했습니다. 연결을 확인하고 다시 시도해 주세요.', n: '건', part: '일부 페이지를 불러오지 못해 결과가 불완전할 수 있습니다.', lang: '검색 결과는 번체 중국어로 표시됩니다.' },
+    vi: { b: 'Tìm', t: 'Bạn đang tìm gì?', s: 'Nhập từ khóa hoặc câu hỏi, rồi bấm vào đoạn bạn muốn xem.', p: 'Ví dụ: thuế Nhật Bản', x: 'Đóng', load: 'Đang tìm…', none: 'Không tìm thấy. Bạn thử từ khác, hoặc hỏi thẳng tôi.', ask: 'Liên hệ tôi', fail: 'Không tải được nội dung. Bạn kiểm tra mạng rồi thử lại.', n: ' kết quả', part: 'Một số trang không tải được nên kết quả có thể thiếu.', lang: 'Kết quả hiển thị bằng tiếng Trung phồn thể.' },
+    fil: { b: 'Hanapin', t: 'Ano ang hinahanap ninyo?', s: 'Mag-type ng keyword o tanong, tapos pindutin ang bahaging gusto ninyong basahin.', p: 'Hal.: tax sa Japan', x: 'Isara', load: 'Naghahanap…', none: 'Walang nakita. Subukan ang ibang salita, o tanungin ako nang direkta.', ask: 'Kontakin ako', fail: 'Hindi ma-load ang laman. Tingnan ang internet at subukan ulit.', n: ' resulta', part: 'May mga page na hindi na-load kaya baka kulang ang resulta.', lang: 'Nasa Traditional Chinese ang mga resulta.' },
+    'zh-HK': { b: '搜尋', t: '想搵啲乜？', s: '輸入關鍵字或者想問嘅問題，再撳你想睇嗰一段。', p: '例如：日本買樓要交咩稅', x: '關閉', load: '搵緊…', none: '搵唔到相關內容，換個講法試下，或者直接問我。', ask: '聯絡我', fail: '內容讀取失敗，請檢查網絡之後再試一次。', n: ' 個結果', part: '有啲頁面讀唔到，結果可能唔齊。', lang: '搜尋結果以台灣繁體中文顯示。' }
   };
   var CHIPS = {
     'zh-TW': ['日本買房要繳什麼稅', '賣房實拿多少', '農地變建地', '房子留給小孩', '買房移居哪一國'],
@@ -313,12 +313,12 @@
         li.appendChild(a); list.appendChild(li);
       });
     }
-    /* go = 按下搜尋：跳到最符合的那一段；只對上一部分字時不亂跳，留在清單讓人選 */
+    /* go = 按下搜尋：收起手機鍵盤、列出結果讓人自己選，不直接跳走 */
     function run(go) {
       var q = input.value.trim(), my = ++turn; clearTimeout(timer);
       if (!q) { last = null; list.textContent = ''; info.textContent = ''; if (go) input.focus(); return; }
       if (!DATA) info.textContent = T('load');
-      load().then(function () { if (my !== turn) return; var r = find(q); draw(r); if (go && r.length && r[0].cover > .5) jump(r[0].e); }, function () { if (my !== turn) return; last = null; list.textContent = ''; info.textContent = T('fail'); });
+      load().then(function () { if (my !== turn) return; var r = find(q); draw(r); if (go && r.length) input.blur(); }, function () { if (my !== turn) return; last = null; list.textContent = ''; info.textContent = T('fail'); });
     }
     function warm() { load().catch(function () {}); }
     input.addEventListener('focus', warm);

@@ -39,6 +39,6 @@ var sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_
 var g=L.featureGroup(),bb=null;z.forEach(function(d){var t=L.latLng(d.a,d.o).toBounds(d.r*2);bb=bb?bb.extend(t):t;var c=L.circle([d.a,d.o],{radius:d.r,color:C[d.l],weight:3,opacity:1,fillColor:C[d.l],fillOpacity:.3});
 c.bindTooltip(d.n);c.bindPopup('<b>'+d.n+'</b><br>'+T[d.l]+'<br><a href="'+d.u+'" target="_blank" rel="noopener">在 Google 地圖打開</a>');g.addLayer(c);});
 m.fitBounds(bb,{padding:[16,16]});g.addTo(m);});})();
-</script><script src="../tools/line.js?v=3"></script><script src="../contact.js?v=8"></script><script src="../search.js?v=20261228c" defer></script>
+</script><script src="../tools/line.js?v=3"></script><script src="../contact.js?v=8"></script><script src="../search.js?v=20261228d" defer></script>
 </body>
 </html>

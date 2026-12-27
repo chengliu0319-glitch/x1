@@ -200,6 +200,15 @@ function country(k,q){
     return A;
   });
 }
+/* 帶爸媽過去:答案在那一國的移居問答頁 */
+var PARENT='爸媽|父母|爸爸|媽媽|長輩|公婆|岳父';
+function parent(k){
+  var n=C[k][0],p='global/move/'+k+'.html';
+  return page(p).then(function(d){
+    var s=[].filter.call(d.querySelectorAll('details.lawmore summary'),function(x){return /爸媽/.test(txt(x.querySelector('b')));})[0];if(!s)return null;
+    return {q:n+'：可以帶爸媽嗎',lines:[txt(s.querySelector('i'))].concat([].map.call(s.parentElement.querySelectorAll('.in p:not(.fr)'),txt)),src:[[n+'移居問答',p]],more:['哪一國可以帶爸媽一起去？'].concat(follow(n).slice(0,3)),c:'爸媽幾歲、有沒有在看病，先跟我說。這兩件事會決定去哪一國。'};
+  });
+}
 function faq(t){
   return page('global/faq.html').then(function(d){
     var s=[].filter.call(d.querySelectorAll('.qa summary'),function(x){return txt(x).indexOf(t.faq)>=0;})[0];if(!s)return null;
@@ -220,10 +229,16 @@ function rank(q){
 function topic(t){return t.faq?faq(t):Promise.resolve({q:t.q,lines:t.a,src:t.s,more:t.m,c:t.c});}
 
 /* ---------- 決定怎麼回 ---------- */
-var NOANS='離婚|預售|凶宅|漏水|都更|危老|法拍|違約|糾紛|官司|被告|提告|租客|房客|鄰居|斡旋金|訂金|退訂|查封|信託|借名|人頭|公司名義';
+var NOANS='離婚|預售|凶宅|漏水|都更|危老|法拍|違約|糾紛|官司|被告|提告|租客|房客|鄰居|斡旋金|訂金|退訂|查封|信託|借名|人頭|公司名義|租約|轉讓|換約|壁癌';
+/* 沒有現成答案的題目,只有這裡列的才附相關段落 */
+var NEAR=[['漏水|壁癌',[['裝修 › 買老屋，簽約前先看什麼？','renovation.html#go='+encodeURIComponent('買老屋，簽約前先看什麼？')]]]];
+var IDCARD='人|國籍|籍|護照|配偶|太太|老婆|先生|新娘|新住民';
 function answer(raw){
   var q=N(raw).replace(/\s+/g,' '),f=facts(q),cs=Object.keys(C).filter(function(k){return has(q,C[k][1]);}),r=rank(q),top=r[0];
   if(cs.length)ctx={};
+  /* 「越南人可以在台灣買房嗎」問的是台灣,不是那一國 */
+  if(has(q,'在台灣|買台灣|台灣的房|台灣房')&&has(q,'買')&&!has(q,'台灣人|賣')&&(cs.length||has(q,OTHER))&&has(q,IDCARD))return topic(ASK_TOPICS.filter(function(t){return t.id==='foreign';})[0]);
+  if(cs.length===1&&has(q,PARENT)&&!has(q,'遺產|繼承|贈與|過世|過戶'))return parent(cs[0]).then(function(A){if(A){ctx={c:cs[0]};return A;}return country(cs[0],q);});
   var foreign=has(q,'美金|日圓|日幣|歐元|英鎊|澳幣|台幣換|匯');
   /* 出國題之後的短問句:「那貸款呢」接著同一國 */
   if(!cs.length&&ctx.c&&(q.length<=6||q.length<=14&&has(q,'^那|^有什麼|^哪裡|呢[?？]?$'))&&!has(q,'台灣')&&INTENT.some(function(x){return has(q,x.w);})&&(!top||top.s<4||/^那/.test(q)))cs=[ctx.c];
@@ -258,7 +273,9 @@ var ABOUT='房|屋|地|稅|貸|利率|租|買|賣|產|契|約|仲介|過戶|繼�
 function miss(raw){
   if(/^(你好|您好|哈囉|嗨|hi|hello|在嗎|有人在嗎|早安|晚安|謝謝|感謝)[\s啊喔嗎!！。,，]*$/i.test(raw.trim()))return Promise.resolve({q:'你好，想問哪一件事？',lines:['像平常講話那樣說就好，例如想賣房子、想買房子、房子要過給小孩，或想看哪一國。'],src:[],more:['賣房子要扣哪些錢','買房要準備多少錢','房子現在給孩子，還是以後再傳？','哪一國外國人可以買']});
   if(!has(N(raw),ABOUT))return Promise.resolve({q:'這一題直接問我比較快',miss:1,lines:['網站上寫的是房子、土地、稅和海外買房。換個說法再問一次，或把問題傳給我，我看到就回你。'],src:[],more:['賣房子要扣哪些錢','買房要準備多少錢']});
-  return S.load().then(function(){return S.find(raw).filter(function(x){return x.cover>.5&&x.e.path!=='ask.html';}).slice(0,3);},function(){return [];}).then(function(r){
+  var q=N(raw),abroad=has(q,'海外|國外|出國|移民|移居'),near=NEAR.filter(function(x){return has(q,x[0]);})[0];
+  if(has(q,NOANS)&&!abroad)return Promise.resolve({q:'這一題我沒有現成的答案',miss:1,lines:['每一件的狀況差很多，我不在這裡亂講。把你的狀況傳給我，我查清楚再回你。'].concat(near?['下面這一段有關，可以先看。']:[]),src:near?near[1]:[],more:near?[]:['賣房子要扣哪些錢','我的房子該不該賣？']});
+  return S.load().then(function(){return S.find(raw).filter(function(x){return x.cover>.5&&x.e.path!=='ask.html'&&(abroad||!/^(global|news)\//.test(x.e.path));}).slice(0,3);},function(){return [];}).then(function(r){
     return {q:'這一題我沒有現成的答案',miss:1,lines:[r.length?'網站上這幾段可能有關，你先看看。不確定的我不亂講，直接把問題傳給我，我查清楚再回你。':'不確定的我不亂講。可以換個說法再問一次，或直接把問題傳給我，我查清楚再回你。'],src:r.map(function(x){return [[x.e.page,x.e.head].filter(function(s,i,a){return s&&a.indexOf(s)===i;}).join(' › '),S.url(x.e)];}),more:r.length?[]:['賣房子要扣哪些錢','買房要準備多少錢','房子現在給孩子，還是以後再傳？']};
   });
 }
