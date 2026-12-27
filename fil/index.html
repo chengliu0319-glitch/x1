@@ -1035,7 +1035,7 @@ section:not(.hero) .btn-secondary{border-radius:0 !important}
 
         /* 聯絡卡片四張:平板兩欄,電腦四欄 */
         @media (min-width:700px){.contact .contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-        @media (min-width:1024px){.contact .contact-grid{grid-template-columns:repeat(4,minmax(0,1fr))} .contact .contact-card{flex-direction:column;align-items:flex-start}}
+        @media (min-width:1024px){.contact .contact-grid{grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr))} .contact .contact-card{flex-direction:column;align-items:flex-start}}
     </style>
 <style id="home-content">
 /* 首頁內容清單:沿用原本的紙色卡片、細線、酒紅 */
@@ -1382,6 +1382,14 @@ Puwedeng bumili kahit nasa ibang bansa. Para sa mga foreigner, depende sa nation
                     <div class="contact-info">
                         <h4>LINE</h4>
                         <p>ID: cheng850319</p>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/886970850319" target="_blank" rel="noopener noreferrer" class="contact-card btn slide-up delay-1">
+                    <div class="contact-icon"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i></div>
+                    <div class="contact-info">
+                        <h4>WhatsApp</h4>
+                        <p>+886 970 850 319</p>
                     </div>
                 </a>
 
