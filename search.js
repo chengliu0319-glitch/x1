@@ -125,7 +125,7 @@
 
   /* ---------- 讀取頁面，切成一段一段 ---------- */
   var HEAD = 'h1,h2,h3,h4,summary,.section-subtitle,.service-title,.faq-question,.list li>b,.key>b';
-  var SKIP = 'script,style,noscript,template,.related,details.src,.mapdata,.lang-switch,.section-title,.crumbs,.bar';
+  var SKIP = 'script,style,noscript,template,.related,details.src,.mapdata,.lang-switch,.section-title,.crumbs,.bar,.team'; /* .team:每頁都有的團隊介紹，不列入搜尋 */
   function clean(s) { return s.replace(/\s+/g, ' ').trim(); }
   function label(h) {
     if (h.matches('.qa summary')) { var c = h.cloneNode(true), n = c.querySelector('.n'); if (n) n.remove(); return clean(c.textContent); } /* 去掉題號 */

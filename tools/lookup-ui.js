@@ -32,7 +32,7 @@
         if(before!==$('wa').hidden+'|'+$('wl').hidden){O.land=k==='flat'?0:num('ll');O.area=k==='land'?0:num('lp');if(k!=='flat')O.car='';r=LOOK.find(all,O)}
         R=r;SEL=new Set(r.used);edited=false;draw();
         var y=out.getBoundingClientRect().top;if(y>innerHeight*.6)out.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})})
-    }).catch(function(e){if(me!==job)return;busy(false);out.innerHTML='<div class="result">'+msg('成交資料暫時讀不到，檢查一下網路，再按一次。','warn')+'</div>'})}
+    }).catch(function(e){if(me!==job)return;busy(false);out.innerHTML='<div class="result">'+msg('成交資料暫時讀不到，檢查一下網路，再按一次。','warn')+askMe()+'</div>';R=null;bind()})}
 
   /* 地址少了縣市或行政區,讓他點,不用重打 */
   function ask(A){var I=LOOK.idx.cities,h;
@@ -44,7 +44,7 @@
   function basis(){var b=R.basis;if(!b)return'';var far=b.rank===5;return (far?'整個'+R.addr.dist:b.label)+'、'+(b.months===12&&!O.months?'近一年':O.months===6?'近半年':b.months===24?'近兩年':b.months===36?'近三年':'近一年')}
   function result(){
     var list=Array.from(SEL),v=LOOK.value(R,list,O),k=R.kind,h='',m=[];
-    if(!v.unit)return msg(R.basis?'一筆都沒有選。在下面勾幾筆，就會重新算。':'這附近的'+E(nm(R.type))+'成交太少，算不出來。換個類型，或把條件放寬再試。','big-msg');
+    if(!v.unit)return msg(R.basis?'一筆都沒有選。在下面勾幾筆，就會重新算。':'這附近的'+E(nm(R.type))+'成交太少，算不出來。換個類型，或把條件放寬再試。','big-msg')+(R.basis?'':askMe());
     if(v.mid){h+='<div class="big">'+big(v.lo)+' 到 '+big(v.hi)+' 萬<small>中間大約 '+big(v.mid)+' 萬</small></div>'}
     else if(k==='house')h+='<div class="big">總價 '+big(v.total.lo)+' 到 '+big(v.total.hi)+' 萬<small>附近'+E(nm(R.type))+'的成交總價，中間大約 '+big(v.total.mid)+' 萬</small></div>';
     else h+='<div class="big">每坪 '+f1(v.unit.lo)+' 到 '+f1(v.unit.hi)+' 萬<small>中間大約每坪 '+f1(v.unit.mid)+' 萬'+(k==='flat'?'，不含車位':'')+'</small></div>';
@@ -64,7 +64,7 @@
     if(k==='land'&&!O.land)m.push(['','填上土地坪數，會換算成總價。']);
     h+=m.map(function(x){return msg(x[1],x[0])}).join('');
     h+=msg('裝潢、樓層、採光和屋況還沒算進去。要開多少、出多少，把結果傳給我，我幫你一起看。')
-      +'<div class="acts"><a class="btn" id="lnb" href="#">用 LINE 傳給何文正</a><button type="button" class="btn ghost" data-copy="1">複製結果</button>'+(v.mid?'<a class="btn ghost" href="sell.html?price='+Math.round(v.mid/10)*10+'">算賣掉實拿多少</a>':'')+'<p class="lnmsg" id="lnm" hidden></p></div>';
+      +'<div class="acts"><a class="btn" id="lnb" href="#">用 LINE 傳給何文正</a><span id="lnw"></span><button type="button" class="btn ghost" data-copy="1">複製結果</button>'+(v.mid?'<a class="btn ghost" href="sell.html?price='+Math.round(v.mid/10)*10+'">算賣掉實拿多少</a>':'')+'<p class="lnmsg" id="lnm"></p></div>';
     return h}
   function deal(x,i,g){var r=x.r,k=R.kind,on=SEL.has(x),dead=k==='flat'&&r[10]&2&&!x.est,a=String(r[17]||'').split('/').map(Number),m=[day(r[1])];
     if(RANK[x.rank]&&k!=='land')m.push(RANK[x.rank]);if(r[7]>=0)m.push('屋齡 '+r[7]+' 年');
@@ -93,8 +93,10 @@
     if(v.unit)L.push((R.kind==='house'?'建物每坪 ':'每坪 ')+f1(v.unit.lo)+' 到 '+f1(v.unit.hi)+' 萬'+(R.kind==='flat'?'（不含車位）':''),edited?'依據：自己挑的 '+v.n+' 筆':'依據：'+basis()+' '+v.n+' 筆');
     Array.from(SEL).slice(0,5).forEach(function(x){L.push('・'+day(x.r[1])+' '+x.r[2]+' 總價 '+f0(x.r[6])+' 萬，每坪 '+f1(x.unit)+' 萬')});
     L.push('資料來自實價登錄，是行情參考，不是估價報告。');return L.join('\n')}
-  function bind(){var a=$('lnb');if(a)lineBind(a,text,$('lnm'),function(k){return STR_LN[k]})}
-  var STR_LN={phone:'LINE 會問你要傳給誰，選我，再按傳送，我就收到了。名單裡找不到我，先加我好友，再回來按一次。如果打開是空白的，內容已經幫你複製好，貼上就可以。',pc:'內容複製好了。打開電腦上的 LINE，貼到跟我的聊天室再送出。還沒加我好友的話：',pcfail:'這個瀏覽器不能自動複製，請把結果選起來複製，再貼到 LINE 給我。還沒加我好友的話：',add:'加我 LINE（cheng850319）'};
+  function bind(){var a=$('lnb'),t=R&&SEL&&LOOK.value(R,Array.from(SEL),O).unit?text:plea;if(a){lineBind(a,t,$('lnm'));waBtn($('lnw'),t)}}
+  /* 算不出來或讀不到資料時,讓他把地址傳過來,不要停在這裡 */
+  function plea(){return '想請你幫我看附近行情\n'+$('la').value.trim()+'\n類型：'+($('lt').value||'沒選')+(num('lp')?'\n坪數：'+f1(num('lp'))+' 坪':'')+(num('ll')?'\n土地：'+f1(num('ll'))+' 坪':'')+'\n網站上算不出來。'}
+  function askMe(){return msg('把地址傳給我，我幫你找附近的成交，再回你。')+'<div class="acts"><a class="btn" id="lnb" href="#">用 LINE 傳給何文正</a><span id="lnw"></span><p class="lnmsg" id="lnm"></p></div>'}
 
   $('lf').addEventListener('submit',function(e){e.preventDefault();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();run()});
   $('la').addEventListener('input',function(){PICK=null});

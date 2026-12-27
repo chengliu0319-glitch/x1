@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=cwTeXKai&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../global/style.css?v=20261227c">
-<link rel="stylesheet" href="tools.css?v=20261227d">
+<link rel="stylesheet" href="tools.css?v=20261227e">
 <style>
 .jump{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:18px}
 .jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(107,74,48,.18);background:rgba(251,247,240,.92);text-decoration:none;font-size:15px}
@@ -71,11 +71,12 @@ main p a,main li a{text-underline-offset:3px}
 <section id="hand"><details class="fold"><summary>手上已經有成交資料，想自己填來算</summary><h3 class="city">先挑 3 到 5 筆成交</h3><p>到內政部的 <a href="https://lvr.land.moi.gov.tw/jsp/index.jsp" target="_blank" rel="noopener">不動產交易實價查詢</a> 找。挑得準，比算得細更重要。</p><div class="zones"><div class="zone safe"><h4>優先挑這些</h4>同社區，或同一段路、走路幾分鐘內。最近 1 年成交。房屋類型相同，屋齡、坪數、樓層接近。</div><div class="zone care"><h4>這些不要拿來比</h4>備註寫親友、員工等特殊關係的交易。急賣、法拍、有瑕疵的。含增建，或只賣部分持分的。預售屋和成屋不要混在一起，一樓、頂樓和一般樓層也分開看。</div><div class="zone busy"><h4>車位要先扣掉</h4>車位的坪數大、單價低，混在一起算，每坪單價會變低。有車位但沒有單獨寫車位價格的那一筆，不要用。</div></div><h3 class="city">再算出參考區間</h3><p class="note" style="margin:0 0 14px">坪數請統一用權狀坪數，包含公設。實價登錄寫的是平方公尺時，乘以 0.3025 就是坪。數字只在你的手機或電腦上計算，不會傳出去。</p><div class="calc"><div class="form" id="form"></div><div class="rcol"><div class="result" id="out" aria-live="polite"></div></div></div>
 <details class="src"><summary>看一個例子</summary><ul><li>第 1 筆：總價 1,480 萬、車位 150 萬，45 坪、車位 10 坪。（1,480 － 150）÷（45 － 10）＝ 每坪 38 萬</li><li>第 2 筆：總價 1,350 萬、車位 150 萬，42 坪、車位 10 坪。每坪 37.5 萬</li><li>第 3 筆：總價 1,570 萬、車位 170 萬，45 坪、車位 10 坪。每坪 40 萬</li><li>自己的房子 44 坪、車位 10 坪、車位估 150 萬：房屋 34 坪。低的 34 × 37.5 ＋ 150 ＝ 1,425 萬，中間 1,442 萬，高的 1,510 萬</li></ul></details>
 </details></section>
-<section><aside class="me"><img src="../images/portrait-small.jpg" width="88" height="88" alt="何文正" loading="lazy"><div><p><span data-i18n="me_sell">簽委託、收斡旋之前，把這份結果傳給我。我跟你一起對過數字，再決定賣不賣、賣多少。</span></p><p class="way"><a href="tel:+886970850319">0970-850-319</a><a href="https://line.me/ti/p/~cheng850319" target="_blank" rel="noopener">LINE cheng850319</a></p></div></aside></section>
+<section><aside class="me"><img src="../images/portrait-small.jpg" width="88" height="88" alt="何文正" loading="lazy"><div><p><span data-i18n="me_sell">簽委託、收斡旋之前，把這份結果傳給我。我跟你一起對過數字，再決定賣不賣、賣多少。</span></p><p class="team">我背後有律師、代書和顧問團隊。我知道的馬上回你，不懂的，第一時間幫你問到正確的答案。</p><p class="way"><a href="tel:+886970850319">0970-850-319</a><a href="https://line.me/ti/p/~cheng850319" target="_blank" rel="noopener">LINE cheng850319</a></p></div></aside></section>
 <section class="related"><h2>你可能也想看</h2><div class="rgrid"><a class="rcard" href="sell.html"><b>賣房稅費試算</b><span>用抓到的行情，算扣掉稅、費用和貸款後實際拿到多少。</span></a><a class="rcard" href="buy.html"><b>買房總花費與房貸</b><span>自備款、稅和費用要準備多少現金，每個月房貸繳多少。</span></a><a class="rcard" href="query.html"><b>查地號、公告現值、使用分區</b><span>政府查詢網站的入口。</span></a></div></section>
 </main>
 <footer><p>這裡算的是行情參考，不是估價報告，最後的價格還是由買賣雙方談定。想聊聊你家的狀況，隨時找我。</p><p><a class="btn" href="../#contact">跟我聯絡</a></p><p class="copy">© 2026 何文正</p></footer>
 </div>
+<script src="line.js?v=2"></script>
 <script src="cpi.js?v=12"></script>
 <script src="engine.js?v=12"></script>
 <script>
@@ -110,12 +111,19 @@ main p a,main li a{text-underline-offset:3px}
     +'<p class="msg">這是用 '+o.n+' 筆成交算出來的行情參考，不是估價報告。想知道你家適合開多少，可以找我一起看。</p>'
     +(has&&!pk&&o.gap<.2?'<p style="margin-top:12px"><a class="btn" href="sell.html?price='+Math.round(o.tMid)+'">用中間值算賣掉實拿多少</a></p>':'');
   }
+  /* 幾筆都可以傳,沒填完也能問 */
+  function said(){
+    var L=['自己填成交算行情','自己的房子：'+(v('ma')?f1(v('ma'))+' 坪':'坪數沒填')+(v('mb')?'，車位 '+f1(v('mb'))+' 坪':'')+(v('mp')?'，車位價 '+f0(v('mp'))+' 萬':'')];
+    for(var i=1;i<=N;i++)if(v('p'+i)||v('a'+i))L.push('第 '+i+' 筆：總價 '+f0(v('p'+i))+' 萬、'+f1(v('a'+i))+' 坪'+(v('q'+i)?'、車位價 '+f0(v('q'+i))+' 萬':'')+(v('b'+i)?'、車位 '+f1(v('b'+i))+' 坪':'')+($('d'+i).value?'、'+$('d'+i).value+' 成交':''));
+    return L.concat('',$('out').innerText.replace('用中間值算賣掉實拿多少','').trim()).join('\n');
+  }
+  var box=document.createElement('div');box.className='acts';box.innerHTML='<a class="btn" href="#">用 LINE 傳給何文正</a><span></span><p class="lnmsg"></p>';$('out').after(box);
+  lineBind(box.children[0],said,box.children[2]);waBtn(box.children[1],said);
   $('form').addEventListener('input',calc);calc();
 })();
 </script>
-<script src="line.js?v=1"></script>
 <script src="lookup.js?v=1"></script>
-<script src="lookup-ui.js?v=1"></script>
-<script src="../contact.js?v=1"></script><script src="../search.js?v=20261227c" defer></script>
+<script src="lookup-ui.js?v=2"></script>
+<script src="../contact.js?v=4"></script><script src="../search.js?v=20261227c" defer></script>
 </body>
 </html>

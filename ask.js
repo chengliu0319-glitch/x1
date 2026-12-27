@@ -285,8 +285,10 @@ function draw(raw,A){
   if(more.length){hand.appendChild(el('p','mh',A.near&&A.near.length?'你是不是也想問':'接著可以問'));var g=el('div','opts');more.forEach(function(x){var b=el('button','',x);b.type='button';b.onclick=function(){run(x);};g.appendChild(b);});hand.appendChild(g);}
   var c=el('div','reach');c.appendChild(el('p','',A.c||'每一家的狀況不同，這裡只能說個大概。直接跟我說你的狀況，我陪你看。'));
   var n=el('div','nav'),l=el('a','btn','用 LINE 傳給何文正'),tel=el('a','btn ghost','打 0970-850-319'),af=el('div','after');tel.href='tel:+886970850319';af.hidden=true;af.setAttribute('role','status');
-  lineBind(l,function(){return '何文正，你好。我在你的網站上問了：\n'+asked.slice(-5).map(function(x){return '・'+x;}).join('\n')+(A.miss?'\n網站上沒有答案，想請你幫我看。':'\n\n網站回我的是「'+A.q+'」'+(A.calc&&A.heard?'\n'+A.calc.map(function(r){return r[0]+'：'+r[1];}).join('\n'):'')+'\n想請你幫我看我的狀況。');},af,function(k){return {phone:'LINE 會問你要傳給誰，選我，再按傳送。名單裡找不到我，先加我好友，再回來按一次。',pc:'內容複製好了。打開電腦上的 LINE，貼到跟我的聊天室再送出。還沒加我好友的話：',pcfail:'這個瀏覽器不能自動複製，請直接在 LINE 跟我說。還沒加我好友的話：',add:'加我 LINE（cheng850319）'}[k];});
-  n.appendChild(l);n.appendChild(tel);c.appendChild(n);c.appendChild(af);hand.appendChild(c);d.appendChild(hand);
+  var msg=function(){return '何文正，你好。我在你的網站上問了：\n'+asked.slice(-5).map(function(x){return '・'+x;}).join('\n')+(A.miss?'\n網站上沒有答案，想請你幫我看。':'\n\n網站回我的是「'+A.q+'」'+(A.calc&&A.heard?'\n'+A.calc.map(function(r){return r[0]+'：'+r[1];}).join('\n'):'')+'\n想請你幫我看我的狀況。');};
+  lineBind(l,msg,af);
+  var wa=el('a','btn ghost','用 WhatsApp 傳');wa.target='_blank';wa.rel='noopener';wa.href=waUrl(msg());
+  n.appendChild(l);if(WHATSAPP)n.appendChild(wa);n.appendChild(tel);c.appendChild(n);c.appendChild(af);hand.appendChild(c);d.appendChild(hand);
   log.appendChild(d);h.focus({preventScroll:true});d.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 }
 function run(raw){

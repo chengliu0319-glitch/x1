@@ -1,0 +1,26 @@
+/* 長文頁和每頁最下面的「有空再慢慢看」。色碼寫死,因為首頁沒有載入 global/style.css */
+html:not([lang="zh-TW"]) .mr{display:none}
+.mr{width:100%;box-sizing:border-box;max-width:760px;margin:0 auto;padding:36px 20px 40px;text-align:left}
+.mr-k{margin:0 0 6px;font-size:15px;color:#6d5d4d}
+.mr-a{display:block;padding:14px 0;text-decoration:none;color:#2a221c}
+.mr-a b{display:block;font:700 21px/1.5 'Noto Serif TC',serif;letter-spacing:.03em}
+.mr-a span{display:block;margin-top:6px;font-size:16px;line-height:1.8;color:#4a3d33}
+.mr-a small{display:block;margin-top:6px;font-size:14px;color:#6d5d4d}
+.mr-a:hover b{color:#7a2e2e;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.mr-all-link{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:#7a2e2e;text-underline-offset:4px}
+.mr-all .mr-a{padding:24px 0;border-top:1px solid rgba(42,34,28,.12)}
+.mr-all .mr-a:first-child{border-top:0;padding-top:0}
+@media(min-width:1024px){.mr{max-width:1120px;padding-left:32px;padding-right:32px}.mr-a span{max-width:46em}}
+
+/* 長文 */
+.long h1,.mr-a b{text-wrap:balance}
+.long .when{margin-top:14px;font-size:15px;color:#6d5d4d}
+.long .body{font-size:18px;line-height:2}
+.long .body>p{margin:0 0 1.2em}
+.long .body h2{margin:2.2em 0 .8em}
+.long .body a{color:#7a2e2e;text-underline-offset:4px}
+.long .body .tbl{margin:0 0 1.4em}
+.long .body .note{margin:-.4em 0 1.6em;line-height:1.8}
+.long .plain{margin:0 0 1.4em;padding-left:1.3em}
+.long .plain li{margin:0 0 .8em}
+@media(min-width:1024px){.page .long,.page:has(.long) .top,.page:has(.long) .crumbs,.page:has(.long) footer,.page:has(.long) .mr{max-width:784px}}
