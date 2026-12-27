@@ -46,4 +46,22 @@ o=sl({acq:'2005-01-01',oldMode:'std'});eq('舊制標準',o.at(128e5).ht,8e5*.3*.
 o=sl({area:600,den:1,prev:20000,lself:'life'});eq('300㎡',o.lt,o.inc*.5*.1+o.ltGen*.5);
 // 房屋稅
 eq('房屋稅',E.houseRate('one',1,'tpe',4e6),.012,0);eq('空屋六都3戶',E.houseRate('other',3,'txg',1),.038,0);eq('空屋其他1戶',E.houseRate('other',1,'oth',1),.026,0);
+// 新北市稅捐處土增稅例:50㎡、16 萬、前次 2 萬、指數 200%、工程受益費 8 萬、35 年 -> 1,592,800
+eq('新北土增例',E.lvit(5920000,2000000,31).tax,1592800);
+// 聯合報遺產稅例:2,200 萬、配偶+1 子 -> 12 萬;配偶拋棄 -> 67.3 萬
+eq('遺產聯合報',es({year:'2026',kids:1,cash:2.2e7}).tax,12e4);eq('遺產拋棄',es({year:'2026',spouse:false,kids:1,cash:2.2e7}).tax,673e3);
+// 財政部訴願例:賣 6 成持分,所得 345 萬 -> 免稅 240 萬、稅 10.5 萬
+o=sl({selfH:true,own:.6,cost:0,improve:0,lman:true,minc:0,mtax:0,agent:0,esc:0,scr:0});r=o.at(3556701.03);eq('持分6成',r.ht,105000,2);eq('持分免稅額',o.free,24e5);
+// 物價指數倍率:聯合報例 2011/1→2026/8 = 112.32/90.25
+eq('CPI',E.cpi(E.D('2011-01'),E.D('2026-08')),112.32/90.25*100,.1);
+// 房屋稅:縣市自訂稅率、免稅現值
+const hd=o=>E.hold(Object.assign({city:'txg',use:'other',n:1,hval:1e6,decl:0,start:0,lself:false,marg:.12,rent:0,months:12,cost:0,price:0},o));
+eq('臺南非自住',hd({city:'tnn',n:2}).ht,26000);eq('臺中非自住',hd({n:2}).ht,32000);eq('新竹縣出租',hd({city:'hsq',use:'rent'}).ht,16000);
+eq('免稅',hd({city:'ntp',hval:114000,use:'one'}).ht,0);eq('免稅第4戶',hd({hval:9e4,n:4}).ht,3420);eq('營業不免',hd({hval:9e4,use:'biz'}).ht,2700);
+// 受贈後再賣:受贈時繳的土增稅加進成本
+const tf=o=>E.transfer(Object.assign({year:'2027',yrs:25,two:false,spouse:true,kids:2,pnew:false,selfl:true,ry:8,rself:false,marg:.12,land:8e6,house:15e5,decl:0,prev:4e6,used:0,other:15e6,sp:18e6,pc:0,rp:2e7,cpi:100},o));
+o=tf({});eq('贈與再賣',o.gl.tax,(2e7-3e5-95e5-o.lvG-o.deed-o.stamp-o.reg)*.2);eq('低於現值',tf({sp:8e6}).low,15e5);eq('年數矛盾',tf({pnew:true}).badYrs?1:0,1,0);eq('年數一致',tf({pnew:true,yrs:8}).badYrs||tf({}).badYrs?1:0,0,0);
+// 行情:頁面上的例子
+let k=E.market([{p:1480,pp:150,a:45,pa:10},{p:1350,pp:150,a:42,pa:10},{p:1570,pp:170,a:45,pa:10},{p:900,pp:0,a:40,pa:8},{p:0,pp:0,a:0,pa:0}],{a:44,pa:10,pp:150});
+eq('行情筆數',k.n,3,0);eq('行情低',k.tLo,1425,.01);eq('行情中',k.tMid,1442,.01);eq('行情高',k.tHi,1510,.01);
 console.log(n+' 項,失敗 '+bad);

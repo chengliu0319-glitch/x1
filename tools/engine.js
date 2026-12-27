@@ -9,16 +9,17 @@ var R={
   ded:{spouse:553*W,child:56*W,parent:138*W,disabled:693*W,dep:56*W,funeral:138*W},
   /* 綜合所得稅 115、116 年度級距相同 */
   income:[.05,.12,.20,.30,.40],
-  /* start:115、116 年地價稅累進起點地價;th:116 年期房屋稅全國單一自住 1% 的現值門檻;hi:舊制高價住宅總價 */
+  /* start:115、116 年地價稅累進起點地價;th:116 年期房屋稅全國單一自住 1% 的現值門檻;hi:舊制高價住宅總價;
+     ex:住家房屋免稅現值(沒寫的用法定 10 萬);other、rent、org:和財政部基準不同的縣市自訂稅率 */
   city:{
     tpe:{start:43957000,th:3091400,muni:1,hi:6000*W,qa:3500*W},
-    ntp:{start:7878000,th:2322200,muni:1,hi:4000*W,qa:2500*W},
-    tyc:{start:3439000,th:1817100,muni:1,hi:3000*W,qa:2000*W},
+    ntp:{start:7878000,th:2322200,muni:1,hi:4000*W,qa:2500*W,ex:114000},
+    tyc:{start:3439000,th:1817100,muni:1,hi:3000*W,qa:2000*W,ex:111000},
     txg:{start:1741000,th:1526400,muni:1,hi:3000*W,qa:2000*W},
-    tnn:{start:2195000,th:1565000,muni:1,hi:3000*W,qa:2000*W},
+    tnn:{start:2195000,th:1565000,muni:1,hi:3000*W,qa:2000*W,ex:114000,other:[.026,.038,.042,.048]},
     khh:{start:4032000,th:2151100,muni:1,hi:3000*W,qa:2000*W},
     hsz:{start:5808000,th:1825500,muni:0,hi:3000*W,qa:2500*W},
-    hsq:{start:0,th:0,muni:0,hi:3000*W,qa:2500*W},
+    hsq:{start:1765000,th:1791500,muni:0,hi:3000*W,qa:2500*W,rent:.016,org:.015},
     oth:{start:0,th:0,muni:0,hi:2200*W,qa:2000*W}
   },
   /* 青安 3.0:基準利率減碼,第 1～3 年、第 4、5、6 年 */
@@ -58,10 +59,10 @@ function houseRate(use,n,city,hval){
   var c=R.city[city]||R.city.oth;n=Math.max(1,n||1);
   if(use==='one')return c.th&&hval>c.th?.012:.01;
   if(use==='self'||use==='pub')return .012;
-  if(use==='rent')return n<=4?.015:n<=6?.02:.024;
+  if(use==='rent')return n<=4?(c.rent||.015):n<=6?.02:.024;
   if(use==='biz'||use==='clinic')return .03;
-  if(use==='org')return .02;
-  if(c.muni)return n<=2?.032:n<=4?.038:n<=6?.042:.048;
+  if(use==='org')return c.org||.02;
+  var m=c.other||[.032,.038,.042,.048];if(c.muni)return n<=2?m[0]:n<=4?m[1]:n<=6?m[2]:m[3];
   return n<=1?.026:n<=4?.032:n<=6?.038:.048;
 }
 /* 賣房。回傳 at(price):同一組條件、換一個成交價重算 */
@@ -95,13 +96,15 @@ function sell(i){
   o.costCpi=gifted&&a?(cpi(a,s)||100):100;
   o.cost=i.cost*o.costCpi/100+i.improve;
   o.debtX=i.how==='inh'?Math.max(0,i.debt0-i.cost):0;
+  /* 自住 400 萬免稅額按賣出的產權比例算(財政部 2026 年訴願決定) */
+  o.free=400*W*(i.own>0&&i.own<1?i.own:1);
   o.selfOK=!!(i.selfH&&i.res&&o.over(6));
   o.rate0=hrate(o.over,i.res);
   o.special=!!(i.spec&&i.res&&!o.over(5)&&o.rate0>.2);
   o.rate=o.selfOK?.1:o.special?.2:o.rate0;
   function newTax(price,exp){
     var gain=price-o.cost-o.debtX-exp-o.inc,t=Math.max(0,gain-(gain>0?i.loss:0));
-    t=Math.max(0,t-(o.selfOK?400*W:0));return {gain:gain,taxable:t,tax:t*o.rate};
+    t=Math.max(0,t-(o.selfOK?o.free:0));return {gain:gain,taxable:t,tax:t*o.rate};
   }
   function oldTax(price,real){
     var tot=i.hval+i.landNow,sh=tot>0?i.hval/tot:0,hi=price>=(R.city[i.city]||R.city.oth).hi,inc,kind;
@@ -179,11 +182,14 @@ function rebuy(i){
 }
 function hold(i){
   var o={},c=R.city[i.city]||R.city.oth,n=Math.max(1,i.n);
-  o.rate=houseRate(i.use,n,i.city,i.hval);o.ht=i.hval*o.rate;
+  /* 自然人的住家房屋,現值在免稅標準以下、全國 3 戶以內免房屋稅 */
+  o.ex=c.ex||10*W;var free=i.hval<=o.ex&&n<=3,home=['one','self','pub','rent','other'].indexOf(i.use)>=0;
+  o.free=free&&home&&i.hval>0;o.maybe=!c.ex&&home&&n<=3&&i.hval>o.ex&&i.hval<=12*W;
+  o.rate=o.free?0:houseRate(i.use,n,i.city,i.hval);o.ht=i.hval*o.rate;
   o.start=i.start||c.start;
   o.ltSelf=i.decl*.002;o.ltGen=landTax(i.decl,o.start);o.lt=i.lself?o.ltSelf:o.ltGen;
   o.sum=o.ht+o.lt;
-  o.alts=['one','self','rent','other'].map(function(u){var r=houseRate(u,n,i.city,i.hval);return {use:u,rate:r,tax:i.hval*r};});
+  o.alts=['one','self','rent','other'].map(function(u){var r=free?0:houseRate(u,n,i.city,i.hval);return {use:u,rate:r,tax:i.hval*r};});
   o.rentY=i.rent*i.months;o.rentInc=o.rentY*.57;o.rentTax=o.rentInc*i.marg;
   o.rentNet=o.rentY-o.rentTax-o.sum-i.cost;
   o.gross=i.price>0?o.rentY/i.price:0;o.net=i.price>0?o.rentNet/i.price:0;
@@ -207,7 +213,7 @@ function estate(i){
   o.net=Math.max(0,o.gross-i.farm-o.ex-o.ded-i.debt-o.claim);
   o.tax=estateTax(o.net,y);o.taxNoClaim=estateTax(Math.max(0,o.gross-i.farm-o.ex-o.ded-i.debt),y);
   o.fee=((i.decl||i.land)+i.house)*.001;o.book=80*i.books;o.late=Math.min(20,i.late);o.fine=o.fee*o.late;
-  o.total=o.tax+o.fee+o.book+o.fine+i.scriv;
+  o.total=o.tax+o.fee+o.book+o.fine+i.scriv;o.stamp=(i.land+i.house)*.001;
   o.split=Math.max(0,o.gross-i.gift2-i.debt-o.claim-o.total);
   o.heirs=heirs(i);
   return o;
@@ -224,6 +230,8 @@ function transfer(i){
   o.g=o.gt+o.lvG+deed+stamp+reg;
   var ded=R.estate[y].ex+(i.spouse?R.ded.spouse:0)+i.kids*R.ded.child+R.ded.funeral;
   o.et=estateTax(i.other+val-ded,y)-estateTax(i.other-ded,y);o.i=o.et+reg;
+  /* 2016 年以後取得和持有年數對不起來;賣價低於現值,差額會被當成贈與 */
+  o.badYrs=i.yrs>0&&(i.pnew?i.yrs>=+i.year-2015:i.yrs<+i.year-2016);o.low=i.sp>0&&i.sp<val?val-i.sp:0;
   o.srate=hrate(yo(i.yrs),true);o.sht=0;
   if(i.pnew)o.sht=Math.max(0,i.sp-i.pc-Math.min(i.sp*.03,30*W)-gain)*o.srate;
   o.s=o.sht+o.lvS+deed+stamp+reg;
@@ -232,7 +240,8 @@ function transfer(i){
   function nt(cost,yrs,selfY){var t=Math.max(0,i.rp-cost-exp),self=i.rself&&selfY>6;return self?{tax:Math.max(0,t-400*W)*.1,rate:.1,self:1}:{tax:t*hrate(yo(yrs),true),rate:hrate(yo(yrs),true)};}
   o.later=i.rp>0;
   if(o.later){
-    o.gl=nt(val+deed+stamp+reg,i.ry,i.ry);
+    /* 受贈時孩子繳的土增稅、契稅等,有單據可以加進成本(申報作業要點第 13 點) */
+    o.gl=nt(val+o.lvG+deed+stamp+reg,i.ry,i.ry);
     o.sl=nt(i.sp+deed+stamp+reg,i.ry,i.ry);
     if(i.pnew)o.il=nt(val+reg,i.yrs+i.ry,i.ry);
     else{
@@ -244,6 +253,22 @@ function transfer(i){
   }
   return o;
 }
-var E={R:R,D:D,addY:addY,cpi:cpi,lvit:lvit,estateTax:estateTax,giftTax:giftTax,landTax:landTax,houseRate:houseRate,sell:sell,loan:loan,buy:buy,rebuy:rebuy,hold:hold,heirs:heirs,estate:estate,transfer:transfer,CPI_AT:C.CPI_AT};
+/* 用附近成交抓行情。rows:[{p 總價,pp 車位價,a 總坪數,pa 車位坪數}],坪數、金額同單位即可。
+   車位有坪數沒拆價的不採用(單價會失真);mine:{a,pa,pp} */
+function market(rows,mine){
+  var o={rows:rows.map(function(r){
+    var x={},a=r.a-r.pa,p=r.p-r.pp;
+    x.empty=!(r.p>0)&&!(r.a>0);
+    x.bad=x.empty?'':!(r.p>0&&r.a>0)?'miss':r.pa>0&&!(r.pp>0)?'park':r.pp>0&&!(r.pa>0)?'area':!(a>0&&p>0)?'neg':'';
+    x.unit=!x.empty&&!x.bad?p/a:0;return x;})};
+  var u=o.rows.filter(function(x){return x.unit>0;}).map(function(x){return x.unit;}).sort(function(a,b){return a-b;}),n=u.length;
+  o.n=n;o.ok=n>=3;if(!n)return o;
+  o.lo=u[0];o.hi=u[n-1];o.mid=n%2?u[(n-1)/2]:(u[n/2-1]+u[n/2])/2;
+  o.gap=(o.hi-o.lo)/((o.hi+o.lo)/2);
+  var ar=mine.a-mine.pa;o.area=ar;
+  if(ar>0&&mine.a>0){var t=function(x){return x*ar+mine.pp;};o.tLo=t(o.lo);o.tMid=t(o.mid);o.tHi=t(o.hi);}
+  return o;
+}
+var E={R:R,market:market,D:D,addY:addY,cpi:cpi,lvit:lvit,estateTax:estateTax,giftTax:giftTax,landTax:landTax,houseRate:houseRate,sell:sell,loan:loan,buy:buy,rebuy:rebuy,hold:hold,heirs:heirs,estate:estate,transfer:transfer,CPI_AT:C.CPI_AT};
 if(typeof module!=='undefined'&&module.exports)module.exports=E;else root.E=E;
 })(this);
