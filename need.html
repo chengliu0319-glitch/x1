@@ -247,7 +247,10 @@ step=Math.min(step,steps().length);
 var c=U.get('c'),t=C[c]?'buy':U.get('t'),h0=JSON.stringify(A);
 if(TOP[t])A.topic=TOP[t];
 if(C[c]){if(!A.where||A.where==='還沒決定')A.where='國外';else if(A.where==='台灣')A.where='台灣和國外都看';if(!has('country',C[c]))A.country=[].concat(A.country||[]).filter(function(x){return x!=='還沒想好';}).concat(C[c]);}
-if(JSON.stringify(A)!==h0)step=0;
+/* 從遺產規劃頁的某一題過來:先幫他把那一題寫好,換一題就換掉 */
+try{var qa=sessionStorage.getItem('need:ask');sessionStorage.removeItem('need:ask');
+  if(qa){if(A._q&&A.prob&&A.prob.indexOf(A._q)===0)A.prob=A.prob.slice(A._q.length).trim();A.prob=(qa+(A.prob?'\n'+A.prob:'')).slice(0,600);A._q=qa;step=0;}}catch(e){}
+if(JSON.stringify(A)!==h0){step=0;save();}
 draw();
 })();</script>
 <script src="search.js?v=20261227c" defer></script>
