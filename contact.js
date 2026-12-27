@@ -1,4 +1,4 @@
-/* 隨時找得到何文正:右下角的「聯絡我」,和每一顆「跟我聯絡」,按下去都打開同一個小視窗,不再跳去首頁。
+/* 隨時找得到何文正:右下角的「聯絡我」(文字都靠左,放右邊比較不會擋到),和每一顆「跟我聯絡」,按下去都打開同一個小視窗,不再跳去首頁。
    電話、LINE、WhatsApp、Instagram 按了就直接開。「用說的、用勾的」到 need.html(只有中文)。號碼和帳號都在 tools/line.js。 */
 (function(){
   var me=document.currentScript.src,P=location.pathname,page=P.split('/').pop().replace('.html',''),IS_NEED=page==='need';
@@ -8,7 +8,7 @@
    ja:['連絡する','どの方法で連絡しますか？','','','','','電話','閉じる'],
    ko:['연락하기','어떻게 연락하시겠어요?','','','','','전화','닫기']};
   var TOPIC={sell:'sell',value:'sell',rebuy:'sell',buy:'buy',compare:'buy',transfer:'fam',inherit:'fam',gift:'fam',selfinherit:'fam',estate:'fam',land:'land',reserve:'land',factory:'land',farmhouse:'land','house-to-kids':'fam','sell-net':'sell',farmland:'land','overseas-exit':'buy'};
-  var css=document.createElement('style');css.textContent='.cm-fab{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:900;display:flex;align-items:center;gap:10px;min-height:56px;padding:5px 20px 5px 6px;border:0;border-radius:30px;background:#14233a;color:#fff;font:700 17px/1.2 "Noto Sans TC",sans-serif;box-shadow:0 4px 16px rgba(20,35,58,.35);cursor:pointer}.cm-fab img{width:46px;height:46px;border-radius:50%;background:#f1ebdf}body.cm-pad{padding-bottom:80px}.cm-home .cm-fab{right:auto;left:14px}'
+  var css=document.createElement('style');css.textContent='.cm-fab{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:900;display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 16px 4px 5px;border:0;border-radius:30px;background:#14233a;color:#fff;font:700 16px/1.2 "Noto Sans TC",sans-serif;box-shadow:0 4px 16px rgba(20,35,58,.35);cursor:pointer}.cm-fab img{width:40px;height:40px;border-radius:50%;background:#f1ebdf}body.cm-pad{padding-bottom:80px}.cm-home .back-to-top{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}'
    +'.cm{width:min(420px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;margin:auto;padding:20px;border:0;border-radius:12px;background:#fffdf9;color:#2a221c;font:17px/1.6 "Noto Sans TC",sans-serif;box-shadow:0 12px 48px rgba(0,0,0,.35)}.cm::backdrop{background:rgba(20,28,40,.6)}'
    +'.cm h2{margin:0 0 14px;padding:0;border:0;font:700 22px/1.4 "Noto Serif TC",serif;color:#2a221c}.cm h2::before{content:none}.cm p{margin:0 0 8px;font-size:16px;color:#5d5046}.cm div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}'
    +'.cm a,.cm button{display:flex;align-items:center;justify-content:center;min-height:56px;padding:6px 10px;border:1px solid #14233a;border-radius:8px;background:#fffdf9;color:#14233a;font:700 18px/1.3 "Noto Sans TC",sans-serif;text-align:center;text-decoration:none;cursor:pointer}.cm .on{background:#14233a;color:#fff}.cm .full{grid-column:1/-1}.cm button{width:100%;min-height:48px;border-color:transparent;font-weight:500;font-size:16px;color:#5d5046}'
@@ -41,7 +41,7 @@
   /* 需求頁自己就是聯絡的地方;有試算結果的頁面,手機底部已經有結果列,按鈕放在結果下面 */
   function fab(){
     if(IS_NEED||document.getElementById('acts'))return;
-    var b=document.createElement('button'),i=document.createElement('img'),s=document.createElement('span');b.type='button';b.className='cm-fab';i.src=new URL('images/portrait-small.jpg',me).href;i.alt='';i.width=i.height=46;
+    var b=document.createElement('button'),i=document.createElement('img'),s=document.createElement('span');b.type='button';b.className='cm-fab';i.src=new URL('images/portrait-small.jpg',me).href;i.alt='';i.width=i.height=40;
     b.appendChild(i);b.appendChild(s);b.onclick=function(){contactMe();};document.body.appendChild(b);document.body.classList.add('cm-pad');if(document.getElementById('backToTop'))document.body.classList.add('cm-home');
     function t(){s.textContent=txt()[0];}t();new MutationObserver(t).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   }
