@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>自己查房屋行情|何文正</title>
-<meta name="description" content="用附近的實價登錄成交，扣掉車位後比較每坪單價，抓出自己房子的參考行情區間，附挑選成交案例的方法。">
+<meta name="description" content="輸入地址和坪數，直接看附近的實價登錄成交，扣掉車位後換算自己房子的參考行情。大樓、公寓、透天、土地都能查。">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=cwTeXKai&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../global/style.css?v=20261227c">
-<link rel="stylesheet" href="tools.css?v=20261227d">
+<link rel="stylesheet" href="tools.css?v=20261227e">
 <style>
 .jump{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:18px}
 .jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(107,74,48,.18);background:rgba(251,247,240,.92);text-decoration:none;font-size:15px}
@@ -26,29 +26,57 @@ main p a,main li a{text-underline-offset:3px}
 .comp .field{margin:0;align-content:start}
 .zones{margin-top:14px}
 .st{margin:8px 0 0;font-size:14px;color:var(--ink2)}.st.warn{color:#8a3b12}.st.ok{color:#2f6b3a}
+.look .field input[type=text]{width:100%;min-height:52px;padding:0 14px;border:1px solid rgba(107,74,48,.35);border-radius:12px;background:#fffdf9;font:inherit;font-size:17px;color:var(--ink)}
+.look .btn{border:0;font-family:inherit;cursor:pointer;width:100%}.look .btn[disabled]{opacity:.6}
+.g3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-items:end}.look [hidden]{display:none}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.opts button,.lk{min-height:44px;padding:0 14px;border:1px solid rgba(107,74,48,.25);border-radius:10px;background:#fffdf9;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fbf7f0}
+.ans{margin-top:16px}.ans .big small{display:block;font:400 15px/1.6 'Noto Sans TC',sans-serif;color:var(--ink2)}
+.deals{margin-top:6px;border-top:1px solid var(--line)}
+.deal{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;align-items:start}
+.deal input{width:20px;height:20px;margin-top:4px;accent-color:#6b4a30}
+.deal b{font-size:16px;line-height:1.5}.deal small{display:block;font-size:14px;line-height:1.55;color:var(--ink2)}
+.deal .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.deal .w{color:#8a3b12}
+.deal.no>span{opacity:.72}
+.fold>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600;color:var(--acc)}
+.fold>summary{list-style:none}.fold>summary::-webkit-details-marker{display:none}.fold>summary::after{content:'▾';margin-left:6px}.fold[open]>summary::after{content:'▴'}
+.g3 .field,.g3 .field:last-child{margin-bottom:12px}
+.bl td,.bl th{padding:8px 4px}.bl td:last-child,.bl th:last-child{text-align:right}
+@media(min-width:700px){.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.look .btn{width:auto;min-width:180px}}
+@media(max-width:600px){.bl.tbl thead{display:table-header-group}.bl.tbl tr{display:table-row}.bl.tbl td,.bl.tbl td:first-child{display:table-cell;border-bottom:1px solid var(--line);font-size:15px;padding:8px 4px}.bl.tbl td:not(:first-child)::before{content:none}}
 </style>
 </head>
 <body><a class="skip-link" href="#main">跳到主要內容</a><div class="page">
 <header class="top"><a class="home" href="../">何文正</a><a class="back" href="./">← 稅費試算工具</a></header>
 <nav class="crumbs" aria-label="目前位置"><a href="../">首頁</a><span class="sep">›</span><a href="./">稅費試算工具</a><span class="sep">›</span><span aria-current="page">自己查房屋行情</span></nav>
-<main id="main"><section class="hero"><h1>自己查房屋行情</h1><p class="lead">找附近最近成交的房子，扣掉車位，算出每坪單價，再換算成自己這間大概落在哪個區間。買房、賣房前都可以先查一次。</p><p class="note">最近查核：2026 年 12 月 27 日</p></section>
-<section><h2>一、先分清楚四種價格</h2><p class="note" style="margin:0 0 14px">這四種數字用途不同，差距可能很大，不能互相代替。</p><div class="tbl"><table><thead><tr><th>價格</th><th>誰定的</th><th>用在哪裡</th></tr></thead><tbody>
+<main id="main"><section class="hero"><h1>自己查房屋行情</h1><p class="lead">輸入地址，看附近實際賣多少。再填坪數，就知道自己這間大概落在哪裡。</p></section>
+<section class="look" style="padding-top:8px"><form class="fbox" id="lf" autocomplete="off"><div class="field"><label for="la">地址</label><input id="la" type="text" enterkeyhint="search" placeholder="例：台中市北屯區文心路四段100號"><span class="hint">打到路名就能查，有門牌更準。土地可以打地段和地號。</span></div>
+<div class="g3"><div class="field"><label for="lt">類型</label><select id="lt"><option value="">自動判斷</option><option value="大樓">電梯大樓（11 樓以上）</option><option value="華廈">華廈（10 樓以下有電梯）</option><option value="公寓">公寓（沒電梯）</option><option value="套房">套房</option><option value="透天">透天</option><option value="店面">店面</option><option value="辦公">辦公</option><option value="廠房">廠房</option><option value="土地">土地</option></select></div>
+<div class="field" id="wl" hidden><label for="ll">土地坪數</label><div class="unit"><input id="ll" type="number" inputmode="decimal" step="any" min="0"><span>坪</span></div></div>
+<div class="field" id="wa"><label for="lp" id="lpt">權狀總坪數</label><div class="unit"><input id="lp" type="number" inputmode="decimal" step="any" min="0" placeholder="可不填"><span>坪</span></div></div>
+<div class="field" id="wc"><label for="lc">車位</label><select id="lc"><option value="">沒有</option><option value="平">平面車位 1 個</option><option value="機">機械車位 1 個</option></select></div></div>
+<details class="adv"><summary>想查得更細</summary><div class="g3"><div class="field"><label for="lg">屋齡</label><select id="lg"><option value="">不限</option><option value="0-5">5 年內</option><option value="6-15">6 到 15 年</option><option value="16-30">16 到 30 年</option><option value="31-200">超過 30 年</option></select></div><div class="field"><label for="lm">成交時間</label><select id="lm"><option value="">自動</option><option value="6">近半年</option><option value="12">近一年</option><option value="24">近兩年</option></select></div><div class="field" id="wk"><label for="lk">車位坪數</label><div class="unit"><input id="lk" type="number" inputmode="decimal" step="any" min="0" placeholder="沒填用附近常見的"><span>坪</span></div></div></div></details>
+<p style="margin-top:6px"><button class="btn" id="lb" type="submit">查行情</button></p><p class="hint" style="margin-top:10px">地址和坪數只在你的手機或電腦上比對，網站不會收到。</p></form>
+<div id="lo" class="ans" aria-live="polite"></div></section>
+<section><h2>怎麼看結果</h2><ul class="list"><li><b>先把它當成談價錢的起點。</b>裝潢、採光、景觀、管理狀況、付款條件不同，最後成交的價格會比這個區間高或低。</li><li><b>至少要有 3 筆。</b>只有 1、2 筆，剛好遇到特別高或特別低的，結果就會偏。</li><li><b>最高和最低差到 20% 以上，先回頭檢查。</b>通常是有一筆條件不同，換掉再算。估價師做比較時，也用 20% 當檢討標準。</li><li><b>透天、土地、店面要看得更細。</b>臨路寬度、面寬、使用分區不同，每坪可以差很多，數字只能抓方向。</li><li><b>有些成交的車位沒有分開寫價錢。</b>這種我用附近同類車位的行情先扣掉，那一筆會註明。</li><li><b>貸款能貸多少，要看銀行怎麼算。</b>簽約前先問 2 家以上的銀行，心裡比較有底。</li></ul></section>
+<section><h2>先分清楚四種價格</h2><p class="note" style="margin:0 0 14px">這四種數字用途不同，差距可能很大，不能互相代替。</p><div class="tbl"><table><thead><tr><th>價格</th><th>誰定的</th><th>用在哪裡</th></tr></thead><tbody>
 <tr><td>成交行情</td><td data-l="誰定的">附近實際成交的價格，政府網站查得到</td><td data-l="用在哪裡">買賣開價、出價、議價。這一頁算的是這一種</td></tr>
 <tr><td>銀行鑑價</td><td data-l="誰定的">承辦貸款的銀行</td><td data-l="用在哪裡">決定能貸多少。各家不同，可能比成交價低，貸款會跟著變少</td></tr>
 <tr><td>估價報告</td><td data-l="誰定的">有開業證書的不動產估價師</td><td data-l="用在哪裡">訴訟、分產、公司交易等需要正式文件的時候</td></tr>
 <tr><td>公告土地現值、房屋評定現值</td><td data-l="誰定的">縣市政府</td><td data-l="用在哪裡">算土地增值稅、契稅、遺產稅、贈與稅。通常比市價低，不能拿來開價</td></tr>
 </tbody></table></div></section>
-<section><h2>二、挑 3 到 5 筆成交</h2><p>到內政部的 <a href="https://lvr.land.moi.gov.tw/jsp/index.jsp" target="_blank" rel="noopener">不動產交易實價查詢</a> 找。挑得準，比算得細更重要。</p><div class="zones"><div class="zone safe"><h4>優先挑這些</h4>同社區，或同一段路、走路幾分鐘內。最近 1 年成交。房屋類型相同，屋齡、坪數、樓層接近。</div><div class="zone care"><h4>這些不要拿來比</h4>備註寫親友、員工等特殊關係的交易。急賣、法拍、有瑕疵的。含增建，或只賣部分持分的。預售屋和成屋不要混在一起，一樓、頂樓和一般樓層也分開看。</div><div class="zone busy"><h4>車位要先扣掉</h4>車位的坪數大、單價低，混在一起算，每坪單價會變低。有車位但沒有單獨寫車位價格的那一筆，不要用。</div></div></section>
-<section><h2>三、算出參考區間</h2><p class="note" style="margin:0 0 14px">坪數請統一用權狀坪數，包含公設。實價登錄寫的是平方公尺時，乘以 0.3025 就是坪。數字只在你的手機或電腦上計算，不會傳出去。</p><div class="calc"><div class="form" id="form"></div><div class="rcol"><div class="result" id="out" aria-live="polite"></div></div></div>
-<details class="src"><summary>看一個例子</summary><ul><li>第 1 筆：總價 1,480 萬、車位 150 萬，45 坪、車位 10 坪。（1,480 － 150）÷（45 － 10）＝ 每坪 38 萬</li><li>第 2 筆：總價 1,350 萬、車位 150 萬，42 坪、車位 10 坪。每坪 37.5 萬</li><li>第 3 筆：總價 1,570 萬、車位 170 萬，45 坪、車位 10 坪。每坪 40 萬</li><li>自己的房子 44 坪、車位 10 坪、車位估 150 萬：房屋 34 坪。低的 34 × 37.5 ＋ 150 ＝ 1,425 萬，中間 1,442 萬，高的 1,510 萬</li></ul></details></section>
-<section><h2>四、怎麼看結果</h2><ul class="list"><li><b>先把它當成談價錢的起點。</b>裝潢、採光、景觀、管理狀況、付款條件不同，最後成交的價格會比這個區間高或低。</li><li><b>至少要有 3 筆。</b>只有 1、2 筆，剛好遇到特別高或特別低的，結果就會偏。</li><li><b>最高和最低差到 20% 以上，先回頭檢查。</b>通常是有一筆條件不同，換掉再算。估價師做比較時，也用 20% 當檢討標準。</li><li><b>透天、土地、店面、整棟不適合這樣算。</b>土地大小、臨路寬度、使用分區的影響比坪數大。</li><li><b>貸款能貸多少，要看銀行怎麼算。</b>簽約前先問 2 家以上的銀行，心裡比較有底。</li></ul></section>
-<section><h2>五、需要正式報告的時候</h2><p>想賣、想買，或只是想知道自己家現在大概多少，看行情就夠了。資料找不到，或不知道該拿哪幾間來比，把地址傳給我，我陪你一起看附近的成交。</p><p>如果是上法院、分財產談不攏、公司買賣資產，對方通常會要一份正式的估價報告，那要請不動產估價師來做。這裡算的和我跟你聊的，都是行情參考，不能當估價報告用。不確定需不需要，先問我就好。</p>
+<section><h2>需要正式報告的時候</h2><p>想賣、想買，或只是想知道自己家現在大概多少，看行情就夠了。資料找不到，或不知道該拿哪幾間來比，把地址傳給我，我陪你一起看附近的成交。</p><p>如果是上法院、分財產談不攏、公司買賣資產，對方通常會要一份正式的估價報告，那要請不動產估價師來做。這裡算的和我跟你聊的，都是行情參考，不能當估價報告用。不確定需不需要，先問我就好。</p>
 <details class="src"><summary>資料出處</summary><ul><li><a href="https://lvr.land.moi.gov.tw/jsp/index.jsp" target="_blank" rel="noopener">內政部：不動產交易實價查詢服務網</a></li><li><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0060076" target="_blank" rel="noopener">全國法規資料庫：不動產估價師法</a></li><li><a href="https://6laws.net/6law/law3/不動產估價技術規則.htm" target="_blank" rel="noopener">不動產估價技術規則第 23 條、第 26 條、第 27 條（法規整理網站）</a></li></ul></details></section>
+<section id="hand"><details class="fold"><summary>手上已經有成交資料，想自己填來算</summary><h3 class="city">先挑 3 到 5 筆成交</h3><p>到內政部的 <a href="https://lvr.land.moi.gov.tw/jsp/index.jsp" target="_blank" rel="noopener">不動產交易實價查詢</a> 找。挑得準，比算得細更重要。</p><div class="zones"><div class="zone safe"><h4>優先挑這些</h4>同社區，或同一段路、走路幾分鐘內。最近 1 年成交。房屋類型相同，屋齡、坪數、樓層接近。</div><div class="zone care"><h4>這些不要拿來比</h4>備註寫親友、員工等特殊關係的交易。急賣、法拍、有瑕疵的。含增建，或只賣部分持分的。預售屋和成屋不要混在一起，一樓、頂樓和一般樓層也分開看。</div><div class="zone busy"><h4>車位要先扣掉</h4>車位的坪數大、單價低，混在一起算，每坪單價會變低。有車位但沒有單獨寫車位價格的那一筆，不要用。</div></div><h3 class="city">再算出參考區間</h3><p class="note" style="margin:0 0 14px">坪數請統一用權狀坪數，包含公設。實價登錄寫的是平方公尺時，乘以 0.3025 就是坪。數字只在你的手機或電腦上計算，不會傳出去。</p><div class="calc"><div class="form" id="form"></div><div class="rcol"><div class="result" id="out" aria-live="polite"></div></div></div>
+<details class="src"><summary>看一個例子</summary><ul><li>第 1 筆：總價 1,480 萬、車位 150 萬，45 坪、車位 10 坪。（1,480 － 150）÷（45 － 10）＝ 每坪 38 萬</li><li>第 2 筆：總價 1,350 萬、車位 150 萬，42 坪、車位 10 坪。每坪 37.5 萬</li><li>第 3 筆：總價 1,570 萬、車位 170 萬，45 坪、車位 10 坪。每坪 40 萬</li><li>自己的房子 44 坪、車位 10 坪、車位估 150 萬：房屋 34 坪。低的 34 × 37.5 ＋ 150 ＝ 1,425 萬，中間 1,442 萬，高的 1,510 萬</li></ul></details>
+</details></section>
 <section><aside class="me"><img src="../images/portrait-small.jpg" width="88" height="88" alt="何文正" loading="lazy"><div><p><span data-i18n="me_sell">簽委託、收斡旋之前，把這份結果傳給我。我跟你一起對過數字，再決定賣不賣、賣多少。</span></p><p class="way"><a href="tel:+886970850319">0970-850-319</a><a href="https://line.me/ti/p/~cheng850319" target="_blank" rel="noopener">LINE cheng850319</a></p></div></aside></section>
 <section class="related"><h2>你可能也想看</h2><div class="rgrid"><a class="rcard" href="sell.html"><b>賣房稅費試算</b><span>用抓到的行情，算扣掉稅、費用和貸款後實際拿到多少。</span></a><a class="rcard" href="buy.html"><b>買房總花費與房貸</b><span>自備款、稅和費用要準備多少現金，每個月房貸繳多少。</span></a><a class="rcard" href="query.html"><b>查地號、公告現值、使用分區</b><span>政府查詢網站的入口。</span></a></div></section>
 </main>
 <footer><p>這裡算的是行情參考，不是估價報告，最後的價格還是由買賣雙方談定。想聊聊你家的狀況，隨時找我。</p><p><a class="btn" href="../#contact">跟我聯絡</a></p><p class="copy">© 2026 何文正</p></footer>
 </div>
+<script src="line.js?v=2"></script>
 <script src="cpi.js?v=12"></script>
 <script src="engine.js?v=12"></script>
 <script>
@@ -83,9 +111,19 @@ main p a,main li a{text-underline-offset:3px}
     +'<p class="msg">這是用 '+o.n+' 筆成交算出來的行情參考，不是估價報告。想知道你家適合開多少，可以找我一起看。</p>'
     +(has&&!pk&&o.gap<.2?'<p style="margin-top:12px"><a class="btn" href="sell.html?price='+Math.round(o.tMid)+'">用中間值算賣掉實拿多少</a></p>':'');
   }
+  /* 幾筆都可以傳,沒填完也能問 */
+  function said(){
+    var L=['自己填成交算行情','自己的房子：'+(v('ma')?f1(v('ma'))+' 坪':'坪數沒填')+(v('mb')?'，車位 '+f1(v('mb'))+' 坪':'')+(v('mp')?'，車位價 '+f0(v('mp'))+' 萬':'')];
+    for(var i=1;i<=N;i++)if(v('p'+i)||v('a'+i))L.push('第 '+i+' 筆：總價 '+f0(v('p'+i))+' 萬、'+f1(v('a'+i))+' 坪'+(v('q'+i)?'、車位價 '+f0(v('q'+i))+' 萬':'')+(v('b'+i)?'、車位 '+f1(v('b'+i))+' 坪':'')+($('d'+i).value?'、'+$('d'+i).value+' 成交':''));
+    return L.concat('',$('out').innerText.replace('用中間值算賣掉實拿多少','').trim()).join('\n');
+  }
+  var box=document.createElement('div');box.className='acts';box.innerHTML='<a class="btn" href="#">用 LINE 傳給何文正</a><span></span><p class="lnmsg"></p>';$('out').after(box);
+  lineBind(box.children[0],said,box.children[2]);waBtn(box.children[1],said);
   $('form').addEventListener('input',calc);calc();
 })();
 </script>
-<script src="../tools/line.js?v=2"></script><script src="../contact.js?v=2"></script><script src="../search.js?v=20261227c" defer></script>
+<script src="lookup.js?v=1"></script>
+<script src="lookup-ui.js?v=2"></script>
+<script src="../contact.js?v=2"></script><script src="../search.js?v=20261227c" defer></script>
 </body>
 </html>

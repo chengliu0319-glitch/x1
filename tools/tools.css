@@ -112,6 +112,7 @@ a.tcard:hover{border-color:rgba(107,74,48,.35)}
 .field input.ex{color:#9a7b5f;border-style:dashed}
 /* 2026-12-27:用 LINE 傳給何文正 */
 .acts a.btn{font-weight:500}
+#lnw,.acts>span{display:contents}
 .lnmsg{flex-basis:100%;padding:12px 16px;border-left:3px solid var(--acc);background:#fffdf9;font-size:15px;line-height:1.7}
 .lnmsg[hidden]{display:none}
 .lnmsg a{font-weight:700;color:var(--acc)}

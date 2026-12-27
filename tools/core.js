@@ -56,8 +56,6 @@ var T={
     function flash(b,k,back){b.textContent=L(k);setTimeout(function(){b.textContent=L(back);},2000);}
     function copy(b,t,ok,back){try{navigator.clipboard.writeText(t).then(function(){flash(b,ok,back);},function(){flash(b,'sl_copyfail',back);});}catch(e){flash(b,'sl_copyfail',back);}}
     function mini(){var m=document.getElementById('mini');if(!m)return;var r=document.querySelector('#out .best')||document.getElementById('out'),b=r.querySelector('.big'),t=r.querySelector('h3');m.innerHTML=b?'<span>'+(sample?L('chk_mini'):'')+t.textContent+'</span><b>'+b.textContent+'</b>':'';m.classList.toggle('none',!b);}
-    /* WhatsApp 有號碼才出現 */
-    function wa(box,text){if(!WHATSAPP)return;var a=document.createElement('a');a.className='btn';a.textContent='WhatsApp';a.target='_blank';a.rel='noopener';a.href=waUrl('');['pointerdown','click'].forEach(function(v){a.addEventListener(v,function(){a.href=waUrl(text());});});box.appendChild(a);}
     /* 勾選自評、步驟清單:把每一題的答案和結果一起傳 */
     function answers(){
       var o=[document.title.split('|')[0],''];
@@ -66,14 +64,14 @@ var T={
     }
     if(!opt.acts&&document.getElementById('out')){
       var B=document.createElement('div'),s1=document.createElement('a'),s2=document.createElement('p');B.className='acts';s1.className='btn';s1.setAttribute('data-i18n','ac_line');s1.textContent=L('ac_line');s2.className='lnmsg';s2.setAttribute('role','status');
-      B.appendChild(s1);wa(B,answers);B.appendChild(s2);lineBind(s1,answers,s2);var O=document.getElementById('out'),R=document.createElement('div');R.className='rcol';O.parentNode.insertBefore(R,O);R.appendChild(O);R.appendChild(B);
+      B.appendChild(s1);waBtn(B,answers);B.appendChild(s2);lineBind(s1,answers,s2);var O=document.getElementById('out'),R=document.createElement('div');R.className='rcol';O.parentNode.insertBefore(R,O);R.appendChild(O);R.appendChild(B);
     }
     if(opt.acts){
       var A=document.getElementById('acts'),bt=function(k,on,gh){var b=document.createElement('button');b.type='button';b.className='btn'+(gh?' ghost':'');b.setAttribute('data-i18n',k);b.textContent=L(k);b.onclick=function(){on(b);};A.appendChild(b);};
       /* 用 LINE 傳:結果文字,加上打開就看得到他填了什麼的連結 */
       var ln=document.createElement('a'),lb=document.createElement('p');ln.className='btn';ln.setAttribute('data-i18n','ac_line');ln.textContent=L('ac_line');A.appendChild(ln);
       lb.className='lnmsg';lb.setAttribute('role','status');
-      lineBind(ln,function(){return T.text(link());},lb);wa(A,function(){return T.text(link());});
+      lineBind(ln,function(){return T.text(link());},lb);waBtn(A,function(){return T.text(link());});
       bt('ac_copy',function(b){copy(b,T.text(),'sl_copied','ac_copy');},1);
       bt('ac_share',function(b){var u=link();if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({title:document.title,url:u}).catch(function(){});else copy(b,u,'ac_linked','ac_share');},1);
       bt('ac_print',function(){print();},1);

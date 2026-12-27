@@ -34,3 +34,10 @@ function lineBind(a,text,box){
   });
   new MutationObserver(tip).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 }
+/* WhatsApp 按鈕:按下去的那一刻才把文字帶進去 */
+function waBtn(box,text){
+  if(!WHATSAPP)return;
+  var a=document.createElement('a');a.className='btn';a.textContent='WhatsApp';a.target='_blank';a.rel='noopener';a.href=waUrl('');
+  ['pointerdown','click'].forEach(function(v){a.addEventListener(v,function(){a.href=waUrl(text());});});
+  box.appendChild(a);
+}
