@@ -70,8 +70,8 @@ function sell(i){
   var a=D(i.acq),s=D(i.sell),ok=!!(a&&s&&s>=a),cut=new Date(2016,0,1);
   var ia=i.how==='inh'?D(i.inhAcq):null;if(ia&&a&&ia>=a)ia=null;
   var o={a:a,s:s,ok:ok};
-  /* 被繼承人 2015 年底以前取得、2016 年以後才繼承：原則適用舊制 */
-  o.inhOld=!!(ia&&a&&a>=cut&&ia<cut);
+  /* 被繼承人 2015 年底以前取得、2016 年以後才繼承：原則適用舊制。財政部令只寫繼承，受遺贈(beq)照新制算 */
+  o.inhOld=!!(!i.beq&&ia&&a&&a>=cut&&ia<cut);
   o.isNew=!a||(a>=cut&&!o.inhOld);
   o.useI=!!(ia&&a&&a>=cut);
   o.hstart=o.useI?ia:a;
@@ -85,17 +85,18 @@ function sell(i){
   o.lyrs=ly;
   if(i.lman){o.inc=i.minc;o.lt=i.mtax;o.ltGen=o.ltSelf=i.mtax;o.selfPart=0;}
   else{
-    var ar=i.area*(i.den>0?i.num/i.den:0),base=ar*i.prev*o.cpi/100,inc=Math.max(0,ar*i.now-base),g=lvit(inc,base,ly);
+    var ar=i.area*(i.den>0?i.num/i.den:0),base=ar*i.prev*o.cpi/100,dv=Math.max(i.now,i.declv||0),inc=Math.max(0,ar*dv-base),g=lvit(inc,base,ly);
     var lim=i.lself==='house'?(i.urban?150:350):(i.urban?300:700),p=ar>0?Math.min(1,lim/ar):0;
-    o.ar=ar;o.inc=inc;o.base=base;o.tier=g.tier;o.lim=lim;o.selfPart=p;
+    /* 申報移轉現值高於公告現值時:土增稅照申報的算，房地合一稅只能減公告現值的漲價，多出來那段的土增稅改當費用(申報書附表三 ZB3) */
+    o.ar=ar;o.declv=dv;o.incD=inc;o.inc=Math.max(0,ar*i.now-base);o.zbR=inc>0?Math.min(1,ar*(dv-i.now)/inc):0;o.base=base;o.tier=g.tier;o.lim=lim;o.selfPart=p;
     o.ltGen=g.tax;o.ltSelf=Math.min(g.tax,inc*p*.1+g.tax*(1-p));
-    o.lt=i.lself?o.ltSelf:o.ltGen;
+    o.lt=i.lself?o.ltSelf:o.ltGen;o.zb3=o.lt*o.zbR;
   }
   /* 取得成本：繼承、受贈的現值依物價指數調整 */
   var gifted=i.how==='inh'||i.how==='gift';
   o.costCpi=gifted&&a?(cpi(a,s)||100):100;
   o.cost=i.cost*o.costCpi/100+i.improve;
-  o.debtX=i.how==='inh'?Math.max(0,i.debt0-i.cost):0;
+  o.debtX=i.how==='inh'&&!i.beq?Math.max(0,i.debt0-i.cost):0;
   /* 自住 400 萬免稅額按賣出的產權比例算(財政部 2026 年訴願決定) */
   o.free=400*W*(i.own>0&&i.own<1?i.own:1);
   o.selfOK=!!(i.selfH&&i.res&&o.over(6));
@@ -104,7 +105,9 @@ function sell(i){
   o.rate=o.selfOK?.1:o.special?.2:o.rate0;
   function newTax(price,exp){
     var gain=price-o.cost-o.debtX-exp-o.inc,t=Math.max(0,gain-(gain>0?i.loss:0));
-    t=Math.max(0,t-(o.selfOK?o.free:0));return {gain:gain,taxable:t,tax:t*o.rate};
+    t=Math.max(0,t-(o.selfOK?o.free:0));/* 應納稅額不滿 1 元捨去;先買新家再賣的，重購扣抵照附表五 */
+    var af=Math.floor(t*o.rate+1e-6),zd=i.newP>0?Math.floor(af*Math.min(1,price>0?i.newP/price:1)+1e-6):0;
+    return {gain:gain,taxable:t,af:af,zd:zd,tax:af-zd};
   }
   function oldTax(price,real){
     var tot=i.hval+i.landNow,sh=tot>0?i.hval/tot:0,hi=price>=(R.city[i.city]||R.city.oth).hi,inc,kind;
@@ -116,12 +119,13 @@ function sell(i){
     inc=Math.max(0,inc);return {income:inc,share:sh,kind:kind,tax:inc*i.marg};
   }
   o.at=function(price){
-    var agent=price*i.agent/100,esc=price*i.esc/100,real=agent+esc+i.scr,std=Math.min(price*.03,30*W),exp=Math.max(real,std);
+    var agent=price*i.agent/100,esc=price*i.esc/100,real=agent+esc+i.scr,std=Math.min(Math.ceil(price*.03-1e-6),30*W),exp=Math.max(real,std);
     var r={price:price,agent:agent,esc:esc,scr:i.scr,other:i.other,real:real,std:std,exp:exp,sys:'new'};
-    if(o.isNew){r.n=newTax(price,exp);r.ht=r.n.tax;}
+    r.zb3=o.zb3||0;
+    if(o.isNew){r.n=newTax(price,exp+r.zb3);r.ht=r.n.tax;}
     else{
       r.sys='old';r.o=oldTax(price,real);r.ht=r.o.tax;
-      if(o.inhOld&&o.selfOK){r.n=newTax(price,exp);if(r.n.tax<r.ht){r.sys='new';r.ht=r.n.tax;}}
+      if(o.inhOld&&o.selfOK){r.n=newTax(price,exp+r.zb3);if(r.n.tax<r.ht){r.sys='new';r.ht=r.n.tax;}}
     }
     r.fee=agent+esc+i.scr+i.other;r.tax=o.lt+r.ht;
     r.net=price-r.tax-r.fee-i.loan;r.profit=price-r.tax-r.fee-i.cost-i.improve;

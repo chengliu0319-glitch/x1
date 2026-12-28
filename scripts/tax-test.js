@@ -3,6 +3,12 @@ const E=require('../tools/engine.js');let n=0,bad=0;
 function eq(name,a,b,tol=1){n++;if(!(Math.abs(a-b)<=tol)){bad++;console.log('FAIL',name,a,'應為',b);}}
 // 地價稅:臺北市速算表各級(官方累進差額)
 const S=43957000;[[263742000,.015,219785],[483527000,.025,2857205],[703312000,.035,7692475],[923097000,.045,14725595],[1e9,.055,23956565]].forEach(r=>eq('地價稅'+r[0],E.landTax(r[0],S),r[0]*r[1]-r[2]));
+// 房地合一申報書附表:ZB3 = (申報移轉現值-公告現值)÷以申報移轉現值算的漲價總數額×土增稅;ZB2 無條件進位;AF 捨去;ZD 重購比率
+{const f=(o,p)=>E.sell(Object.assign({acq:'2022-01-01',sell:'2026-12-27',how:'buy',inhAcq:'',prevYm:'',cost:8e6,improve:0,debt0:0,loss:0,hval:0,hval0:0,res:true,selfH:false,spec:'',lman:false,area:100,num:1,den:1,now:8000,prev:6000,cpi:100,lself:'',urban:true,agent:0,esc:0,scr:0,other:0,loan:0,own:1,oldMode:'real',oldPct:0,marg:.05,city:'txg',landNow:8e5},o)).at(p);
+let r=f({declv:10000},1e7);eq('ZB3',r.zb3,4e4,.01);eq('ZB3 課稅所得',r.n.taxable,1e7-8e6-3e5-4e4-2e5,.01);eq('ZB3 沒填',f({},1e7).zb3,0);eq('ZB3 低於公告現值不算',f({declv:7000},1e7).zb3,0);
+eq('ZB2 進位',f({},8500001).std,255001,0);r=f({cost:7999999.5},1e7);eq('AF 捨去',r.n.af%1,0,0);
+r=f({newP:5e6},1e7);eq('ZD 一半',r.n.zd,Math.floor(r.n.af/2),0);r=f({newP:12e6},1e7);eq('ZD 全扣',r.n.tax,0,0);
+const q={how:'inh',acq:'2020-01-01',inhAcq:'2010-01-01'};eq('繼承走舊制',f(q,1e7).sys==='old'?1:0,1,0);eq('受遺贈照新制、併計持有',f(Object.assign({beq:true},q),1e7).n.af,Math.floor(f(Object.assign({beq:true},q),1e7).n.taxable*.15),0);}
 // 贈與、遺產
 eq('贈與3000萬',E.giftTax(3e7),3e7*.15-1405500);eq('贈與6000萬',E.giftTax(6e7),6e7*.2-4216000);
 eq('遺產6000萬',E.estateTax(6e7,2027),6e7*.15-2810500);eq('遺產1.2億',E.estateTax(1.2e8,2026),1.2e8*.2-8431500);
