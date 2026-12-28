@@ -20,11 +20,28 @@
    +'@media(max-width:1023px){.cm-pad .mini{right:calc(var(--cm-w,118px) + 22px);bottom:calc(14px + env(safe-area-inset-bottom,0px));flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:6px 14px;font-size:13px}.cm-pad .mini b{font-size:19px;line-height:1.25}}'
    /* 手機:直的小方塊,少蓋住一點字 */
    +'@media(max-width:699px){.cm-fab{right:0;flex-direction:column;justify-content:center;gap:5px;width:42px;padding:6px 3px 9px;border-radius:12px 0 0 12px;font-size:15px;line-height:1.1}.cm-fab span{writing-mode:vertical-rl;letter-spacing:.08em}.cm-fab.cm-slim{width:20px;padding:12px 0;border-radius:8px 0 0 8px;font-size:14px}.cm-slim img{display:none}.cm-fab img{width:34px;height:34px}.cm-pad .mini{right:calc(var(--cm-w,60px) + 16px);min-height:66px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}';
+  css.textContent+='.cm-only{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 20px;background:#14233a;color:#fff;font-size:16px;line-height:1.6}.cm-only span{flex:1 1 14em}.cm-only button{min-height:44px;padding:0 16px;border:1px solid #fff;border-radius:6px;background:none;color:#fff;font:700 16px/1.2 "Noto Sans TC",sans-serif;cursor:pointer}';
   document.head.appendChild(css);
   function txt(){return W[document.documentElement.lang]||W['zh-TW'];}
   /* 他正在看哪一頁的哪一段,一起帶過去 */
   function where(){var h='',a=document.querySelectorAll('main section h2');for(var i=0;i<a.length;i++)if(a[i].getBoundingClientRect().top<innerHeight*.6)h=a[i].textContent.trim();return document.title.split(/[|｜]/)[0].trim()+(h?'，看到「'+h+'」':'');}
   var d;
+  /* 每一頁先幫客人寫好第一句,WhatsApp 和簡訊會帶進去。LINE 個人帳號不能帶字 */
+  var PG={"sell": "sell", "value": "value", "rebuy": "rebuy", "buy": "buy", "compare": "abroad", "transfer": "kids", "gift": "kids", "inherit": "gone", "selfinherit": "gone", "estate": "plan", "hold": "tax", "landtax": "tax", "land": "land", "query": "land", "farmhouse": "land", "farmland": "land", "reserve": "land", "factory": "land", "renovation": "fix", "sell-net": "sell", "house-to-kids": "kids", "how-i-look": "buy"};
+  var SAY1={"zh-TW": {"sell": "我想賣房子，地址在：", "value": "我想知道我的房子值多少，地址在：", "rebuy": "我想賣掉舊的再買一間，現在住在：", "buy": "我看中一間房子，總價大約：", "abroad": "我想在國外買房，在考慮的國家是：", "kids": "我想把房子給孩子，房子在：", "gone": "家人過世了，留下的房子在：", "plan": "家裡有房子，想先安排好，情況是：", "tax": "我想問每年要繳的稅，房子在：", "land": "我有一塊地想問，在：", "fix": "我想整理房子，地點和坪數是："},
+   "zh-CN": {"sell": "我想卖房子，地址在：", "rebuy": "我想卖掉旧的再买一间，现在住在：", "buy": "我看中一间房子，总价大约：", "kids": "我想把房子给孩子，房子在：", "gone": "家人过世了，留下的房子在：", "tax": "我想问每年要缴的税，房子在：", "land": "我有一块地想问，在：", "plan": "家里有房子，想先安排好，情况是："},
+   "en": {"sell": "I would like to sell my home. The address is: ", "rebuy": "I would like to sell and buy another home. I live in: ", "buy": "I found a home I like. The price is about: ", "kids": "I would like to pass a home to my children. It is in: ", "gone": "A family member has passed away. The home is in: ", "tax": "I have a question about yearly property taxes. The home is in: ", "land": "I have a question about a piece of land in: ", "plan": "I would like to plan ahead for my home. My situation: "},
+   "ja": {"sell": "家を売りたいです。住所は：", "rebuy": "今の家を売って買い替えたいです。今の住まいは：", "buy": "気になる家があります。価格はおよそ：", "kids": "子どもに家を渡したいです。場所は：", "gone": "家族が亡くなりました。残された家の場所は：", "tax": "毎年の税金について聞きたいです。家の場所は：", "land": "土地について聞きたいです。場所は：", "plan": "家のことを早めに準備したいです。状況は："},
+   "ko": {"sell": "집을 팔고 싶습니다. 주소는: ", "rebuy": "지금 집을 팔고 새로 사고 싶습니다. 현재 사는 곳은: ", "buy": "마음에 드는 집이 있습니다. 가격은 대략: ", "kids": "자녀에게 집을 주고 싶습니다. 위치는: ", "gone": "가족이 돌아가셨습니다. 남은 집의 위치는: ", "tax": "매년 내는 세금을 묻고 싶습니다. 집 위치는: ", "land": "땅에 대해 묻고 싶습니다. 위치는: ", "plan": "집을 미리 정리해 두고 싶습니다. 상황은: "},
+   "vi": {"sell": "Tôi muốn bán nhà. Địa chỉ: ", "rebuy": "Tôi muốn bán nhà cũ để mua nhà khác. Hiện ở: ", "buy": "Tôi thấy một căn nhà ưng ý. Giá khoảng: ", "kids": "Tôi muốn để nhà lại cho con. Nhà ở: ", "gone": "Người thân của tôi đã qua đời. Căn nhà ở: ", "tax": "Tôi muốn hỏi về thuế đóng hằng năm. Nhà ở: ", "land": "Tôi muốn hỏi về một mảnh đất ở: ", "plan": "Tôi muốn sắp xếp trước chuyện nhà. Tình hình: "},
+   "fil": {"sell": "Gusto kong magbenta ng bahay. Ang address: ", "rebuy": "Gusto kong ibenta ang bahay at bumili ng iba. Nakatira ako sa: ", "buy": "May nagustuhan akong bahay. Ang presyo ay mga: ", "kids": "Gusto kong ibigay ang bahay sa anak ko. Nasa: ", "gone": "May pumanaw sa pamilya ko. Ang bahay ay nasa: ", "tax": "May tanong ako sa buwis na binabayaran taon-taon. Ang bahay ay nasa: ", "land": "May tanong ako tungkol sa lupa sa: ", "plan": "Gusto kong ayusin nang maaga ang tungkol sa bahay. Ang sitwasyon: "},
+   "zh-HK": {"sell": "我想賣樓，地址喺：", "rebuy": "我想賣咗舊樓再買，而家住喺：", "buy": "我睇中一間樓，總價大約：", "kids": "我想將層樓畀仔女，層樓喺：", "gone": "屋企人過咗身，留低嘅樓喺：", "tax": "我想問每年要交嘅稅，層樓喺：", "land": "我有塊地想問，喺：", "plan": "屋企有樓，想預先安排好，情況係："}};
+  function first(){
+    var say=SAY1[document.documentElement.lang]||{};
+    var c=/\/global\//.test(P)&&{japan:'日本',malaysia:'馬來西亞',thailand:'泰國',vietnam:'越南',philippines:'菲律賓',singapore:'新加坡',australia:'澳洲',newzealand:'紐西蘭',canada:'加拿大',uk:'英國',usa:'美國',dubai:'杜拜'}[page];
+    if(c)return /\/move\//.test(P)?'我想搬去'+c+'，想問：':'我想在'+c+'買房，想問：';
+    return (/\/tools\/compare/.test(P)?say.buy:say[PG[page]])||'';
+  }
   function link(box,t,href,cls,out){var a=document.createElement('a');a.textContent=t;a.href=href;if(cls)a.className=cls;if(out){a.target='_blank';a.rel='noopener';}box.appendChild(a);return a;}
   window.contactMe=function(){
     var w=txt(),from=where();if(d)d.remove();d=document.createElement('dialog');d.className='cm';d.setAttribute('aria-label',w[1]);
@@ -35,7 +52,7 @@
       [['say',w[3]],['tick',w[4]]].forEach(function(x){link(b,x[1],new URL('need.html?m='+x[0]+q,me).href,'on').addEventListener('click',function(){try{sessionStorage.setItem('need:from',from);}catch(e){}});});
       d.appendChild(b);var p2=document.createElement('p');p2.textContent=w[5];d.appendChild(p2);
     }
-    var g=document.createElement('div');link(g,w[6]+' 0970-850-319','tel:+886970850319','full');link(g,'LINE',LINE_ADD,'',1);if(WHATSAPP)link(g,'WhatsApp',waUrl(''),'',1);link(g,'Instagram',IG_URL,WHATSAPP?'full':'',1);d.appendChild(g);
+    var g=document.createElement('div');link(g,w[6]+' 0970-850-319','tel:+886970850319','full');link(g,'LINE',LINE_ADD,'',1);if(WHATSAPP)link(g,'WhatsApp',waUrl(first()),'',1);var ph=matchMedia('(pointer:coarse)').matches;if(ph)link(g,SMS_T[document.documentElement.lang]||SMS_T['zh-TW'],smsUrl(first()));link(g,'Instagram',IG_URL,WHATSAPP&&!ph?'full':'',1);d.appendChild(g);
     var x=document.createElement('button');x.type='button';x.textContent=w[7];x.onclick=function(){d.close();};d.appendChild(x);
     d.addEventListener('click',function(e){if(e.target===d)d.close();});
     document.body.appendChild(d);d.showModal();
@@ -65,7 +82,16 @@
     addEventListener('scroll',function(){if(phone.matches)b.classList.add('cm-slim');soon();},{passive:true});document.addEventListener('click',soon);setTimeout(rest,0);
     t();addEventListener('load',t);addEventListener('resize',t);new MutationObserver(t).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   }
-  function start(){fab();if(location.hash==='#contact')contactMe();}
+  /* 從外文首頁點進只有中文的頁面:最上面先講清楚。會看中文的(簡體、廣東話)不用 */
+  var ONLY={en:['This page is in Chinese only. You can message me with your question.','Contact me'],ja:['このページは中国語だけです。聞きたいことがあれば、そのまま私に送ってください。','連絡する'],ko:['이 페이지는 중국어로만 되어 있습니다. 궁금한 점은 저에게 바로 보내 주세요.','연락하기'],vi:['Trang này chỉ có tiếng Trung. Bạn cứ nhắn câu hỏi cho tôi.','Liên hệ tôi'],fil:['Chinese lang ang pahinang ito. Ipadala lang sa akin ang tanong ninyo.','Kontakin ako']};
+  function only(){
+    if(document.getElementById('langSwitch')||document.documentElement.lang!=='zh-TW')return;
+    var l='',m=/\/x1\/(en|ja|ko|vi|fil)\//.exec(document.referrer);if(m)l=m[1];else try{l=localStorage.getItem('lang')||'';}catch(e){}
+    var o=ONLY[l];if(!o)return;
+    var p=document.createElement('div'),s=document.createElement('span'),b=document.createElement('button');p.lang=l;p.className='cm-only';s.textContent=o[0];b.type='button';b.textContent=o[1];b.onclick=function(){contactMe();};
+    p.appendChild(s);p.appendChild(b);var k=document.querySelector('.page')||document.body;k.insertBefore(p,k.firstChild);
+  }
+  function start(){only();fab();if(location.hash==='#contact')contactMe();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 /* 每頁最下面的「有空再慢慢看」。從這裡載入,因為要放的頁面都有這支程式;需求頁正在填表,不放 */

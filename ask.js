@@ -305,7 +305,7 @@ function draw(raw,A){
   var msg=function(){return '何文正，你好。我在你的網站上問了：\n'+asked.slice(-5).map(function(x){return '・'+x;}).join('\n')+(A.miss?'\n網站上沒有答案，想請你幫我看。':'\n\n網站回我的是「'+A.q+'」'+(A.calc&&A.heard?'\n'+A.calc.map(function(r){return r[0]+'：'+r[1];}).join('\n'):'')+'\n想請你幫我看我的狀況。');};
   lineBind(l,msg,af);
   var wa=el('a','btn ghost','用 WhatsApp 傳');wa.target='_blank';wa.rel='noopener';wa.href=waUrl(msg());
-  n.appendChild(l);if(WHATSAPP)n.appendChild(wa);n.appendChild(tel);c.appendChild(n);c.appendChild(af);hand.appendChild(c);d.appendChild(hand);
+  n.appendChild(l);smsBtn(n,msg,'btn ghost');if(WHATSAPP)n.appendChild(wa);n.appendChild(tel);c.appendChild(n);c.appendChild(af);hand.appendChild(c);d.appendChild(hand);
   log.appendChild(d);h.focus({preventScroll:true});d.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 }
 function run(raw){
