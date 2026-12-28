@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=cwTeXKai&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../global/style.css?v=20261227c">
-<link rel="stylesheet" href="tools.css?v=20261228c">
+<link rel="stylesheet" href="tools.css?v=20261228d">
 <meta property="og:type" content="article"><meta property="og:site_name" content="何文正"><meta property="og:title" content="賣房稅費試算"><meta property="og:description" content="不要只看成交價。房地合一稅、土地增值稅、仲介費、代書費和貸款都扣完，剩下的才是你拿回來的。"><meta property="og:url" content="https://chengliu0319-glitch.github.io/x1/tools/sell.html"><meta property="og:image" content="https://chengliu0319-glitch.github.io/x1/images/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="canonical" href="https://chengliu0319-glitch.github.io/x1/tools/sell.html">
 </head>
@@ -25,9 +25,9 @@
 </main>
 <footer><p><span data-i18n="disc">這裡先幫你抓個大概，實際金額以稅單和地政事務所為準。每一家的狀況不同，算完有疑問就問我。</span></p><p class="lnote"><span data-i18n="lang_note">稅務和登記的正式用語以中文為準。</span></p><p><a class="btn" href="../#contact"><span data-i18n="contact">跟我聯絡</span></a></p><p class="copy">© 2026 何文正</p></footer>
 </div>
-<script src="strings.js?v=20261228e"></script><script src="strings-vi.js?v=4"></script><script src="strings-fil.js?v=4"></script><script src="strings-yue.js?v=4"></script>
+<script src="strings.js?v=20261228f"></script><script src="strings-vi.js?v=5"></script><script src="strings-fil.js?v=5"></script><script src="strings-yue.js?v=5"></script>
 <script src="cpi.js?v=12"></script>
-<script src="engine.js?v=14"></script>
+<script src="engine.js?v=15"></script>
 <script src="line.js?v=4"></script>
 <script src="team-str.js?v=3"></script>
 <script src="core.js?v=16"></script>
@@ -73,13 +73,13 @@ function draw(){
  $('need').textContent=!W?L('sl_need_empty'):L('sl_need',T.wan(need))+(Math.abs(df)<1e4?L('sl_need_same'):df>0?L('sl_need_more',T.wan(df)):L('sl_need_less',T.wan(-df)));
  var st=P<1e7?20:P<3e7?50:100,sc=[-2,-1,0,1,2].map(function(k){return o.at(Math.max(0,P+k*st*1e4));}),mx=Math.max.apply(null,[1].concat(sc.map(function(x){return x.net;})));
  var scH='<div class="sc">'+sc.map(function(x,k){var on=k===2?'on':'';return '<span class="'+on+'">'+L('sl_sc_sell',T.wan(x.price))+'</span><u class="'+on+'" style="width:'+Math.max(0,x.net)/mx*100+'%"></u><span class="'+on+'">'+L('sl_sc_get',T.wan(x.net))+'</span>';}).join('')+'</div>';
- var how,no=0,f=function(c){return '<em class="fld">'+c+'</em>';},st1=function(k,n,c,s){return T.row((++no)+'. '+L(k),n,f(L('sl_f',c))+(s||''));},su1=function(k,n,c,s){return T.row((++no)+'. '+L(k),n,f(L('sl_f',c))+(s||'')).replace('<tr>','<tr class="sub-t">');};
+ var how,no=0,f=function(c){return '<em class="fld">'+c+'</em> ';},st1=function(k,n,c,s){return T.row((++no)+'. '+L(k),n,f(L('sl_f',c))+(s||''));},su1=function(k,n,c,s){return T.row((++no)+'. '+L(k),n,f(L('sl_f',c))+(s||'')).replace('<tr>','<tr class="sub-t">');};
  if(!old){
   var base=P-o.cost-o.debtX,byReal=r.real>=r.std,exp=byReal?r.real:Math.max(r.real,Math.min(r.std,Math.max(0,base))),gi=base-exp-r.zb3,gl=Math.max(0,gi-(gi>0?i.loss:0)-o.inc);
   how='<p class="msg">'+L('sl_s_cause',L('sl_c_'+i.cause))+'</p><table class="rows">'+st1('sl_s_aa',P,'AA')
    +st1('sl_s_za',-o.cost,'ZA',L(o.costCpi>100?'sl_s_za_cpi1':'sl_s_za_1',T.wan(o.cost-i.improve),T.wan(i.improve),o.costCpi))
    +(o.debtX?T.row((++no)+'. '+L('sl_h_debt'),-o.debtX,L('sl_s_debt')):'')
-   +st1('sl_s_zb',-(exp+r.zb3),'ZB',L('sl_s_zb_s1',T.wan(r.real),T.wan(r.std))+L(byReal?'sl_s_zb_r':exp<r.std?'sl_s_zb_l':'sl_s_zb_3')+(r.zb3?'。'+L('sl_s_zb3',L('m_yuan',nf(r.zb3))):''))
+   +st1('sl_s_zb',-(exp+r.zb3),'ZB',L('sl_s_zb_s1',T.wan(r.real),T.wan(r.std))+L(byReal?'sl_s_zb_r':exp<r.std?'sl_s_zb_l':'sl_s_zb_3')+(r.zb3?(isM()||CUR==='ko'?'. ':'。')+L('sl_s_zb3',L('m_yuan',nf(r.zb3))):''))
    +su1('sl_s_gi',gi,'GI',gi<0?L('sl_s_gi_n'):'')
    +st1('sl_s_zc',-(gi>0?i.loss:0),'ZC')
    +T.row((++no)+'. '+L('sl_s_inc'),-o.inc,L('sl_h_inc_s'))
