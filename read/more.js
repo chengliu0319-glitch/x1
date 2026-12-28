@@ -4,6 +4,8 @@
    topic:fam 過戶、贈與、繼承;tw 台灣買賣;global 國外買房;land 土地農地。文章只有中文,其他語言不顯示(read.css)。 */
 (function(){
 var LIST=[
+  {"slug": "how-i-look", "topic": "tw", "title": "我怎麼看一間房子", "hook": "為什麼買、扛不扛得起、隱憂在哪、整理要花多少。出價之前先想這五題。", "min": 2},
+  {"slug": "wont-promise", "topic": "me", "title": "我不會答應你的事", "hook": "有些話你可能很想聽。做不到的，我先跟你講。", "min": 2},
   {"slug": "house-to-kids", "topic": "fam", "title": "爸媽的房子，要現在過戶嗎", "hook": "同一間房子，現在贈與和以後繼承，孩子將來賣掉時的稅可以差到四百多萬。", "min": 4},
   {"slug": "sell-net", "topic": "tw", "title": "賣 1,600 萬，為什麼只拿回 775 萬", "hook": "成交價和拿回來的錢是兩個數字。先算後面那個，再談要賣多少。", "min": 3},
   {"slug": "overseas-exit", "topic": "global", "title": "在國外買房之前，先想好以後賣給誰", "hook": "買的時候每個人都歡迎你。轉手那天，買方是誰、稅先扣多少、錢怎麼回來，才是難的地方。", "min": 3},
