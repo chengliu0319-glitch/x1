@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>房子比較表|何文正</title>
+<meta name="description" content="看過的房子記下來，3 到 5 間並排看。開價、室內一坪多少、每月要付多少、還有哪些事沒問清楚。資料只存在你自己的手機。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=cwTeXKai&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../global/style.css?v=20261227c">
+<link rel="stylesheet" href="tools.css?v=20261228c">
+<meta property="og:type" content="article"><meta property="og:site_name" content="何文正"><meta property="og:title" content="房子比較表"><meta property="og:description" content="看過的房子記下來，3 到 5 間並排看。開價、室內一坪多少、每月要付多少、還有哪些事沒問清楚。資料只存在你自己的手機。"><meta property="og:url" content="https://chengliu0319-glitch.github.io/x1/tools/compare.html"><meta property="og:image" content="https://chengliu0319-glitch.github.io/x1/images/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="canonical" href="https://chengliu0319-glitch.github.io/x1/tools/compare.html">
+<style>
+.hs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.hs button{min-height:46px;max-width:100%;padding:6px 16px;border:1px solid rgba(107,74,48,.28);border-radius:8px;background:#fffdf9;color:var(--ink);font:inherit;font-size:16px;line-height:1.35;cursor:pointer;overflow-wrap:anywhere}
+.hs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fbf7f0;font-weight:700}
+.hs .add{border-style:dashed}
+.field input[type=text],.field textarea{width:100%;min-height:46px;padding:9px 12px;border:1px solid rgba(107,74,48,.25);border-radius:12px;background:#fffdf9;font:inherit;font-size:16px;line-height:1.5;color:var(--ink)}
+.field textarea{min-height:76px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#84715f}
+.first{margin:-6px 0 14px}
+.form.looks .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-items:start}.form.looks .field{margin-bottom:12px}.form.looks .unit{gap:4px}
+.look{padding:12px 0;border-bottom:1px solid var(--line);border-inline:0;border-top:0}
+.look:last-child{border-bottom:0;padding-bottom:0}
+.look legend{float:left;width:100%;font-weight:600;font-size:16px;line-height:1.5}
+.look .hint{clear:both}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.tri button{min-height:44px;border:1px solid rgba(107,74,48,.28);border-radius:8px;background:#fffdf9;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.tri button[aria-pressed=true]{font-weight:700;color:#fff}
+.tri [data-v="1"][aria-pressed=true]{background:#2f6b3a;border-color:#2f6b3a}
+.tri [data-v="2"][aria-pressed=true]{background:#8a5a16;border-color:#8a5a16}
+.tri [data-v="3"][aria-pressed=true]{background:#9a3b25;border-color:#9a3b25}
+.linkbtn{border:0;background:none;min-height:44px;padding:0;font:inherit;font-size:15px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.hs button:focus-visible,.tri button:focus-visible,.linkbtn:focus-visible,.acts .btn:focus-visible,.side:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.acts [hidden],.acts .btn[hidden]{display:none}
+.saved{font-size:14px;color:var(--ink2);margin-top:10px}
+.say{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:8px;font-size:17px;line-height:1.7}
+.say li{padding-left:14px;border-left:3px solid var(--acc)}
+.say li.no{border-color:#9a3b25}
+.eg{margin:0 0 12px;font-weight:700;color:#8a3b12}
+.side{overflow-x:auto;background:#fffdf9;border:1px solid rgba(107,74,48,.28);border-radius:14px}
+.side table{width:100%;font-size:16px;border-collapse:separate;border-spacing:0}
+.side th,.side td{min-width:112px;padding:10px;line-height:1.45;white-space:normal;overflow-wrap:anywhere;border-bottom:1px solid var(--line);font-weight:400;color:var(--ink);font-size:16px}
+.side tr>:first-child{position:sticky;left:0;z-index:1;min-width:92px;width:92px;background:#f7f0e5;color:var(--ink2);font-size:14px;border-right:1px solid var(--line)}
+.side thead th{font-weight:700;vertical-align:bottom;background:#f7f0e5}
+.side tr:last-child>*{border-bottom:0}
+.side .grp>*,.side .grp>:first-child{background:#efe6d8;color:var(--ink);font-size:14px;font-weight:700;padding:7px 10px}
+.side th small{display:block;font-size:13px}
+.side td small{display:block;font-size:13px;color:var(--ink2)}
+.side td.lo{font-weight:700;color:#2f6b3a}.side td.lo small{font-weight:400}.side td.lo .m{color:#2f6b3a;font-weight:700}
+.s1{color:#2f6b3a}.s2{color:#8a5a16;font-weight:700}.s3{color:#9a3b25;font-weight:700}.s0{color:#75675a}
+.loan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ask{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.sent{margin-bottom:16px;padding:14px 18px;border-left:3px solid var(--acc);background:#fffdf9}
+.sent .acts{margin-top:10px}
+@media(min-width:1024px){.calc>.form.looks,section>.form.looks{columns:auto;display:grid;grid-template-rows:auto 1fr;gap:0 14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.side tr>:first-child{min-width:170px;width:170px;font-size:15px}.looks>.fbox:nth-child(2){grid-column:2;grid-row:1/3}.asks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-items:start}}
+@media print{.edit,.linkbtn,.saved,.hs{display:none!important}.side{overflow:visible}.side tr>:first-child{position:static}}
+</style>
+</head>
+<body><a class="skip-link" href="#main">跳到主要內容</a><div class="page">
+<header class="top"><a class="home" href="../">何文正</a><div class="right"><a class="back" href="./">← 工具列表</a></div></header>
+<nav class="crumbs" aria-label="目前位置"><a href="../">首頁</a><span class="sep">›</span><a href="./">稅費試算工具</a><span class="sep">›</span><span aria-current="page">房子比較表</span></nav>
+<main id="main">
+<section class="hero"><h1>房子比較表</h1><p class="lead">看到第三間，第一間哪裡漏水就想不起來了。
+看完先花兩分鐘記一下，要決定的時候 3 到 5 間並排看。資料只存在你自己的手機，網站不會收到。</p></section>
+<section class="edit"><h2>記下你看過的房子</h2><p class="first">先填開價和室內坪數就能比，其他想到再補。</p><div id="sent"></div><div class="hs" id="hs" role="group" aria-label="選一間房子"></div>
+<div class="form looks"><div class="fbox"><h3>這間房子</h3>
+<div class="field"><label for="n">你怎麼叫它</label><input id="n" type="text" maxlength="16" autocomplete="off" placeholder="例如：公園旁那間"><div class="hint">不用寫地址，自己認得就好。</div></div>
+<div class="two"><div class="field"><label for="p">開價</label><div class="unit"><input id="p" type="number" inputmode="decimal" step="any" min="0"><span>萬</span></div></div><div class="field"><label for="c">開價裡，車位算多少</label><div class="unit"><input id="c" type="number" inputmode="decimal" step="any" min="0"><span>萬</span></div><div class="hint">沒有車位就空著。</div></div></div>
+<div class="two"><div class="field"><label for="i">室內坪數</label><div class="unit"><input id="i" type="number" inputmode="decimal" step="any" min="0"><span>坪</span></div><div class="hint">主建物加陽台，謄本上有。</div></div><div class="field"><label for="a">權狀坪數</label><div class="unit"><input id="a" type="number" inputmode="decimal" step="any" min="0"><span>坪</span></div><div class="hint">含公設，不含車位。</div></div></div>
+<div class="two"><div class="field"><label for="y">屋齡</label><div class="unit"><input id="y" type="number" inputmode="decimal" step="any" min="0"><span>年</span></div></div><div class="field"><label for="f">樓層</label><input id="f" type="text" maxlength="12" autocomplete="off" placeholder="例如：8 樓，共 15 樓"></div></div>
+<div class="two"><div class="field"><label for="r">整理要花多少</label><div class="unit"><input id="r" type="number" inputmode="decimal" step="any" min="0"><span>萬</span></div><div class="hint">油漆、水電、衛浴。不用整理就填 0。</div></div><div class="field"><label for="k">管理費</label><div class="unit"><input id="k" type="number" inputmode="decimal" step="any" min="0"><span>元／月</span></div><div class="hint">含車位清潔費。沒有就填 0。</div></div></div>
+<div class="field"><label for="m">附近最近成交，一坪多少</label><div class="unit"><input id="m" type="number" inputmode="decimal" step="any" min="0"><span>萬</span></div><div class="hint">不知道就先空著，或到<a href="value.html" target="_blank">自己查房屋行情</a>查。</div></div>
+</div><div class="fbox"><h3>現場看到什麼</h3><div id="looks"></div></div>
+<div class="fbox"><h3>自己的感覺</h3><div class="field"><label for="g">最喜歡哪一點</label><textarea id="g" maxlength="80" rows="2" placeholder="例如：客廳下午很亮"></textarea></div><div class="field"><label for="b">最放心不下哪一點</label><textarea id="b" maxlength="80" rows="2" placeholder="例如：樓上在裝修，不知道吵不吵"></textarea></div><button type="button" class="linkbtn" id="del">刪掉這一間</button></div></div>
+<p class="saved" id="saved" role="status"></p></section>
+<section id="cmp"><h2>並排看</h2><div id="out"></div>
+<div class="edit"><details class="lawmore"><summary><span id="ls"></span></summary><div class="in"><div class="loan"><div class="field"><label for="l0">貸款成數</label><div class="unit"><input id="l0" type="number" inputmode="decimal" step="any" min="0"><span>%</span></div></div><div class="field"><label for="l1">年利率</label><div class="unit"><input id="l1" type="number" inputmode="decimal" step="any" min="0"><span>%</span></div></div><div class="field"><label for="l2">貸款年限</label><div class="unit"><input id="l2" type="number" inputmode="decimal" step="any" min="0"><span>年</span></div></div></div><p class="msg">每一間都用同樣的條件算，才比得出來。實際能貸多少，要看銀行。</p></div></details></div></section>
+<section id="askbox"><h2>下次去，把這些問清楚</h2><div class="asks" id="asks"></div></section>
+<section><h2>留一份，或拿給人看</h2><div class="acts" id="acts"></div>
+<aside class="me"><img src="../images/portrait-small.jpg" width="88" height="88" alt="何文正" loading="lazy"><div><p>付斡旋金或簽約之前，先把這張表傳給我。行情、合約、格局，我幫你看你沒看到的。會怕就先不要買。</p><p class="team">我知道的馬上回你。不懂的，我去問背後的律師、代書和顧問，問到正確的答案再跟你說。</p><p class="way"><a href="tel:+886970850319">0970-850-319</a><a href="https://line.me/ti/p/~cheng850319" target="_blank" rel="noopener">LINE cheng850319</a><a href="../need.html?t=buy">填買房需求表</a></p></div></aside></section>
+<section class="related"><h2>你可能也想看</h2><div class="rgrid"><a class="rcard" href="value.html"><b>自己查房屋行情</b><span>輸入地址和坪數，看附近的實價登錄成交。</span></a><a class="rcard" href="buy.html"><b>買房總花費與房貸</b><span>挑好一間之後，算自備款、稅和費用總共要準備多少現金。</span></a><a class="rcard" href="../renovation.html"><b>裝修經驗</b><span>舊房子要整理，先看錢會花在哪裡。</span></a></div></section>
+</main>
+<footer><p>開價不是成交價，坪數和屋況以謄本、不動產說明書為準。有看不懂的地方就問我。</p><p><a class="btn" href="../#contact">跟我聯絡</a></p><p class="copy">© 2026 何文正</p></footer>
+</div>
+<a class="mini none" id="mini" href="#cmp"></a>
+<script src="cpi.js?v=12"></script>
+<script src="engine.js?v=14"></script>
+<script src="line.js?v=4"></script>
+<script src="compare.js?v=1"></script>
+<script src="../contact.js?v=9"></script><script src="../search.js?v=20261228d" defer></script>
+</body>
+</html>
