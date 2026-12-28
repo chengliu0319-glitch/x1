@@ -120,3 +120,22 @@ a.tcard:hover{border-color:rgba(107,74,48,.35)}
 @media(max-width:400px){html[lang="vi"] .top .right,html[lang="fil"] .top .right{gap:6px}html[lang="vi"] .lang-switch summary,html[lang="vi"] .top .back,html[lang="fil"] .lang-switch summary,html[lang="fil"] .top .back{padding:0 8px;font-size:14px;white-space:nowrap}html[lang="vi"] .top .home,html[lang="fil"] .top .home{letter-spacing:.08em !important}}
 /* 用空格分字的語言不要從字的中間斷開 */
 html:not([lang^="zh"]):not([lang="ja"]) .rows td:first-child,html:not([lang^="zh"]):not([lang="ja"]) .rows td:first-child .sub{word-break:normal;overflow-wrap:break-word}
+
+/* 賣房結果:先看實拿和稅,再點開每一步 */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.duo h3{font-size:15px;margin:0}.duo>div+div{border-left:1px solid var(--line);padding-left:12px}
+.duo .big2{font-family:'Noto Serif TC',serif;font-size:30px;font-weight:700;line-height:1.3;color:#a3452f}
+.duo .sub{display:block;font-size:13px;color:var(--ink2);line-height:1.5}
+.stp .in h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media print{.stp .in h3{position:static;width:auto;height:auto;clip-path:none}.stp>summary{display:none!important}}
+.fld{font-style:normal;font-size:12px;font-weight:600;color:var(--acc);background:rgba(107,74,48,.09);border-radius:6px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+.rows tr.sub-t td{font-weight:700;background:rgba(107,74,48,.05)}
+.rows tr.sub-t .sub{font-weight:400}
+.rows tr.tail td{text-align:left;white-space:normal;font-size:13px;color:var(--ink2);border:0}
+/* style.css 的 .bar 是頁首,會黏在畫面上方;長條圖要留在原位 */
+.bar[role=img]{position:static}
+.stp .rows td:first-child,.stp .rows td:first-child .sub{word-break:normal;overflow-wrap:break-word}
+.stp .rows td:last-child{width:7.6em;padding-left:8px}
+.stp .rows tr.tail td{width:auto;padding-left:0;text-align:left}
+.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+html:is([lang=en],[lang=vi],[lang=fil]) .duo :is(.big,.big2){font-size:22px}
