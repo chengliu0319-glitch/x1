@@ -25,6 +25,8 @@
   function txt(){return W[document.documentElement.lang]||W['zh-TW'];}
   /* 他正在看哪一頁的哪一段,一起帶過去 */
   function where(){var h='',a=document.querySelectorAll('main section h2');for(var i=0;i<a.length;i++)if(a[i].getBoundingClientRect().top<innerHeight*.6)h=a[i].textContent.trim();return document.title.split(/[|｜]/)[0].trim()+(h?'，看到「'+h+'」':'');}
+  /* 手機才有:按了直接打開通訊錄的新增畫面,名字、照片、電話都填好 */
+  var SAVE={'zh-TW':'把我存進通訊錄','zh-CN':'把我存进通讯录',en:'Save my contact',ja:'連絡先に保存する',ko:'연락처에 저장하기',vi:'Lưu số của tôi vào danh bạ',fil:'I-save ang contact ko','zh-HK':'將我存入通訊錄'};
   var d;
   /* 每一頁先幫客人寫好第一句,WhatsApp 和簡訊會帶進去。LINE 個人帳號不能帶字 */
   var PG={"sell": "sell", "value": "value", "rebuy": "rebuy", "buy": "buy", "compare": "abroad", "transfer": "kids", "gift": "kids", "inherit": "gone", "selfinherit": "gone", "estate": "plan", "hold": "tax", "landtax": "tax", "land": "land", "query": "land", "farmhouse": "land", "farmland": "land", "reserve": "land", "factory": "land", "renovation": "fix", "sell-net": "sell", "house-to-kids": "kids", "how-i-look": "buy"};
@@ -52,7 +54,7 @@
       [['say',w[3]],['tick',w[4]]].forEach(function(x){link(b,x[1],new URL('need.html?m='+x[0]+q,me).href,'on').addEventListener('click',function(){try{sessionStorage.setItem('need:from',from);}catch(e){}});});
       d.appendChild(b);var p2=document.createElement('p');p2.textContent=w[5];d.appendChild(p2);
     }
-    var g=document.createElement('div');link(g,w[6]+' 0970-850-319','tel:+886970850319','full');link(g,'LINE',LINE_ADD,'',1);if(WHATSAPP)link(g,'WhatsApp',waUrl(first()),'',1);var ph=matchMedia('(pointer:coarse)').matches;if(ph)link(g,SMS_T[document.documentElement.lang]||SMS_T['zh-TW'],smsUrl(first()));link(g,'Instagram',IG_URL,WHATSAPP&&!ph?'full':'',1);d.appendChild(g);
+    var g=document.createElement('div');link(g,w[6]+' 0970-850-319','tel:+886970850319','full');link(g,'LINE',LINE_ADD,'',1);if(WHATSAPP)link(g,'WhatsApp',waUrl(first()),'',1);var ph=matchMedia('(pointer:coarse)').matches;if(ph)link(g,SMS_T[document.documentElement.lang]||SMS_T['zh-TW'],smsUrl(first()));link(g,'Instagram',IG_URL,WHATSAPP&&!ph?'full':'',1);if(ph)link(g,SAVE[document.documentElement.lang]||SAVE['zh-TW'],new URL('ho-wen-cheng.vcf',me).href,'full');d.appendChild(g);
     var x=document.createElement('button');x.type='button';x.textContent=w[7];x.onclick=function(){d.close();};d.appendChild(x);
     d.addEventListener('click',function(e){if(e.target===d)d.close();});
     document.body.appendChild(d);d.showModal();
