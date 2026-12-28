@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=cwTeXKai&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../global/style.css?v=20261227c">
-<link rel="stylesheet" href="tools.css?v=20261228b">
+<link rel="stylesheet" href="tools.css?v=20261228c">
 </head>
 <body data-title="ih_title"><a class="skip-link" href="#main"><span data-i18n="skip">跳到主要內容</span></a><div class="page">
 <header class="top"><a class="home" href="../">何文正</a><div class="right"><details class="lang-switch" id="langSwitch"><summary aria-label="Language / 語言"><span id="langCurrent">繁體中文</span></summary><div class="lang-menu"><button type="button" data-lang="zh-Hant" lang="zh-TW">繁體中文</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-Hans" lang="zh-CN">简体中文</button><button type="button" data-lang="yue" lang="zh-HK">廣東話</button><button type="button" data-lang="ja" lang="ja">日本語</button><button type="button" data-lang="ko" lang="ko">한국어</button><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button><button type="button" data-lang="fil" lang="fil">Filipino</button></div></details><a class="back" href="./"><span data-i18n="list_back">← 工具列表</span></a></div></header>
@@ -23,12 +23,12 @@
 </main>
 <footer><p><span data-i18n="disc">這裡先幫你抓個大概，實際金額以稅單和地政事務所為準。每一家的狀況不同，算完有疑問就問我。</span></p><p class="lnote"><span data-i18n="lang_note">稅務和登記的正式用語以中文為準。</span></p><p><a class="btn" href="../#contact"><span data-i18n="contact">跟我聯絡</span></a></p><p class="copy">© 2026 何文正</p></footer>
 </div>
-<script src="strings.js?v=20261228d"></script><script src="strings-vi.js?v=3"></script><script src="strings-fil.js?v=3"></script><script src="strings-yue.js?v=3"></script>
+<script src="strings.js?v=20261228e"></script><script src="strings-vi.js?v=4"></script><script src="strings-fil.js?v=4"></script><script src="strings-yue.js?v=4"></script>
 <script src="cpi.js?v=12"></script>
 <script src="engine.js?v=14"></script>
 <script src="line.js?v=3"></script>
 <script src="team-str.js?v=3"></script>
-<script src="core.js?v=15"></script>
+<script src="core.js?v=16"></script>
 <script>function calc(){
  var n=function(id){return Math.max(0,Math.round(T.v(id)));},i={year:T.s('yr'),spouse:T.c('spouse'),kids:n('kids'),minorY:n('minorY'),parents:n('par'),sibs:n('sibs'),grand:n('grand'),disabled:n('dis'),dep:n('dep'),books:n('books'),late:n('late')};
  ['land','house','cash','stock','ins','oth','gift2','debt','farm','mar','smar','decl','scriv'].forEach(function(k){i[k]=Math.max(0,T.w(k));});
@@ -37,12 +37,11 @@
  i.sibR=!(i.year==='2027'&&T.c('sibr'));
  var o=E.estate(i),fr=function(x){if(!x)return '0';for(var d=1;d<=240;d++){var k=x*d;if(Math.abs(k-Math.round(k))<1e-9)return Math.round(k)+'/'+d;}return Math.round(x*1000)/10+'%';};
  var hs=o.heirs.map(function(h){var nm=L('ih_w_'+h.who);return T.row(h.n>1?L('ih_sh_n',nm,h.n):nm,o.split*h.share+(h.who==='spouse'?o.claim:0),(h.res?L('ih_sh_s',fr(h.share),T.wan(o.split*h.res)):L('ih_sh_0',fr(h.share)))+(h.who==='spouse'&&o.claim?' + '+L('ih_claim'):''));}).join('');
- document.getElementById('out').innerHTML='<h3>'+L('ih_r_title')+'</h3><div class="big">'+T.wan(o.total)+'</div><table class="rows">'
- +T.row(L('ih_gross'),o.gross)+(i.farm?T.row(L('ih_farm_r'),-i.farm):'')+T.row(L('ih_ex'),-o.ex,L('ih_ex_s',i.year))+T.row(L('ih_ded'),-o.ded,L('ih_ded_s'))+(i.debt?T.row(L('ih_debt_r'),-i.debt):'')
- +(o.claim?T.row(L('ih_claim'),-o.claim,L('ih_claim_s',T.wan(o.taxNoClaim-o.tax))):'')
- +T.sum(L('ih_net'),o.net)
- +T.row(L('ih_tax'),o.tax,o.net<=0?L('ih_tax0'):L('ih_tax_s'))+T.row(L('ih_fee'),o.fee,L('ih_fee_s'))+T.row(L('ih_book'),o.book,L('ih_book_s'))
- +(o.late?T.row(L('ih_fine'),o.fine,L('ih_fine_s')):'')+(i.scriv?T.row(L('ih_scriv'),i.scriv):'')+T.sum(L('ih_total'),o.total)+'</table>'
+ var d=E.R.ded,rr=E.R.estate[i.year==='2027'?2027:2026],dd=[['spouse',i.spouse?1:0,d.spouse],['kids',i.kids,d.child],['minor',i.minorY,d.child],['par',i.parents,d.parent],['dis',i.disabled,d.disabled],['dep',i.dep,d.dep],['fun',1,d.funeral]].filter(function(x){return x[1]>0;}).map(function(x){return [L('ih_d_'+x[0]),-x[1]*x[2],x[0]==='spouse'||x[0]==='fun'?'':x[1]+' × '+T.wan(x[2])];});
+ document.getElementById('out').innerHTML=T.duo(L('ih_r_title'),o.total,L('ih_tax'),o.tax,o.net<=0?L('ih_tax0'):L('ih_d_net',T.wan(o.net)))
+ +T.box('tax',L('ih_b_tax'),L('ih_tax'),T.steps([[L('ih_gross'),o.gross,L('ih_gross_s')],i.farm?[L('ih_s_farm'),-i.farm]:0,[L('ih_s_ex'),-o.ex,L('ih_ex_s',i.year)]].concat(dd,[i.debt?[L('ih_s_debt'),-i.debt]:0,o.claim?[L('ih_s_claim'),-o.claim,L('ih_claim_s',T.wan(o.taxNoClaim-o.tax))]:0,[L('ih_net'),o.net,o.net<=0?L('sl_s_gl_0'):'','sub'],[L('ih_tax'),o.tax,o.net<=0?L('ih_tax0'):o.net<=rr.b1?L('sl_s_af_g',T.wan(o.net),10):L('ih_s_tax',T.wan(o.net),o.net<=rr.b2?15:20,T.wan(o.net<=rr.b2?rr.b1*.05:(rr.b1+rr.b2)*.05)),'sum']])))
+ +T.box('fee',L('ih_b_fee'),L('ih_r_title'),'<table class="rows">'+T.row(L('ih_tax'),o.tax)+T.row(L('ih_fee'),o.fee,L('ih_fee_s'))+T.row(L('ih_book'),o.book,L('ih_book_s'))
+ +(o.late?T.row(L('ih_fine'),o.fine,L('ih_fine_s')):'')+(i.scriv?T.row(L('ih_scriv'),i.scriv):'')+T.sum(L('ih_total'),o.total)+'</table>')
  +'<p class="msg">'+L('ih_m1')+'</p>'+(i.land+i.house&&o.heirs.reduce(function(a,h){return a+h.n;},0)>1?'<p class="msg">'+L('ih_m_stamp',L('m_yuan',nf(o.stamp)))+'</p>':'')+'<p class="msg">'+L('ih_m_waive')+'</p>'+(o.tax>=300000?'<p class="msg">'+L('ih_m_inst')+'</p>':'')+(i.decl||!i.land?'':'<p class="msg">'+L('ih_m2')+'</p>')
  +(hs?'<h3 class="h2">'+L('ih_sh_t')+'</h3><p class="msg">'+L('ih_sh_b',T.wan(o.split))+'</p><table class="rows">'+hs+'</table>':'');
 }

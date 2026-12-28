@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=cwTeXKai&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../global/style.css?v=20261227c">
-<link rel="stylesheet" href="tools.css?v=20261228b">
+<link rel="stylesheet" href="tools.css?v=20261228c">
 </head>
 <body data-title="c13_t"><a class="skip-link" href="#main"><span data-i18n="skip">跳到主要內容</span></a><div class="page">
 <header class="top"><a class="home" href="../">何文正</a><div class="right"><details class="lang-switch" id="langSwitch"><summary aria-label="Language / 語言"><span id="langCurrent">繁體中文</span></summary><div class="lang-menu"><button type="button" data-lang="zh-Hant" lang="zh-TW">繁體中文</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-Hans" lang="zh-CN">简体中文</button><button type="button" data-lang="yue" lang="zh-HK">廣東話</button><button type="button" data-lang="ja" lang="ja">日本語</button><button type="button" data-lang="ko" lang="ko">한국어</button><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button><button type="button" data-lang="fil" lang="fil">Filipino</button></div></details><a class="back" href="./"><span data-i18n="list_back">← 工具列表</span></a></div></header>
@@ -24,12 +24,12 @@
 </main>
 <footer><p><span data-i18n="disc">這裡先幫你抓個大概，實際金額以稅單和地政事務所為準。每一家的狀況不同，算完有疑問就問我。</span></p><p class="lnote"><span data-i18n="lang_note">稅務和登記的正式用語以中文為準。</span></p><p><a class="btn" href="../#contact"><span data-i18n="contact">跟我聯絡</span></a></p><p class="copy">© 2026 何文正</p></footer>
 </div>
-<script src="strings.js?v=20261228d"></script><script src="strings-vi.js?v=3"></script><script src="strings-fil.js?v=3"></script><script src="strings-yue.js?v=3"></script>
+<script src="strings.js?v=20261228e"></script><script src="strings-vi.js?v=4"></script><script src="strings-fil.js?v=4"></script><script src="strings-yue.js?v=4"></script>
 <script src="cpi.js?v=12"></script>
 <script src="engine.js?v=14"></script>
 <script src="line.js?v=3"></script>
 <script src="team-str.js?v=3"></script>
-<script src="core.js?v=15"></script>
+<script src="core.js?v=16"></script>
 <script>function calc(){
  var i={city:T.s('city'),use:T.s('use'),n:Math.round(T.v('n')),lself:T.c('lself'),marg:+T.s('marg'),rent:Math.max(0,T.v('rent')),months:Math.min(12,Math.max(0,T.v('mon')))};
  ['hval','decl','start','cost','price'].forEach(function(k){i[k]=Math.max(0,T.w(k));});
@@ -43,10 +43,11 @@
  if(!i.lself&&!o.start)m.push(['warn',L('hd_m_start')]);
  m.push(['',L('hd_m1')]);
  var mx=Math.max.apply(null,[1].concat(o.alts.map(function(a){return a.tax;}))),cur={one:'one',self:'self',pub:'self',rent:'rent',other:'other'}[i.use];
- document.getElementById('out').innerHTML='<h3>'+L('hd_r_title')+'</h3><div class="big">'+T.wan(o.sum)+'</div><table class="rows">'+T.row(L('hd_r_ht'),o.ht,o.free?L('hd_r_free'):L('hd_r_rate',pc(o.rate)))+T.row(L('hd_r_lt'),o.lt,L(i.lself?'hd_r_ls':'hd_r_lg'))+T.sum(L('hd_r_title'),o.sum)+T.row(L('hd_r_mon'),o.sum/12)+'</table>'
+ document.getElementById('out').innerHTML=T.duo(L('hd_r_title'),o.sum,L('hd_r_mon'),o.sum/12,L('hd_d_s',L('m_yuan',nf(o.ht)),L('m_yuan',nf(o.lt))))
  +m.map(function(x){return '<p class="msg '+x[0]+'">'+x[1]+'</p>';}).join('')
- +'<h3 class="h2">'+L('hd_alt')+'</h3><div class="sc">'+o.alts.map(function(a){var on=a.use===cur?'on':'';return '<span class="'+on+'">'+L('hd_a_'+a.use)+' '+pc(a.rate)+'%</span><u class="'+on+'" style="width:'+a.tax/mx*100+'%"></u><span class="'+on+'">'+L('m_yuan',nf(a.tax))+'</span>';}).join('')+'</div>'
- +(i.rent?'<h3 class="h2">'+L('hd_rt')+'</h3><table class="rows">'+T.row(L('hd_ry'),o.rentY)+T.row(L('hd_rx'),-o.rentTax,L('hd_rx_s',pc(i.marg)))+T.row(L('hd_r_title'),-o.sum)+(i.cost?T.row(L('hd_cost'),-i.cost):'')+T.sum(L('hd_rn'),o.rentNet)+'</table>'+(i.price?'<p class="msg">'+L('hd_rg',pc(o.gross),pc(o.net))+'</p>':''):'');
+ +T.box('how',L('hd_b_how'),L('hd_r_title'),'<table class="rows">'+T.row(L('hd_r_ht'),o.ht,o.free?L('hd_r_free'):L('hd_s_ht',T.wan(i.hval),pc(o.rate)))+T.row(L('hd_r_lt'),o.lt,i.lself?L('hd_s_ls',T.wan(i.decl)):o.start?L(i.decl>o.start?'hd_s_lg2':'hd_s_lg',T.wan(i.decl),T.wan(o.start)):L('hd_r_lg'))+T.sum(L('hd_r_title'),o.sum)+'</table>')
+ +(i.rent?T.box('rent',L('hd_b_rent',T.wan(o.rentNet)),L('hd_rt'),T.steps([[L('hd_ry'),o.rentY,L('hd_s_ry',L('m_yuan',nf(i.rent)),i.months)],[L('hd_rx'),-o.rentTax,L('hd_rx_s',pc(i.marg))],[L('hd_r_title'),-o.sum],i.cost?[L('hd_cost'),-i.cost]:0,[L('hd_rn'),o.rentNet,'','sum']])+(i.price?'<p class="msg">'+L('hd_rg',pc(o.gross),pc(o.net))+'</p>':'')):'')
+ +'<h3 class="h2">'+L('hd_alt')+'</h3><div class="sc">'+o.alts.map(function(a){var on=a.use===cur?'on':'';return '<span class="'+on+'">'+L('hd_a_'+a.use)+' '+pc(a.rate)+'%</span><u class="'+on+'" style="width:'+a.tax/mx*100+'%"></u><span class="'+on+'">'+L('m_yuan',nf(a.tax))+'</span>';}).join('')+'</div>';
 }
 T.bind(calc,{acts:1,ex:['hval','decl','rent','cost','price'],need:['hval','decl']});</script>
 <script src="../contact.js?v=8"></script><script src="../search.js?v=20261228d" defer></script>

@@ -17,6 +17,15 @@ var T={
   giftTax:function(net){if(net<=0)return 0;if(net<=28110000)return net*.10;if(net<=56210000)return net*.15-1405500;return net*.20-4216000;},
   row:function(label,amt,sub){return '<tr><td>'+label+(sub?'<span class="sub">'+sub+'</span>':'')+'</td><td>'+T.money(amt)+'</td></tr>';},
   sum:function(label,amt){return '<tr class="sum"><td>'+label+'</td><td>'+T.money(amt)+'</td></tr>';},
+  /* 結果最上面的兩個數字 */
+  /* 10 萬以下直接寫到元，不然每月 1,083 元會變成 0.1 萬 */
+  big:function(n){return Math.abs(n)<1e5?(n<0?'−':'')+L('m_yuan',nf(Math.abs(n))):T.wan(n);},
+  duo:function(a,x,b,y,sub){return '<div class="duo"><div><h3>'+a+'</h3><div class="big">'+T.big(x)+'</div></div><div><h3>'+b+'</h3><div class="big2">'+T.big(y)+'</div>'+(sub?'<span class="sub">'+sub+'</span>':'')+'</div></div>';},
+  /* 點開才看的步驟；重算之後保持原本開著或關著。name:傳 LINE、列印時的小標題 */
+  opened:{},
+  box:function(id,title,name,body){return '<details class="lawmore stp" data-b="'+id+'"'+(T.opened[id]?' open':'')+'><summary>'+title+'</summary><div class="in"><h3>'+name+'</h3>'+body+'</div></details>';},
+  /* 編號的計算步驟:[名稱,金額,說明,'sub' 小計|'sum' 合計],空的略過 */
+  steps:function(a){return '<table class="rows">'+a.filter(Boolean).map(function(s,k){var n=(k+1)+'. '+s[0];return s[3]==='sum'?T.row(n,s[1],s[2]).replace('<tr>','<tr class="sum">'):s[3]?T.row(n,s[1],s[2]).replace('<tr>','<tr class="sub-t">'):T.row(n,s[1],s[2]);}).join('')+'</table>';},
   bar:function(seg){var tot=seg.reduce(function(x,y){return x+y[1];},0)||1;seg=seg.filter(function(x){return x[1]>0;});return '<div class="bar" role="img" aria-label="'+seg.map(function(x){return x[2]+' '+T.wan(x[1]);}).join(', ')+'">'+seg.map(function(x){return '<i style="width:'+(x[1]/tot*100)+'%;background:'+x[0]+'"></i>';}).join('')+'</div><div class="legend">'+seg.map(function(x){return '<span><b style="background:'+x[0]+'"></b>'+x[2]+'</span>';}).join('')+'</div>';},
   /* 物價指數那一格下面的說明：自動帶入多少、從哪個月到哪個月 */
   cpiHint:function(id,typed,from,auto,to){var e=document.getElementById(id),d=E.D(from);if(!e)return;if(typed>0||!d){e.textContent='';return;}if(auto===null){e.textContent=L('cpi_old');return;}
@@ -89,6 +98,8 @@ var T={
 };
 (function(){
   function pick(){var q=new URLSearchParams(location.search).get('lang');if(q&&LANGS[q])return q;try{var s=localStorage.getItem('lang');if(s&&LANGS[s])return s;}catch(e){}var n=(navigator.language||'zh-TW').toLowerCase();if(/^zh-(cn|sg|hans)/.test(n))return 'zh-Hans';if(/^(zh-(hk|mo|hant-hk|hant-mo)|yue)/.test(n))return 'yue';if(/^zh/.test(n))return 'zh-Hant';if(/^ja/.test(n))return 'ja';if(/^ko/.test(n))return 'ko';if(/^vi/.test(n))return 'vi';if(/^(fil|tl)/.test(n))return 'fil';return 'en';}
+  document.addEventListener('toggle',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-b');if(k)T.opened[k]=e.target.open;},true);
+  addEventListener('beforeprint',function(){document.querySelectorAll('.stp').forEach(function(d){d.open=true;});});
   function set(l,save){CUR=l;document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=L(el.getAttribute('data-i18n'));});
     document.documentElement.lang=LANGS[l][1];var tt=document.body.getAttribute('data-title');if(tt)document.title=L(tt)+'|'+L('name');
     var cur=document.getElementById('langCurrent');if(cur)cur.textContent=LANGS[l][0];

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=cwTeXKai&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../global/style.css?v=20261227c">
-<link rel="stylesheet" href="tools.css?v=20261228b">
+<link rel="stylesheet" href="tools.css?v=20261228c">
 </head>
 <body data-title="c11_t"><a class="skip-link" href="#main"><span data-i18n="skip">跳到主要內容</span></a><div class="page">
 <header class="top"><a class="home" href="../">何文正</a><div class="right"><details class="lang-switch" id="langSwitch"><summary aria-label="Language / 語言"><span id="langCurrent">繁體中文</span></summary><div class="lang-menu"><button type="button" data-lang="zh-Hant" lang="zh-TW">繁體中文</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-Hans" lang="zh-CN">简体中文</button><button type="button" data-lang="yue" lang="zh-HK">廣東話</button><button type="button" data-lang="ja" lang="ja">日本語</button><button type="button" data-lang="ko" lang="ko">한국어</button><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button><button type="button" data-lang="fil" lang="fil">Filipino</button></div></details><a class="back" href="./"><span data-i18n="list_back">← 工具列表</span></a></div></header>
@@ -23,12 +23,12 @@
 </main>
 <footer><p><span data-i18n="disc">這裡先幫你抓個大概，實際金額以稅單和地政事務所為準。每一家的狀況不同，算完有疑問就問我。</span></p><p class="lnote"><span data-i18n="lang_note">稅務和登記的正式用語以中文為準。</span></p><p><a class="btn" href="../#contact"><span data-i18n="contact">跟我聯絡</span></a></p><p class="copy">© 2026 何文正</p></footer>
 </div>
-<script src="strings.js?v=20261228d"></script><script src="strings-vi.js?v=3"></script><script src="strings-fil.js?v=3"></script><script src="strings-yue.js?v=3"></script>
+<script src="strings.js?v=20261228e"></script><script src="strings-vi.js?v=4"></script><script src="strings-fil.js?v=4"></script><script src="strings-yue.js?v=4"></script>
 <script src="cpi.js?v=12"></script>
 <script src="engine.js?v=14"></script>
 <script src="line.js?v=3"></script>
 <script src="team-str.js?v=3"></script>
-<script src="core.js?v=15"></script>
+<script src="core.js?v=16"></script>
 <script>function calc(){
  var $=function(i){return document.getElementById(i);},i={plan:T.s('plan'),city:T.s('city')};
  ['ltv','rate','years','agent','esc','books','grace'].forEach(function(k){i[k]=Math.max(0,T.v(k));});
@@ -41,13 +41,14 @@
  if(!i.hval||!i.land||!i.decl)m.push(['warn',L('by_miss')]);
  if(i.saved)m.push(o.gap>0?['warn',L('by_gap',T.wan(o.gap))]:['ok',L('by_left',T.wan(-o.gap))]);
  var seg=[['#7a5a3c',o.down,L('by_r_down')],['#c0634a',o.tax,L('sl_bar_tax')],['#d9c4a8',o.cost-o.tax,L('sl_bar_fee')],['#b9a088',i.deco,L('by_deco')]];
- $('out').innerHTML='<h3>'+L('by_r_title')+'</h3><div class="big">'+T.wan(o.cash)+'</div>'+T.bar(seg)+'<table class="rows">'
- +T.row(L('by_r_down'),o.down,L('by_r_down_s',T.wan(o.loan)))+T.row(L('by_r_deed'),o.deed,L('by_r_deed_s'))+T.row(L('by_r_stamp'),o.stamp,L('by_r_stamp_s'))+T.row(L('by_r_reg'),o.reg+o.book)
- +(o.loan?T.row(L('by_r_mort'),o.mort,L('by_r_mort_s')):'')+T.row(L('by_r_agent'),o.agent+o.esc)+T.row(L('by_r_misc'),i.scr+i.other)+(i.deco?T.row(L('by_deco'),i.deco):'')+T.sum(L('by_r_title'),o.cash)+'</table>'
+ $('out').innerHTML=(o.loan?T.duo(L('by_r_title'),o.cash,L(g?'by_d_after':'by_m_t'),M.after,g?L('by_d_grace',T.wan(M.first)):''):'<h3>'+L('by_r_title')+'</h3><div class="big">'+T.wan(o.cash)+'</div>')+T.bar(seg)
  +m.map(function(x){return '<p class="msg '+x[0]+'">'+x[1]+'</p>';}).join('')
- +(o.loan?'<h3 class="h2">'+L('by_m_t')+'</h3><table class="rows">'+(g?T.row(L('by_m_grace'),M.first)+T.row(L('by_m_after'),M.after):T.row(L('by_m_first'),M.first))+(M.max-Math.max(M.first,M.after)>1?T.row(L('by_m_max'),M.max):'')+T.row(L('by_m_int'),M.interest)+'</table>'
- +(i.income?'<p class="msg '+(o.ratio>.5?'warn':o.ratio>.34?'':'ok')+'">'+L('by_ratio',R)+(isM()?'. ':'。')+L(o.ratio>.5?'by_ratio_bad':o.ratio>.34?'by_ratio_mid':'by_ratio_ok')+'</p>':'')
- +'<p class="msg">'+[0.5,1].map(function(d){var n=Math.max(1,o.years-o.grace),last=M.rows[M.rows.length-1].rate,x=E.loan(o.loan,n,0,function(){return last+d;}).first;return L('by_stress',d,L('m_yuan',nf(x)));}).join('\n')+'</p>':'');
+ +(o.loan&&i.income?'<p class="msg '+(o.ratio>.5?'warn':o.ratio>.34?'':'ok')+'">'+L('by_ratio',R)+(isM()?'. ':'。')+L(o.ratio>.5?'by_ratio_bad':o.ratio>.34?'by_ratio_mid':'by_ratio_ok')+'</p>':'')
+ +T.box('cash',L('by_b_cash'),L('by_r_title'),'<table class="rows">'
+ +T.row(L('by_r_down'),o.down,L('by_s_down',T.wan(i.price),T.wan(o.loan)))+T.row(L('by_r_deed'),o.deed,L('by_s_deed',T.wan(i.hval)))+T.row(L('by_r_stamp'),o.stamp,L('by_s_stamp',T.wan(i.hval),T.wan(i.land)))+T.row(L('by_r_reg'),o.reg+o.book,L('by_s_reg',T.wan(i.hval),T.wan(i.decl),i.books))
+ +(o.loan?T.row(L('by_r_mort'),o.mort,L('by_s_mort',T.wan(o.loan))):'')+T.row(L('by_r_agent'),o.agent+o.esc,L('by_s_agent',T.wan(i.price),i.agent,i.esc))+T.row(L('by_r_misc'),i.scr+i.other)+(i.deco?T.row(L('by_deco'),i.deco):'')+T.sum(L('by_r_title'),o.cash)+'</table>')
+ +(o.loan?T.box('loan',L('by_b_loan'),L('by_m_t'),'<table class="rows">'+T.row(L('by_l_amt'),o.loan,L(o.capped?'by_l_amt_c':'by_l_amt_s',o.capped?T.wan(o.loan):T.wan(i.price),Math.round(o.want/(i.price||1)*1000)/10,o.years,o.grace))+(g?T.row(L('by_m_grace'),M.first)+T.row(L('by_m_after'),M.after):T.row(L('by_m_first'),M.first))+(M.max-Math.max(M.first,M.after)>1?T.row(L('by_m_max'),M.max):'')+T.row(L('by_m_int'),M.interest)+'</table>'
+ +'<p class="msg">'+(M.rows.length?[0.5,1]:[]).map(function(d){var n=Math.max(1,o.years-o.grace),last=M.rows[M.rows.length-1].rate,x=E.loan(o.loan,n,0,function(){return last+d;}).first;return L('by_stress',d,L('m_yuan',nf(x)));}).join('\n')+'</p>'):'');
  $('sched').innerHTML='<thead><tr><th>'+['y','m','i','b'].map(function(k){return L('by_t_'+k);}).join('</th><th>')+'</th></tr></thead><tbody>'+M.rows.map(function(r){return '<tr><td>'+r.y+'</td><td>'+nf(r.m)+'</td><td>'+nf(r.it)+'</td><td>'+T.wan(r.bal)+'</td></tr>';}).join('')+'</tbody>';
 }
 var lastPlan=null;

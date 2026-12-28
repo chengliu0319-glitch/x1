@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=cwTeXKai&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../global/style.css?v=20261227c">
-<link rel="stylesheet" href="tools.css?v=20261228b">
+<link rel="stylesheet" href="tools.css?v=20261228c">
 </head>
 <body data-title="sl_title"><a class="skip-link" href="#main"><span data-i18n="skip">跳到主要內容</span></a><div class="page">
 <header class="top"><a class="home" href="../">何文正</a><div class="right"><details class="lang-switch" id="langSwitch"><summary aria-label="Language / 語言"><span id="langCurrent">繁體中文</span></summary><div class="lang-menu"><button type="button" data-lang="zh-Hant" lang="zh-TW">繁體中文</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-Hans" lang="zh-CN">简体中文</button><button type="button" data-lang="yue" lang="zh-HK">廣東話</button><button type="button" data-lang="ja" lang="ja">日本語</button><button type="button" data-lang="ko" lang="ko">한국어</button><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button><button type="button" data-lang="fil" lang="fil">Filipino</button></div></details><a class="back" href="./"><span data-i18n="list_back">← 工具列表</span></a></div></header>
@@ -23,12 +23,12 @@
 </main>
 <footer><p><span data-i18n="disc">這裡先幫你抓個大概，實際金額以稅單和地政事務所為準。每一家的狀況不同，算完有疑問就問我。</span></p><p class="lnote"><span data-i18n="lang_note">稅務和登記的正式用語以中文為準。</span></p><p><a class="btn" href="../#contact"><span data-i18n="contact">跟我聯絡</span></a></p><p class="copy">© 2026 何文正</p></footer>
 </div>
-<script src="strings.js?v=20261228d"></script><script src="strings-vi.js?v=3"></script><script src="strings-fil.js?v=3"></script><script src="strings-yue.js?v=3"></script>
+<script src="strings.js?v=20261228e"></script><script src="strings-vi.js?v=4"></script><script src="strings-fil.js?v=4"></script><script src="strings-yue.js?v=4"></script>
 <script src="cpi.js?v=12"></script>
 <script src="engine.js?v=14"></script>
 <script src="line.js?v=3"></script>
 <script src="team-str.js?v=3"></script>
-<script src="core.js?v=15"></script>
+<script src="core.js?v=16"></script>
 <script>(function(){
 var $=function(i){return document.getElementById(i);};
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -42,7 +42,6 @@ function inputs(){
  ['acq','sell','inhAcq','how','spec','oldMode','lself','city'].forEach(function(k){i[k]=T.s(k);});
  i.prevYm=T.s('pym');i.res=T.s('res')==='1';i.selfH=T.c('selfH');i.own=T.v('own')/100;i.lman=T.s('lmode')==='man';i.urban=T.s('zone')==='1';i.marg=+T.s('marg');
  i.landNow=i.area*(i.den?i.num/i.den:0)*i.now;return i;}
-var opened={};
 function draw(){
  var i=inputs(),o=E.sell(i),P=T.w('price'),r=o.at(P),gifted=i.how==='inh'||i.how==='gift',old=r.sys==='old',pc=function(x){return Math.round(x*1000)/10;};
  $('lcalc').hidden=i.lman;$('lman').hidden=!i.lman;$('oldW').hidden=o.isNew;$('ownW').hidden=!i.selfH;$('inhBox').hidden=i.how!=='inh';$('spH').hidden=i.how!=='sp';
@@ -87,16 +86,13 @@ function draw(){
  }
  else how=T.row(L('sl_o_inc'),r.o.income,r.o.kind==='real'?L('sl_o_real',pc(r.o.share)):r.o.kind==='hi'?L('sl_o_hi'):L('sl_o_std'))+T.sum(L('sl_h_mul',pc(i.marg)),r.ht);
  var land=i.lman?'':T.row('1. '+L('sl_l_now'),i.landNow,L('sl_l_now_s',Math.round(o.ar*100)/100,i.now.toLocaleString('en-US')))+T.row('2. '+L('sl_l_prev'),-o.base,L('sl_l_prev_s',i.prev.toLocaleString('en-US'),o.cpi))+T.row('3. '+L('sl_h_inc'),o.inc,L('sl_l_inc_s')).replace('<tr>','<tr class="sub-t">')+T.sum('4. '+L('sl_r_lvit'),o.lt)+'<tr class="tail"><td colspan="2">'+lv+'</td></tr>';
- function box(id,k,body){return '<details class="lawmore stp" data-b="'+id+'"'+(opened[id]?' open':'')+'><summary>'+L(k)+'</summary><div class="in">'+body+'</div></details>';}
- $('out').innerHTML='<div class="duo"><div><h3>'+L('sl_r_net')+'</h3><div class="big">'+T.wan(r.net)+'</div></div><div><h3>'+L('sl_d_tax')+'</h3><div class="big2">'+T.wan(r.tax)+'</div><span class="sub">'+L(old?'sl_d_tax_o':'sl_d_tax_s',T.wan(r.ht),T.wan(o.lt))+'</span></div></div>'+T.bar(seg)
+ $('out').innerHTML=T.duo(L('sl_r_net'),r.net,L('sl_d_tax'),r.tax,L(old?'sl_d_tax_o':'sl_d_tax_s',T.wan(r.ht),T.wan(o.lt)))+T.bar(seg)
   +m.map(function(x){return '<p class="msg '+x[0]+'">'+x[1]+'</p>';}).join('')
-  +box('where','sl_b_where','<h3>'+L('sl_r_title')+'</h3><table class="rows">'+rows+T.sum(L('sl_r_net'),r.net)+(gifted?'':T.row(L('sl_r_profit'),r.profit,L('sl_r_profit_s')))+'</table>')
-  +box('how',old?'sl_o_t':'sl_b_how','<h3>'+L(old?'sl_o_t':'sl_how_t')+'</h3>'+(old?'':'<p class="msg">'+L('sl_b_how_s')+'</p>')+'<table class="rows">'+how+'</table>')
-  +(land?box('land','sl_b_land','<h3>'+L('sl_r_lvit')+'</h3><table class="rows">'+land+'</table>'):'')
+  +T.box('where',L('sl_b_where'),L('sl_r_title'),'<table class="rows">'+rows+T.sum(L('sl_r_net'),r.net)+(gifted?'':T.row(L('sl_r_profit'),r.profit,L('sl_r_profit_s')))+'</table>')
+  +T.box('how',L(old?'sl_o_t':'sl_b_how'),L(old?'sl_o_t':'sl_how_t'),(old?'':'<p class="msg">'+L('sl_b_how_s')+'</p>')+'<table class="rows">'+how+'</table>')
+  +(land?T.box('land',L('sl_b_land'),L('sl_r_lvit'),'<table class="rows">'+land+'</table>'):'')
   +'<h3 class="h2">'+L('sl_sc_t')+'</h3>'+scH;
 }
-var _o=$('out');_o.addEventListener('toggle',function(e){var k=e.target.getAttribute('data-b');if(k)opened[k]=e.target.open;},true);
-addEventListener('beforeprint',function(){_o.querySelectorAll('details').forEach(function(d){d.open=true;});});
 put(demo);
 $('clear').onclick=function(){put({sell:iso(new Date()),city:'txg',how:'buy',res:'1',oldMode:'real',marg:'0.12',lmode:'calc',zone:'1',num:'',den:'',own:100,agent:4,esc:0.03});T.run();scrollTo({top:0});$('price').focus();};
 $('demo').onclick=function(){T.touched={};put(demo);T.run();};
