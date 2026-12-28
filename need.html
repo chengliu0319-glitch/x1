@@ -67,7 +67,7 @@ section.hero{padding-bottom:1.75rem}section.hero+section{padding-top:1.75rem}
 </main>
 <footer><p>你填的內容只留在自己的手機或電腦，網站不會收到。要等你自己按傳送，我才看得到。用說的時候，聲音由手機或瀏覽器的語音服務轉成文字，網站不錄音。</p><p><a class="btn" href="./#contact">跟我聯絡</a></p><p class="copy">© 2026 何文正</p></footer>
 </div>
-<script src="tools/line.js?v=3"></script>
+<script src="tools/line.js?v=4"></script>
 <script>(function(){
 var KEY='need:v1',C={japan:'日本',malaysia:'馬來西亞',thailand:'泰國',vietnam:'越南',philippines:'菲律賓',singapore:'新加坡',australia:'澳洲',newzealand:'紐西蘭',canada:'加拿大',uk:'英國',usa:'美國',dubai:'杜拜'};
 var A={},step=0,mode='tick',rec=null,box=document.getElementById('need');
@@ -232,6 +232,7 @@ function draw(){
   else{var m=el('textarea');m.id='msg';m.setAttribute('aria-label','要傳給何文正的內容');m.value=build();box.appendChild(m);
     var a=el('a','btn','用 LINE 傳給何文正'),af=el('div','after');af.hidden=true;af.setAttribute('role','status');
     af.hidden=false;lineBind(a,function(){return m.value;},af);n.appendChild(a);
+    smsBtn(n,function(){return m.value;});
     if(WHATSAPP){var wa=el('a','btn','用 WhatsApp 傳');wa.target='_blank';wa.rel='noopener';wa.href=waUrl(m.value);m.addEventListener('input',function(){wa.href=waUrl(m.value);});n.appendChild(wa);}
     var ig=el('a','btn ghost','用 Instagram 傳');ig.href=IG_URL;ig.target='_blank';ig.rel='noopener';ig.onclick=function(e){var ok=copyNow(m.value);if(!ok)e.preventDefault();af.dataset.done=1;af.textContent=say(ok?'ig':'fail');};n.appendChild(ig);
     var tl=el('a','btn ghost','打電話 0970-850-319');tl.href='tel:+886970850319';n.appendChild(tl);
