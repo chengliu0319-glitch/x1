@@ -37,25 +37,8 @@ function lineBind(a,text,box){
   });
   new MutationObserver(tip).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 }
-/* 簡訊:號碼和內容都先填好,客人按傳送就好,不用加好友。電腦多半不能傳,只在手機、平板出現 */
-var SMS='+886970850319',SMS_T={'zh-TW':'傳簡訊給我','zh-CN':'发短信给我',en:'Text me',ja:'SMSで送る',ko:'문자 보내기',vi:'Gửi SMS',fil:'I-text ako','zh-HK':'傳短訊畀我'};
-/* 簡訊照字數算錢:結果有好幾段時只留第一段,細項在最後那個連結裡,我打開就看得到 */
-function smsUrl(t){
-  var l=t.trim().split('\n'),end=l[l.length-1],h=l.reduce(function(o,x,i){return x.charAt(0)==='【'?o.concat(i):o;},[]);
-  if(h.length>1&&/#.+=/.test(end))t=l.slice(0,h[1]).join('\n').trim()+'\n\n'+end;
-  return 'sms:'+SMS+'?&body='+encodeURIComponent(t);
-}
-function smsBtn(box,text,cls){
-  if(!matchMedia('(pointer:coarse)').matches)return;
-  var a=document.createElement('a');a.className=cls||'btn';a.href='sms:'+SMS;
-  function name(){a.textContent=SMS_T[document.documentElement.lang]||SMS_T['zh-TW'];}
-  name();new MutationObserver(name).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-  ['pointerdown','click'].forEach(function(v){a.addEventListener(v,function(){a.href=smsUrl(text());});});
-  box.appendChild(a);
-}
-/* 簡訊和 WhatsApp 按鈕:按下去的那一刻才把文字帶進去 */
+/* WhatsApp 按鈕:按下去的那一刻才把文字帶進去 */
 function waBtn(box,text){
-  smsBtn(box,text);
   if(!WHATSAPP)return;
   var a=document.createElement('a');a.className='btn';a.textContent='WhatsApp';a.target='_blank';a.rel='noopener';a.href=waUrl('');
   ['pointerdown','click'].forEach(function(v){a.addEventListener(v,function(){a.href=waUrl(text());});});

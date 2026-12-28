@@ -64,7 +64,7 @@
     if(k==='land'&&!O.land)m.push(['','填上土地坪數，會換算成總價。']);
     h+=m.map(function(x){return msg(x[1],x[0])}).join('');
     h+=msg('裝潢、樓層、採光和屋況還沒算進去。要開多少、出多少，把結果傳給我，我幫你一起看。')
-      +'<div class="acts"><a class="btn" id="lnb" href="#">用 LINE 傳給何文正</a><span id="lnw" style="display:contents"></span><button type="button" class="btn ghost" data-copy="1">複製結果</button>'+(v.mid?'<a class="btn ghost" href="sell.html?price='+Math.round(v.mid/10)*10+'">算賣掉實拿多少</a>':'')+'<p class="lnmsg" id="lnm"></p></div>';
+      +'<div class="acts"><a class="btn" id="lnb" href="#">用 LINE 傳給何文正</a><span id="lnw"></span><button type="button" class="btn ghost" data-copy="1">複製結果</button>'+(v.mid?'<a class="btn ghost" href="sell.html?price='+Math.round(v.mid/10)*10+'">算賣掉實拿多少</a>':'')+'<p class="lnmsg" id="lnm"></p></div>';
     return h}
   function deal(x,i,g){var r=x.r,k=R.kind,on=SEL.has(x),dead=k==='flat'&&r[10]&2&&!x.est,a=String(r[17]||'').split('/').map(Number),m=[day(r[1])];
     if(RANK[x.rank]&&k!=='land')m.push(RANK[x.rank]);if(r[7]>=0)m.push('屋齡 '+r[7]+' 年');
@@ -96,7 +96,7 @@
   function bind(){var a=$('lnb'),t=R&&SEL&&LOOK.value(R,Array.from(SEL),O).unit?text:plea;if(a){lineBind(a,t,$('lnm'));waBtn($('lnw'),t)}}
   /* 算不出來或讀不到資料時,讓他把地址傳過來,不要停在這裡 */
   function plea(){return '想請你幫我看附近行情\n'+$('la').value.trim()+'\n類型：'+($('lt').value||'沒選')+(num('lp')?'\n坪數：'+f1(num('lp'))+' 坪':'')+(num('ll')?'\n土地：'+f1(num('ll'))+' 坪':'')+'\n網站上算不出來。'}
-  function askMe(){return msg('把地址傳給我，我幫你找附近的成交，再回你。')+'<div class="acts"><a class="btn" id="lnb" href="#">用 LINE 傳給何文正</a><span id="lnw" style="display:contents"></span><p class="lnmsg" id="lnm"></p></div>'}
+  function askMe(){return msg('把地址傳給我，我幫你找附近的成交，再回你。')+'<div class="acts"><a class="btn" id="lnb" href="#">用 LINE 傳給何文正</a><span id="lnw"></span><p class="lnmsg" id="lnm"></p></div>'}
 
   $('lf').addEventListener('submit',function(e){e.preventDefault();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();run()});
   $('la').addEventListener('input',function(){PICK=null});
