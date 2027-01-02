@@ -103,7 +103,7 @@ def main():
             # 數字漏掉或打錯:月份、萬億千百會換寫法,不比
             x = lambda q: re.findall(r'\d+(?:\.\d+)?', re.sub(r'(?<=\d),(?=\d{3})', '', q))
             have = set(x(t)) | set(x(t.replace('.', '').replace(',', '.')))
-            lack = [n for n in x(re.sub(r'\d+(?:\.\d+)? *(月|[萬億千百成])', '', s)) if n not in have and n.lstrip('0') not in have]
+            lack = [n for n in x(re.sub(r'\d+(?:\.\d+)? *(月|[萬億千百成])', '', re.sub(r'(?<=\d),(?=\d{3})', '', s))) if n not in have and n.lstrip('0') not in have]
             if lack: print(f'數字 {i} 缺 {lack}: {s[:60]} → {t[:90]}')
             if l in ('en', 'ko', 'vi', 'fil') and CJK.search(re.sub(r'何文正|[（(][^（）()]*[)）]', '', t)): print(f'還有中文 {i}: {t[:80]}')
         os.makedirs('/tmp/i18n-in', exist_ok=True); p = f'/tmp/i18n-in/{l}.json'
