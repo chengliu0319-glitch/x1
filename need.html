@@ -54,7 +54,7 @@
 section.hero{padding-bottom:1.75rem}section.hero+section{padding-top:1.75rem}
 .clear{border:0;background:none;font:inherit;font-size:15px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;min-height:44px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.pbar i{transition:none}}
-</style>
+.pv{white-space:pre-line;overflow-wrap:anywhere;margin:0 0 14px;padding:16px 18px;background:#fbf7f0;border:1px solid rgba(107,74,48,.18);border-radius:8px;font-size:17px;line-height:1.8}</style>
 <meta property="og:type" content="article"><meta property="og:site_name" content="何文正"><meta property="og:title" content="說說你的需求"><meta property="og:description" content="買房、賣房、過戶繼承、土地，聯絡何文正之前先點一點你的需求和遇到的問題。寫完用 LINE 傳，也可以直接打電話。"><meta property="og:url" content="https://chengliu0319-glitch.github.io/x1/need.html"><meta property="og:image" content="https://chengliu0319-glitch.github.io/x1/images/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="stylesheet" href="motion.css?v=20270102a"><script src="motion.js?v=20270102a"></script><script src="i18n.js?v=1"></script>
 </head>
@@ -158,13 +158,18 @@ var STEPS=[
 function steps(){return STEPS.filter(function(s){return !s.when||s.when();});}
 var U=new URLSearchParams(location.search),FROM='';try{FROM=sessionStorage.getItem('need:from')||'';}catch(e){}
 function shown(s){return s.q.filter(function(x){return !x.when||x.when();});}
-function val(x){var v=A[x.k];return Array.isArray(v)?v.join('、'):String(v||'').trim();}
-function build(){
-  var d=new Date(),o=['何文正，你好。這是我的需求'+(val({k:'name'})?'｜'+val({k:'name'}):''),d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()],skip=[];
+/* 外文:選項照客人的語言顯示,傳給我的那一份固定是中文 */
+var FL={en:['en-US','英文'],ja:['ja-JP','日文'],ko:['ko-KR','韓文'],vi:['vi-VN','越南文'],fil:['fil-PH','菲律賓文']};
+function fl(){var l=window.I18N?I18N.lang():'';return FL[l]?l:'';}
+function val(x,T){var v=A[x.k],f=T&&x.o?T:String;return Array.isArray(v)?v.map(f).join(T?(fl()==='ja'?'、':', '):'、'):v?f(String(v).trim()):'';}
+function build(T){
+  var d=new Date(),c=T&&fl()!=='ja'?': ':'：',o=['何文正，你好。這是我的需求'+(val({k:'name'})?'｜'+val({k:'name'}):''),d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()],skip=[];
+  if(fl())o.push('客人用'+FL[fl()][1]+'填的，請用'+FL[fl()][1]+'回覆');
   if(FROM)o.push('從這一頁來：'+FROM);
-  steps().forEach(function(s){var r=[];shown(s).forEach(function(x){var v=val(x);if(v)r.push(x.n+'：'+v);else skip.push(x.n);});if(r.length)o.push('','【'+s.h+'】',r.join('\n'));});
-  if(skip.length)o.push('','還沒填：'+skip.join('、'));
-  return o.join('\n');
+  if(T)o=[];
+  steps().forEach(function(s){var r=[];shown(s).forEach(function(x){var v=val(x,T);if(v)r.push((T?T(x.n):x.n)+c+v);else skip.push(x.n);});if(r.length)o.push('',T?T(s.h):'【'+s.h+'】',r.join('\n'));});
+  if(skip.length&&!T)o.push('','還沒填：'+skip.join('、'));
+  return o.join('\n').trim();
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify({a:A,s:step}));}catch(e){}}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e;}
@@ -207,7 +212,7 @@ function talk(){
       var base=f.value.trim()?f.value.trim()+' ':'',got=false,r=rec=new SR(),w;
       function quiet(ms){clearTimeout(w);w=setTimeout(function(){if(rec===r&&!got){done();try{r.abort();}catch(e){}keyboard('沒有收到聲音。');}},ms);}
       function done(){clearTimeout(w);if(rec===r)rec=null;b.textContent=f.value.trim()?'接著說':'按一下，開始說';b.classList.remove('on');}
-      r.lang='zh-TW';r.interimResults=true;r.continuous=false;r.onstart=function(){quiet(12000);};
+      r.lang=fl()?FL[fl()][0]:'zh-TW';r.interimResults=true;r.continuous=false;r.onstart=function(){quiet(12000);};
       r.onresult=function(e){if(rec!==r)return;got=true;var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;f.value=(base+t).slice(0,600);keep();};
       r.onerror=function(e){if(rec!==r)return;done();if(/not-allowed/.test(e.error))blocked(e.error);else if(e.error!=='aborted')keyboard('這次沒有聽到。');};
       r.onend=function(){if(rec!==r)return;done();if(got)st.textContent='聽到了。看一下有沒有聽錯，字可以直接改。還有要補的，再按一次接著說。';else keyboard('這次沒有聽到。');};
@@ -231,7 +236,8 @@ function draw(){
   var n=el('div','nav');
   if(!last){shown(s).forEach(function(x){box.appendChild(ask(x));});
     n.appendChild(btn(step===all.length-1?'看整理好的內容':'下一步','btn',function(){go(step+1);}));}
-  else{var m=el('textarea');m.id='msg';m.setAttribute('aria-label','要傳給何文正的內容');m.value=build();box.appendChild(m);
+  else{if(fl()&&build(I18N.t)){var pv=el('div','pv',build(I18N.t));pv.setAttribute('data-no-i18n','');box.appendChild(pv);box.appendChild(el('p','small','下面是同樣的內容，用中文寫，我收到就看得懂。你自己打的字會照原樣傳給我。'));}
+    var m=el('textarea');m.id='msg';m.setAttribute('aria-label','要傳給何文正的內容');m.value=build();box.appendChild(m);
     var a=el('a','btn','用 LINE 傳給何文正'),af=el('div','after');af.hidden=true;af.setAttribute('role','status');
     af.hidden=false;lineBind(a,function(){return m.value;},af);n.appendChild(a);
     smsBtn(n,function(){return m.value;});
@@ -260,6 +266,7 @@ document.getElementById('dWa').hidden=!WHATSAPP;
 document.getElementById('direct').addEventListener('click',function(e){var x=e.target.closest('a');if(!x||/^tel/.test(x.getAttribute('href'))||!Object.keys(A).length)return;if(x.id==='dWa')x.href=waUrl(build());else copyNow(build());});
 if(WHATSAPP)document.getElementById('dWa').href=waUrl('');
 draw();
+var was=fl();document.addEventListener('i18n',function(){if(fl()!==was&&!rec){was=fl();draw();}});
 })();</script>
 <script src="contact.js?v=12"></script><script src="search.js?v=20261228d" defer></script>
 </body>
