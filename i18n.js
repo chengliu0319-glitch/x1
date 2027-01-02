@@ -30,7 +30,8 @@
   }
   function tr(s){
     if(!dict)return s;
-    var k=s.replace(/\s+/g,' ').trim(),t=dict[k];if(t===undefined)return s;
+    var k=s.replace(/\s+/g,' ').trim(),t=dict[k];
+    if(t===undefined){var n=[],p=k.replace(/\d+(?:[,.]\d+)*/g,function(x){n.push(x);return '{'+(n.length-1)+'}';});if(n.length)t=dict[p];if(t===undefined)return s;t=t.replace(/\{(\d)\}/g,function(_,i){return n[i];});}
     return (/^\s/.test(s)?' ':'')+t+(/\s$/.test(s)?' ':'');
   }
   /* 英文這類語言:一句被粗體、連結切成幾段時,段落中間要補空格 */
@@ -65,6 +66,7 @@
     if(!own){if(!title0)title0=document.title;document.title=tr(title0);}
     walk(document.body);
     if(!mo&&window.MutationObserver)mo=new MutationObserver(function(ms){if(!dict)return;mo.disconnect();ms.forEach(function(m){if(m.type==='characterData')text(m.target);else m.addedNodes.forEach(walk);});watch();});
+    var on=document.querySelector('.chips [aria-current]');if(on&&cur!=='zh-Hant'){var bx=on.parentElement;bx.scrollLeft+=on.getBoundingClientRect().left-bx.getBoundingClientRect().left-(bx.clientWidth-on.offsetWidth)/2;}
     watch();
   }
   function watch(){if(mo)mo.observe(document.body,{childList:true,subtree:true,characterData:true});}

@@ -96,7 +96,7 @@ def main():
             if not line.strip(): continue
             n, t = line.rstrip('\n').split('|', 1); got[int(n)] = t.strip()
         lost = [i for i in range(1, len(L) + 1) if i not in got]
-        if lost: print('少了:', lost)
+        if lost and len(lost) < 60: print('少了:', lost)
         for i, t in got.items():
             if i > len(L): print('多的編號', i); continue
             s = L[i - 1]
@@ -132,7 +132,8 @@ def main():
                     if t: o[s] = t
                 # 一頁翻不到六成,先不放出來,免得中外文夾雜
                 S = [s for s, u in strings(f).items() if not u]
-                if l in HAND and S and sum(s in M[l] for s in S) < .6 * len(S): o = {}
+                EX = {x for v in json.load(open('i18n/extra.json', encoding='utf8')).values() for x in v}; S = [s for s in S if s not in EX]
+                if l in HAND and S and 'id="langSwitch"' not in open(f, encoding='utf8').read() and sum(s in M[l] for s in S) < .6 * len(S): o = {}
                 p = jpath(l, f)
                 if o:
                     os.makedirs(os.path.dirname(p), exist_ok=True); keep.add(p)
