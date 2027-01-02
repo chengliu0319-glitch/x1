@@ -106,7 +106,7 @@ function table(hs,nm){
 }
 /* 表格上面幾句白話 */
 function words(hs,nm){
-  var os=hs.map(calc),o=[],q=function(j){return T('「{0}」',nm(hs[j]));},best=function(label){return low(ROWS.filter(function(r){return r[0].indexOf(label)===0;})[0],hs,os);};
+  var os=hs.map(calc),o=[],q=function(j){var t=nm(hs[j]),l=window.I18N?I18N.lang():'zh';return l==='ko'?'‘'+t+'’':/^(en|vi|fil)$/.test(l)?'“'+t+'”':'「'+t+'」';},best=function(label){return low(ROWS.filter(function(r){return r[0].indexOf(label)===0;})[0],hs,os);};
   var a=best('開價'),b=best('加上整理'),c=best('室內一坪');
   if(a>=0&&b>=0&&hs.every(function(h){return h.p===''||h.r!=='';})){
     if(a!==b)o.push(['',T('開價最低的是{0}，加上整理的錢，變成{1}最省，差 {2}。',q(a),q(b),wan(os[a].all-os[b].all))]);

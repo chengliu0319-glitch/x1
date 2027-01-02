@@ -44,7 +44,7 @@
     else h=msg('在哪個縣市？','big-msg')+opts(Object.keys(I).map(function(c){return[c,c]}),'','city');
     out.innerHTML='<div class="result">'+h+'</div>'}
 
-  function basis(){var b=R.basis;if(!b)return'';var far=b.rank===5;return (far?T('整個{0}',R.addr.dist):T(b.label))+(zh()||I18N.lang()==='ja'?'、':', ')+T(b.months===12&&!O.months?'近一年':O.months===6?'近半年':b.months===24?'近兩年':b.months===36?'近三年':'近一年')}
+  function basis(){var b=R.basis;if(!b)return'';var far=b.rank===5;return (far?T('整個{0}',R.addr.dist):T(b.label))+(zh()||I18N.lang()==='ja'?'、':', ')+T(b.months===12&&!O.months?'近一年':O.months===6?'近半年':b.months===24?'近兩年':b.months===36?'近三年':'近一年').replace(/^[A-Z]/,function(c){return c.toLowerCase()})}
   function result(){
     var list=Array.from(SEL),v=LOOK.value(R,list,O),k=R.kind,h='',m=[];
     if(!v.unit)return msg(R.basis?'一筆都沒有選。在下面勾幾筆，就會重新算。':T('這附近的{0}成交太少，算不出來。換個類型，或把條件放寬再試。',E(nm(R.type))),'big-msg')+(R.basis?'':askMe());
