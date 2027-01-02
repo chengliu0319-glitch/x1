@@ -21,6 +21,14 @@
    /* 手機:直的小方塊,少蓋住一點字 */
    +'@media(max-width:699px){.cm-fab{right:0;flex-direction:column;justify-content:center;gap:5px;width:42px;padding:6px 3px 9px;border-radius:12px 0 0 12px;font-size:15px;line-height:1.1}.cm-fab span{writing-mode:vertical-rl;letter-spacing:.08em}.cm-fab.cm-slim{width:20px;padding:12px 0;border-radius:8px 0 0 8px;font-size:14px}.cm-slim img{display:none}.cm-fab img{width:34px;height:34px}.cm-pad .mini{right:calc(var(--cm-w,60px) + 16px);min-height:66px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}';
   css.textContent+='.cm-only{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 20px;background:#14233a;color:#fff;font-size:16px;line-height:1.6}.cm-only span{flex:1 1 14em}.cm-only button{min-height:44px;padding:0 16px;border:1px solid #fff;border-radius:6px;background:none;color:#fff;font:700 16px/1.2 "Noto Sans TC",sans-serif;cursor:pointer}';
+  /* 圓章:酒紅底、金色點線,外圈的字 5 秒轉一圈。手機滑動時縮成小圓頭像,停下來、底下沒有字才放大 */
+  css.textContent+='.cm-fab{right:clamp(22px,3vw,44px);bottom:calc(26px + env(safe-area-inset-bottom,0px));justify-content:center;gap:0;width:104px;height:104px;min-height:0;padding:0;border-radius:50%;background:#7a2626;box-shadow:0 8px 24px rgba(60,20,20,.28);font:600 18px/1.3 "Noto Serif TC",serif;letter-spacing:.06em;text-align:center}'
+   +'.cm-fab::before{content:"";position:absolute;inset:5px;border:2px dotted #c8a570;border-radius:50%}.cm-fab::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:50%;background:rgba(122,38,38,.16);transition:transform .5s}'
+   +'.cm-fab span{position:relative;max-width:78px;writing-mode:horizontal-tb;letter-spacing:.06em}.cm-fab img{display:none}.cm-ring{position:absolute;inset:-21px;width:calc(100% + 42px);height:calc(100% + 42px);overflow:visible;pointer-events:none;animation:cm-round 5s linear infinite}.cm-ring text{font:400 11.5px Cardo,"Noto Serif TC",serif;letter-spacing:.16em;fill:#b08d4f}'
+   +'@keyframes cm-round{to{transform:rotate(360deg)}}@media(hover:hover){.cm-fab:hover::after{transform:scale(1.3)}}html:not([lang^=zh]) .cm-fab{font-size:15px;letter-spacing:0}'
+   +'@media(max-width:699px){.cm-fab{right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:80px;height:80px;padding:0;border-radius:50%;font-size:17px;transition:width .4s,height .4s,right .4s,background-color .4s}html:not([lang^=zh]) .cm-fab{font-size:13px}.cm-fab span{max-width:64px;writing-mode:horizontal-tb;letter-spacing:.04em}'
+   +'.cm-fab.cm-slim{width:46px;height:46px;right:4px;padding:0;border-radius:50%}.cm-slim span,.cm-slim .cm-ring{display:none}.cm-slim::before{inset:0;z-index:1}.cm-fab.cm-slim img{display:block;width:42px;height:42px;border-radius:50%}}'
+   +'@media(prefers-reduced-motion:reduce){.cm-ring{animation:none}}';
   document.head.appendChild(css);
   function txt(){return W[document.documentElement.lang]||W['zh-TW'];}
   /* 他正在看哪一頁的哪一段,一起帶過去 */
@@ -67,10 +75,10 @@
   /* 每一頁都要有,不設例外;scripts/contact-check.mjs 會檢查有沒有頁面漏載入 */
   function fab(){
     var b=document.createElement('button'),i=document.createElement('img'),s=document.createElement('span');b.type='button';b.className='cm-fab';i.src=new URL('images/portrait-small.jpg',me).href;i.alt='';i.width=i.height=40;
-    b.appendChild(i);b.appendChild(s);b.onclick=function(){contactMe();};document.body.appendChild(b);document.body.classList.add('cm-pad');if(document.getElementById('backToTop'))document.body.classList.add('cm-home');
-    var W=0,H=0;function t(){s.textContent=txt()[0];b.classList.remove('cm-slim');W=b.offsetWidth;H=b.offsetHeight;document.body.style.setProperty('--cm-w',W+'px');soon();}
-    /* 手機:滑動時縮成窄條;停下來,底下沒有字或輸入格才放寬,所以不會蓋到內文 */
-    var tm=0,phone=matchMedia('(max-width:699px)');
+    b.appendChild(i);b.insertAdjacentHTML('beforeend','<svg class="cm-ring" viewBox="0 0 146 146" aria-hidden="true"><defs><path id="cmRing" d="M73 73m-61 0a61 61 0 1 1 122 0a61 61 0 1 1 -122 0"/></defs><text><textPath href="#cmRing">HO WEN-CHENG</textPath></text><text><textPath href="#cmRing" startOffset="50%">HOME &amp; LAND</textPath></text></svg>');b.appendChild(s);b.onclick=function(){contactMe();};document.body.appendChild(b);document.body.classList.add('cm-pad');if(document.getElementById('backToTop'))document.body.classList.add('cm-home');
+    var W=0,H=0,phone=matchMedia('(max-width:699px)');function t(){s.textContent=txt()[0];b.classList.remove('cm-slim');W=phone.matches?96:104;H=phone.matches?80:104;document.body.style.setProperty('--cm-w',W+'px');soon();}
+    /* 手機:滑動時縮成小圓頭像;停下來,底下沒有字或輸入格才放大,所以不會蓋到內文 */
+    var tm=0;
     function covers(){
       var x0=innerWidth-W,y1=b.getBoundingClientRect().bottom,y0=y1-H,seen=[],hit=function(q){return q.width&&q.right>x0+1&&q.left<innerWidth&&q.bottom>y0&&q.top<y1;};
       for(var y=y0+2;y<y1;y+=10)for(var x=x0+3;x<innerWidth;x+=9)document.elementsFromPoint(x,y).forEach(function(e){if(!b.contains(e)&&seen.indexOf(e)<0)seen.push(e);});
