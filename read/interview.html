@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=cwTeXKai&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../global/style.css?v=20261227c">
-<link rel="stylesheet" href="read.css?v=1">
+<link rel="stylesheet" href="read.css?v=3">
 <style>
 .qgrid{display:grid;gap:14px}
 .qcard{background:var(--glass);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:18px 20px}
@@ -64,7 +64,7 @@
 </main>
 <footer><p><a class="btn" href="../#contact">跟我聯絡</a></p><p class="copy">© 2026 何文正</p></footer>
 </div>
-<script src="../tools/line.js?v=4"></script><script src="../contact.js?v=11"></script><script src="../search.js?v=20261228d" defer></script>
+<script src="../tools/line.js?v=4"></script><script src="../contact.js?v=12"></script><script src="../search.js?v=20261228d" defer></script>
 <script>
 /* 有錄音的題目:把 data-audio 填成檔名(例如 audio/sell.m4a)就會出現播放鈕,空白的不顯示 */
 document.querySelectorAll('[data-audio]').forEach(function(d){if(!d.dataset.audio)return;var a=document.createElement('audio');a.controls=true;a.preload='none';a.src=d.dataset.audio;d.querySelector('.qin').prepend(a);});

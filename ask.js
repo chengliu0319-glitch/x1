@@ -228,6 +228,40 @@ function rank(q){
 }
 function topic(t){return t.faq?faq(t):Promise.resolve({q:t.q,lines:t.a,src:t.s,more:t.m,c:t.c});}
 
+/* ---------- 外文:題庫只有中文。聽關鍵字,帶到已經翻好的那幾頁;對不上就請客人直接傳給我 ---------- */
+var FL={en:'en-US',ja:'ja-JP',ko:'ko-KR',vi:'vi-VN',fil:'fil-PH'};
+function fl(){var l=window.I18N?I18N.lang():'';return FL[l]?l:'';}
+function T(x){return fl()?I18N.T.apply(null,arguments):x;}
+var FC={japan:'japan|tokyo|osaka|kyoto|日本|東京|大阪|京都|일본|도쿄|오사카|nhật|hapon',malaysia:'malaysia|kuala lumpur|penang|johor|マレーシア|말레이시아|mã lai',thailand:'thailand|thai|bangkok|phuket|タイ(?!ミング|プ)|태국|방콕|thái lan',vietnam:'vietnam|viet nam|hanoi|ho chi minh|ベトナム|베트남|việt nam|hà nội|hồ chí minh',philippines:'philippines|philippine|manila|cebu|フィリピン|필리핀|pilipinas|maynila',singapore:'singapore|シンガポール|싱가포르',australia:'australia|sydney|melbourne|brisbane|オーストラリア|호주|úc(?![a-z])',newzealand:'new zealand|auckland|ニュージーランド|뉴질랜드',canada:'canada|toronto|vancouver|カナダ|캐나다',uk:'britain|england|united kingdom|(?:^|\\W)uk(?!\\w)|london|イギリス|英国|영국|anh quốc|nước anh',usa:'america|united states|(?:^|\\W)usa?(?!\\w)|california|new york|アメリカ|米国|미국|nước mỹ|hoa kỳ',dubai:'dubai|ドバイ|두바이'};
+var FR=[
+ ['farm|農地|農家|농지|nông nghiệp|đất|sakahan|bukid|lupa|(?:^|\\W)land(?!\\w)|土地|토지|땅',[['便宜的農地，便宜在哪裡？','read/farmland.html'],['農地過戶、變建地，要花多少？','tax/land.html'],['這塊農地，能蓋農舍嗎？','tools/farmhouse.html']]],
+ ['inherit|passed away|death|died|相続|亡くな|상속|돌아가|thừa kế|qua đời|mất rồi|mana(?!\\w)|pumanaw|namatay',[['家人過世，要照什麼順序辦？','tax/inherit.html'],['以後繼承，要先準備多少錢？','tools/inherit.html'],['繼承登記，自己辦得來嗎？','tools/selfinherit.html']]],
+ ['child|children|(?:^|\\W)(?:kids?|son|daughter|gift)(?!\\w)|子ども|子供|贈与|息子|娘|자녀|아이|아들|딸|증여|cho con|tặng|con cái|anak|ibigay|regalo',[['爸媽的房子，要現在過戶嗎？','read/house-to-kids.html'],['換成我家，哪一種比較划算？','tools/transfer.html'],['每年給一點，幾年給得完？','tools/gift.html']]],
+ ['renovat|repair|remodel|リフォーム|修理|인테리어|수리|sửa nhà|sửa chữa|pagpapaayos|ayusin',[['裝修報價單，要先看哪裡？','renovation.html']]],
+ ['sell|sale|sold|売|매도|팔|매각|(?:^|[^a-zà-ỹ])bán|benta',[['我的房子賣掉，拿得回多少？','tools/sell.html'],['賣 1,600 萬，為什麼只拿回 775 萬？','read/sell-net.html'],['我家附近，最近實際賣多少？','tools/value.html']]],
+ ['abroad|overseas|海外|国外|해외|nước ngoài|ibang bansa',[['12 國裡，哪幾國買得到？','global/compare.html'],['買之前，最常卡在哪裡？','global/guide.html'],['別人都問了什麼？','global/faq.html']]],
+ ['tax|税|세금|thuế|buwis',[['買了以後，每年要繳多少稅？','tools/hold.html'],['地價稅，你家適用便宜的那一種嗎？','tools/landtax.html'],['我的房子賣掉，拿得回多少？','tools/sell.html']]],
+ ['buy|purchase|mortgage|loan|down payment|買|購入|ローン|매수|사고|살 |구입|대출|(?:^|[^a-zà-ỹ])mua|vay|bibili|bumili|bilhin|utang',[['手上的錢，買這間夠不夠？','tools/buy.html'],['這一區的房子，實際賣多少？','tools/value.html'],['我怎麼看一間房子','read/how-i-look.html']]]
+];
+/* 外國護照在台灣買房,問的人多,答案直接寫出來 */
+var FX='foreign|passport|nationality|外国人|パスポート|国籍|외국인|여권|국적|người nước ngoài|hộ chiếu|quốc tịch|dayuhan|pasaporte';
+function guide(raw,zh){
+  var q=raw.toLowerCase().normalize('NFC'),tw=/taiwan|台湾|대만|đài loan/.test(q),A={lines:[],src:[],more:[]};
+  function hit(p){return new RegExp(p).test(q);}
+  var cs=zh?Object.keys(C).filter(function(k){return has(N(zh),C[k][1]);}):Object.keys(FC).filter(function(k){return hit(FC[k]);});
+  if(hit(FX)&&!/abroad|overseas|海外|해외/.test(q)||tw&&cs.length){
+    if(!cs.length||tw){var t=ASK_TOPICS.filter(function(x){return x.id==='foreign';})[0];A.q=t.q;A.lines=t.a;A.src=[['內政部名單（PDF）',t.s[0][1]]];return A;}
+  }
+  if(cs.length){
+    A.q='這幾頁有你要的答案';A.lines=['付訂金之前，把物件資料傳給我，我陪你對過一遍再付。'];
+    cs.slice(0,3).forEach(function(k){A.src.push([C[k][0],'global/'+k+'.html'],['搬去'+C[k][0],'global/move/'+k+'.html']);});A.src.push(['稅法總覽','global/tax.html']);return A;
+  }
+  var z={'當初 900 萬買，住了 8 年，想賣 1500 萬':4,'想買 1200 萬的房子，手上有 300 萬':7,'房子要現在過戶給小孩嗎':2,'爸爸過世，房子要怎麼辦':1}[zh],r=z!=null?[FR[z]]:FR.filter(function(x){return hit(x[0]);}).slice(0,2);
+  if(!r.length)return {q:'這一題直接問我比較快',miss:1,lines:['這裡聽不懂的，我看得懂。把問題傳給我，用你的語言寫就好。'],src:[],more:[]};
+  A.q='這幾頁有你要的答案';A.lines=['先看這幾頁。打開試算，可以填你自己的數字。'];
+  r.forEach(function(x){A.src=A.src.concat(x[1]);});A.src=A.src.filter(function(x,i,l){return l.map(function(y){return y[1];}).indexOf(x[1])===i;}).slice(0,4);return A;
+}
+
 /* ---------- 決定怎麼回 ---------- */
 var NOANS='離婚|預售|凶宅|漏水|都更|危老|法拍|違約|糾紛|官司|被告|提告|租客|房客|鄰居|斡旋金|訂金|退訂|查封|信託|借名|人頭|公司名義|租約|轉讓|換約|壁癌';
 /* 沒有現成答案的題目,只有這裡列的才附相關段落 */
@@ -293,7 +327,7 @@ function draw(raw,A){
   if(window.speechSynthesis&&window.SpeechSynthesisUtterance){
     var b=el('button','read','唸給我聽');b.type='button';b.onclick=function(){
       if(b.dataset.on){hush();return;}
-      hush();var u=new SpeechSynthesisUtterance([A.q].concat((A.calc||[]).map(function(r){return r[0]+'，'+r[1];}),A.lines).join('。'));u.lang='zh-TW';u.rate=.95;
+      hush();var u=new SpeechSynthesisUtterance([T(A.q)].concat((A.calc||[]).map(function(r){return r[0]+'，'+r[1];}),A.lines.map(function(x){return T(x);})).join(fl()?'. ':'。'));u.lang=FL[fl()]||'zh-TW';u.rate=.95;
       u.onend=u.onerror=function(){b.textContent='唸給我聽';delete b.dataset.on;};b.textContent='停止';b.dataset.on=1;speechSynthesis.speak(u);};
     a.appendChild(b);}
   d.appendChild(a);
@@ -302,16 +336,16 @@ function draw(raw,A){
   if(more.length){hand.appendChild(el('p','mh',A.near&&A.near.length?'你是不是也想問':'接著可以問'));var g=el('div','opts');more.forEach(function(x){var b=el('button','',x);b.type='button';b.onclick=function(){run(x);};g.appendChild(b);});hand.appendChild(g);}
   var c=el('div','reach');c.appendChild(el('p','',A.c||'每一家的狀況不同，這裡只能說個大概。直接跟我說你的狀況，我陪你看。'));
   var n=el('div','nav'),l=el('a','btn','用 LINE 傳給何文正'),tel=el('a','btn ghost','打 0970-850-319'),af=el('div','after');tel.href='tel:+886970850319';af.hidden=true;af.setAttribute('role','status');
-  var msg=function(){return '何文正，你好。我在你的網站上問了：\n'+asked.slice(-5).map(function(x){return '・'+x;}).join('\n')+(A.miss?'\n網站上沒有答案，想請你幫我看。':'\n\n網站回我的是「'+A.q+'」'+(A.calc&&A.heard?'\n'+A.calc.map(function(r){return r[0]+'：'+r[1];}).join('\n'):'')+'\n想請你幫我看我的狀況。');};
+  var msg=function(){if(fl())return T('何文正，你好。我在你的網站上問了：')+'\n'+asked.slice(-5).map(function(x){return '・'+x;}).join('\n')+'\n（從網站「直接問」傳來）';return '何文正，你好。我在你的網站上問了：\n'+asked.slice(-5).map(function(x){return '・'+x;}).join('\n')+(A.miss?'\n網站上沒有答案，想請你幫我看。':'\n\n網站回我的是「'+A.q+'」'+(A.calc&&A.heard?'\n'+A.calc.map(function(r){return r[0]+'：'+r[1];}).join('\n'):'')+'\n想請你幫我看我的狀況。');};
   lineBind(l,msg,af);
   var wa=el('a','btn ghost','用 WhatsApp 傳');wa.target='_blank';wa.rel='noopener';wa.href=waUrl(msg());
   n.appendChild(l);smsBtn(n,msg,'btn ghost');if(WHATSAPP)n.appendChild(wa);n.appendChild(tel);c.appendChild(n);c.appendChild(af);hand.appendChild(c);d.appendChild(hand);
   log.appendChild(d);h.focus({preventScroll:true});d.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 }
-function run(raw){
+function run(raw,zh){
   raw=raw.trim().slice(0,300);if(!raw){box.focus();return;}
   hush();var my=++turn;st.textContent='找答案中…';asked=asked.filter(function(x){return x!==raw;}).concat(raw);
-  Promise.resolve().then(function(){return answer(raw);}).then(function(A){return A||miss(raw);}).catch(function(){return {q:'現在讀不到資料',miss:1,lines:['可能是網路不穩，等一下再問一次。急的話直接找我。'],more:[]};}).then(function(A){
+  Promise.resolve().then(function(){if(fl())return guide(raw,zh);return answer(zh||raw).then(function(A){return A||miss(zh||raw);});}).catch(function(){return {q:'現在讀不到資料',miss:1,lines:['可能是網路不穩，等一下再問一次。急的話直接找我。'],more:[]};}).then(function(A){
     if(my!==turn)return;st.textContent='';box.value='';grow();$('start').hidden=true;$('again').hidden=false;draw(raw,A);
   });
 }
@@ -320,7 +354,9 @@ $('form').addEventListener('submit',function(e){e.preventDefault();run(box.value
 function grow(){box.style.height='auto';box.style.height=Math.min(box.scrollHeight+2,180)+'px';}
 box.addEventListener('input',grow);
 box.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();run(box.value);}});
-document.querySelectorAll('#start button').forEach(function(b){b.onclick=function(){run(b.textContent);};});
+document.querySelectorAll('#start button').forEach(function(b){var z=b.textContent;b.onclick=function(){run(b.textContent,z);};});
+/* 換語言:前一種語言的回答收掉,重新問 */
+var was='';document.addEventListener('i18n',function(){var l=fl();if(l!==was&&log.firstChild)$('again').click();was=l;});
 $('again').onclick=function(){hush();turn++;log.textContent='';asked=[];ctx={};$('start').hidden=false;$('again').hidden=true;st.textContent='';box.value='';window.scrollTo(0,0);};
 
 /* ---------- 用說的(和需求頁同一套處理方式) ---------- */
@@ -334,7 +370,7 @@ if(!SR||inApp){
   hush();var got='',r=rec=new SR(),w;
   function done(){clearTimeout(w);if(rec===r)rec=null;$('mt').textContent='按一下，開始說';mic.classList.remove('on');}
   function quiet(ms){clearTimeout(w);w=setTimeout(function(){if(rec===r&&!got){done();try{r.abort();}catch(e){}keyboard('沒有收到聲音。');}},ms);}
-  r.lang='zh-TW';r.interimResults=true;r.continuous=false;r.onstart=function(){quiet(12000);};
+  r.lang=FL[fl()]||'zh-TW';r.interimResults=true;r.continuous=false;r.onstart=function(){quiet(12000);};
   r.onresult=function(e){if(rec!==r)return;got='';for(var i=0;i<e.results.length;i++)got+=e.results[i][0].transcript;box.value=got.slice(0,300);grow();};
   r.onerror=function(e){if(rec!==r)return;done();
     if(e.error==='service-not-allowed'&&ios)st.textContent='iPhone 的「聽寫」可能沒開。到「設定」→「一般」→「鍵盤」，打開「啟用聽寫」，回來再按一次。';

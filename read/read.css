@@ -1,5 +1,4 @@
 /* 長文頁和每頁最下面的「有空再慢慢看」。色碼寫死,因為首頁沒有載入 global/style.css */
-html:not([lang^="zh"]) .mr{display:none}
 .mr{width:100%;box-sizing:border-box;max-width:760px;margin:0 auto;padding:36px 20px 40px;text-align:left}
 .mr-k{margin:0 0 6px;font-size:15px;color:#6d5d4d}
 .mr-a{display:block;padding:14px 0;text-decoration:none;color:#2a221c}

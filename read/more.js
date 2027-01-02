@@ -1,7 +1,7 @@
 /* 每一頁最下面的「有空再慢慢看」(2026-12-27)
    由 contact.js 載入。依頁面主題挑一篇長文，看過的下次換一篇;看過哪些只記在客人自己的瀏覽器。
    新增文章:1. 複製 read/ 裡一篇改內容 2. 在 LIST 最上面加一筆 3. read/index.html 加一條 4. sitemap.xml 加網址。
-   topic:fam 過戶、贈與、繼承;tw 台灣買賣;global 國外買房;land 土地農地。文章只有中文,其他語言不顯示(read.css)。 */
+   topic:fam 過戶、贈與、繼承;tw 台灣買賣;global 國外買房;land 土地農地。文章和標題的譯文在 i18n/ */
 (function(){
 var LIST=[
   {"slug": "how-i-look", "topic": "tw", "title": "我怎麼看一間房子", "hook": "為什麼買、扛不扛得起、隱憂在哪、整理要花多少。出價之前先想這五題。", "min": 2},
@@ -27,7 +27,7 @@ if(!a)return;
 if(document.querySelector('.path-read'))return; /* 首頁已經有「慢慢看」那一格 */
 var foot=document.querySelector('footer');if(!foot)return;
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n;}
-var css=el('link');css.rel='stylesheet';css.href=new URL('read.css?v=2',me).href;document.head.appendChild(css);
+var css=el('link');css.rel='stylesheet';css.href=new URL('read.css?v=3',me).href;document.head.appendChild(css);
 /* 客人是照「慢慢看」的路線看過來的(read/route.js),就接那條路線的下一步 */
 var rt=null,done={};try{rt=JSON.parse(localStorage.getItem('rt')||'null');done=JSON.parse(localStorage.getItem('rt-done')||'{}');}catch(e){}
 var at=-1;
