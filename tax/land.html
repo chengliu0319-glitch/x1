@@ -46,13 +46,16 @@ main p a,main li a{text-underline-offset:3px}
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  function money(n){n=Math.round(n);var w=Math.floor(n/1e4),r=n%1e4;return w?w.toLocaleString('en-US')+' 萬'+(r?' '+r.toLocaleString('en-US')+' ':'')+'元':r.toLocaleString('en-US')+' 元'}
+  function T(s){return window.I18N?I18N.t(s):s}
+  function L(){return window.I18N?I18N.lang():'zh-Hant'}
+  function money(n){n=Math.round(n);var l=L(),f=n.toLocaleString('en-US'),w=Math.floor(n/1e4),r=n%1e4;if(l==='en'||l==='fil')return 'NT$'+f;if(l==='vi')return n.toLocaleString('de-DE')+' Đài tệ';if(l==='ko')return f+'대만달러';return w?w.toLocaleString('en-US')+(l==='ja'||l==='zh-Hans'?' 万':' 萬')+(r?' '+r.toLocaleString('en-US')+' ':'')+'元':f+' 元'}
   function calc(){
     var ar=Math.max(0,+$('ar').value||0)*+$('un').value,pv=Math.max(0,+$('pv').value||0),v=ar*pv,k=$('rt').value,hill=k==='b',fa=Math.min(ar,Math.max(0,+$('fa').value||0)*+$('un').value),fee=hill?(fa*11+(ar-fa)*6)/100*pv:v*k/100;
     $('faW').style.display=hill?'':'none';
-    $('out').innerHTML='<h3>回饋金大約</h3><div class="big">'+money(fee)+'</div><p class="msg">變更土地的公告現值合計 '+money(v)+'。\n'+(hill?'建築面積 '+money(fa*pv*.11)+'，其他面積 '+money((ar-fa)*pv*.06)+'。':/^(50|40|20|3)$/.test(k)?'特定農業區、已重劃的農地，縣市政府可以再調高。':'')+'審查、測量、規劃的費用另計。</p>';
+    var cjk=/^(zh|yue|ja)/.test(L()),dot=cjk?'。':'. ',sp=cjk?'':' ';
+    $('out').innerHTML='<h3>'+T('回饋金大約')+'</h3><div class="big">'+money(fee)+'</div><p class="msg">'+T('變更土地的公告現值合計')+' '+money(v)+dot.trim()+'\n'+(hill?T('建築面積')+' '+money(fa*pv*.11)+T('，其他面積')+' '+money((ar-fa)*pv*.06)+dot:/^(50|40|20|3)$/.test(k)?T('特定農業區、已重劃的農地，縣市政府可以再調高。')+sp:'')+T('審查、測量、規劃的費用另計。')+'</p>';
   }
-  ['ar','un','pv','rt','fa'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+  ['ar','un','pv','rt','fa'].forEach(function(i){$(i).addEventListener('input',calc)});document.addEventListener('i18n',calc);calc();
 })();
 </script>
 <script src="../tools/line.js?v=4"></script><script src="../contact.js?v=11"></script><script src="../search.js?v=20261228d" defer></script>
