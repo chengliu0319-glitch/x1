@@ -27,8 +27,6 @@ for (const [k, [dir, code, name]] of Object.entries(LANG)) {
     .replace(`property="og:url" content="${BASE}"`, `property="og:url" content="${BASE}${dir}/"`)
     // 「直接問」只有中文,其他語言改成直接聯絡
     .replace('class="path path-ask" href="ask.html"', m => READS_ZH.includes(k) ? m : 'class="path path-ask" href="#contact"')
-    // 「慢慢看」的路線只有中文,其他語言改成往下看首頁的整理
-    .replace('class="path path-read" href="read/"', m => READS_ZH.includes(k) ? m : 'class="path path-read" href="#browse"')
     // 需求表只有中文,越南文、菲律賓文直接打開聯絡的小視窗
     .replace(/href="need\.html[^"]*"/g, m => k === 'vi' || k === 'fil' ? 'href="#contact"' : m)
     .replace(/((?:href|src)=")(?!https?:|#|mailto:|tel:|data:)(?:\.\/)?/g, '$1../');
