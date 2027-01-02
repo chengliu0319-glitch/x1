@@ -28,10 +28,18 @@
     if(!cache[l])cache[l]=fetch(BASE+'i18n/'+l+'/'+path+'.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{};}).catch(function(){delete cache[l];return {};});
     return cache[l];
   }
+  /* 譯文裡的 {0} 放數字;{0w} 是把「萬」換算成完整金額,越南文換成它的小數點寫法 */
+  function put(t,n){
+    return t.replace(/\{(\d)(w?)\}/g,function(m,i,w){
+      var v=n[i];if(v===undefined||v===null)return m;v=String(v);
+      if(w)v=Math.round(parseFloat(v.replace(/,/g,''))*1e4).toLocaleString('en-US');
+      return cur==='vi'&&/^[\d.,]+$/.test(v)?v.replace(/[.,]/g,function(c){return c===','?'.':',';}):v;
+    });
+  }
   function tr(s){
     if(!dict)return s;
     var k=s.replace(/\s+/g,' ').trim(),t=dict[k];
-    if(t===undefined){var n=[],p=k.replace(/\d+(?:[,.]\d+)*/g,function(x){n.push(x);return '{'+(n.length-1)+'}';});if(n.length)t=dict[p];if(t===undefined)return s;t=t.replace(/\{(\d)\}/g,function(_,i){return n[i];});}
+    if(t===undefined){var n=[],p=k.replace(/\d+(?:[,.]\d+)*/g,function(x){n.push(x);return '{'+(n.length-1)+'}';});if(n.length)t=dict[p];if(t===undefined)return s;t=put(t,n);}
     return (/^\s/.test(s)?' ':'')+t+(/\s$/.test(s)?' ':'');
   }
   /* 英文這類語言:一句被粗體、連結切成幾段時,段落中間要補空格 */
@@ -93,7 +101,7 @@
     });
   }
   /* 給其他程式用:目前語言的譯文,沒有就回中文 */
-  window.I18N={t:function(s){return tr(s);},lang:function(){return cur;},set:function(l){return set(l,true);}};
+  window.I18N={t:function(s){return tr(s);},T:function(s){return put(tr(s),[].slice.call(arguments,1));},lang:function(){return cur;},set:function(l){return set(l,true);}};
 
   function menu(){
     var top=document.querySelector('header.top');if(!top)return;

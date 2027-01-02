@@ -19,6 +19,9 @@ var EG=[
  {n:'公園旁那間',p:1380,c:150,i:21,a:32,y:14,f:'8 樓，共 15 樓',r:30,k:2300,m:38,g:'客廳看得到樹',b:'管理費之後會不會漲',q:[1,1,1,1,1,2,1,1]},
  {n:'三樓沒電梯',p:1180,c:0,i:26,a:29,y:38,f:'3 樓，共 5 樓',r:260,k:0,m:36,g:'房間大，走路就到市場',b:'浴室外牆有水痕',q:[3,1,1,2,1,1,2,0]},
  {n:'捷運站旁新大樓',p:1880,c:230,i:20,a:33,y:3,f:'11 樓，共 24 樓',r:20,k:3300,m:50,g:'出門就是捷運',b:'房間小',q:[1,1,2,0,1,1,1,1]}];
+/* 換語言:句型在 i18n/extra.json */
+function T(s){return window.I18N?I18N.T.apply(null,arguments):s.replace(/\{(\d)\}/g,function(a){return function(_,i){return a[+i+1];};}(arguments));}
+function TH(s){return s.replace(/([^<>]+)(?=<|$)/g,function(x){return T(x);});}
 var $=function(i){return document.getElementById(i);};
 function num(x){var n=parseFloat(x);return isFinite(n)&&n>=0?Math.min(n,1e7):'';}
 function blank(){return clean({});}
@@ -37,7 +40,7 @@ function load(o){
 }
 function used(h){return NUM.some(function(k){return h[k]!=='';})||Object.keys(TXT).some(function(k){return h[k].trim();})||h.q.some(Boolean);}
 function filled(s){return s.h.filter(used);}
-function name(h){return h.n.trim()||'第 '+(S.h.indexOf(h)+1)+' 間';}
+function name(h){return h.n.trim()||T('第 {0} 間',S.h.indexOf(h)+1);}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function nf(n,d){return Number(n).toLocaleString('en-US',{maximumFractionDigits:d||0});}
 function store(){try{localStorage.setItem(KEY,JSON.stringify(S));return true;}catch(e){return false;}}
@@ -65,21 +68,21 @@ function calc(h){
   return o;
 }
 /* 每一列:[名稱, 顯示什麼, 拿來比低的數字] */
-function wan(n){return nf(n,1)+' 萬';}
+function wan(n){return T('{0} 萬',nf(n,1));}
 var ROWS=[
  ['價格'],
- ['開價',function(h){return h.p===''?'':wan(h.p)+(h.c?'<small>含車位 '+wan(h.c)+'</small>':'');},function(h){return h.p;}],
+ ['開價',function(h){return h.p===''?'':wan(h.p)+(h.c?'<small>'+T('含車位 {0}',wan(h.c))+'</small>':'');},function(h){return h.p;}],
  ['室內一坪<small>扣掉車位</small>',function(h,o){return o.in===null?'':wan(o.in);},function(h,o){return o.in;}],
  ['權狀一坪<small>扣掉車位</small>',function(h,o){return o.un===null?'':wan(o.un);}],
- ['跟附近成交比',function(h,o){if(o.gap===null)return '';var g=Math.round(o.gap);return (g?(g>0?'高 ':'低 ')+Math.abs(g)+'%':'差不多')+'<small>附近一坪 '+wan(h.m)+'</small>';}],
+ ['跟附近成交比',function(h,o){if(o.gap===null)return '';var g=Math.round(o.gap);return (g?T(g>0?'高 {0}%':'低 {0}%',Math.abs(g)):T('差不多'))+'<small>'+T('附近一坪 {0}',wan(h.m))+'</small>';}],
  ['要付多少'],
- ['加上整理的錢',function(h,o){return o.all===null?'':wan(o.all)+(h.r?'<small>整理 '+wan(h.r)+'</small>':'<small>'+(h.r===''?'整理費還沒填':'不用整理')+'</small>');},function(h,o){return h.r===''?null:o.all;}],
- ['每月要付',function(h,o){return o.mon===null?'':nf(o.mon)+' 元<small>房貸 '+nf(o.pay)+(h.k?'，管理費 '+nf(h.k):h.k===''?'，管理費還沒填':'')+'</small>';},function(h,o){return h.k===''?null:o.mon;}],
+ ['加上整理的錢',function(h,o){return o.all===null?'':wan(o.all)+(h.r?'<small>'+T('整理 {0}',wan(h.r))+'</small>':'<small>'+T(h.r===''?'整理費還沒填':'不用整理')+'</small>');},function(h,o){return h.r===''?null:o.all;}],
+ ['每月要付',function(h,o){return o.mon===null?'':T('{0} 元',nf(o.mon))+'<small>'+T('房貸 {0}',nf(o.pay))+(h.k?T('，管理費 {0}',nf(h.k)):h.k===''?T('，管理費還沒填'):'')+'</small>';},function(h,o){return h.k===''?null:o.mon;}],
  ['房子'],
- ['室內',function(h,o){return h.i===''?'':nf(h.i,2)+' 坪'+(o.pub===null?'':'<small>公設約 '+nf(o.pub)+'%</small>');}],
- ['屋齡、樓層',function(h){return [h.y===''?'':nf(h.y,1)+' 年',h.f?esc(h.f):''].filter(Boolean).join('<br>');}],
+ ['室內',function(h,o){return h.i===''?'':T('{0} 坪',nf(h.i,2))+(o.pub===null?'':'<small>'+T('公設約 {0}%',nf(o.pub))+'</small>');}],
+ ['屋齡、樓層',function(h){return [h.y===''?'':T('{0} 年',nf(h.y,1)),h.f?esc(h.f):''].filter(Boolean).join('<br>');}],
  ['現場看到的']
-].concat(LOOK.map(function(l,j){return [l[1],function(h){return '<span class="s'+h.q[j]+'">'+MARK[h.q[j]]+'</span>';}];}),[
+].concat(LOOK.map(function(l,j){return [l[1],function(h){return '<span class="s'+h.q[j]+'">'+T(MARK[h.q[j]])+'</span>';}];}),[
  ['自己的感覺'],
  ['最喜歡',function(h){return esc(h.g.trim());}],
  ['最放心不下',function(h){return esc(h.b.trim());}]
@@ -103,14 +106,14 @@ function table(hs,nm){
 }
 /* 表格上面幾句白話 */
 function words(hs,nm){
-  var os=hs.map(calc),o=[],q=function(j){return '「'+nm(hs[j])+'」';},best=function(label){return low(ROWS.filter(function(r){return r[0].indexOf(label)===0;})[0],hs,os);};
+  var os=hs.map(calc),o=[],q=function(j){return T('「{0}」',nm(hs[j]));},best=function(label){return low(ROWS.filter(function(r){return r[0].indexOf(label)===0;})[0],hs,os);};
   var a=best('開價'),b=best('加上整理'),c=best('室內一坪');
   if(a>=0&&b>=0&&hs.every(function(h){return h.p===''||h.r!=='';})){
-    if(a!==b)o.push(['','開價最低的是'+q(a)+'，加上整理的錢，變成'+q(b)+'最省，差 '+wan(os[a].all-os[b].all)+'。']);
-    else o.push(['','加上整理的錢，還是'+q(a)+'最省，總共 '+wan(os[a].all)+'。']);
+    if(a!==b)o.push(['',T('開價最低的是{0}，加上整理的錢，變成{1}最省，差 {2}。',q(a),q(b),wan(os[a].all-os[b].all))]);
+    else o.push(['',T('加上整理的錢，還是{0}最省，總共 {1}。',q(a),wan(os[a].all))]);
   }
-  if(c>=0){var x=-1;os.forEach(function(k,j){if(k.in!==null&&(x<0||k.in>os[x].in))x=j;});o.push(['','只算室內，'+q(c)+'一坪 '+wan(os[c].in)+'，'+q(x)+'一坪 '+wan(os[x].in)+'。']);}
-  hs.forEach(function(h,j){var n=LOOK.filter(function(_,k){return h.q[k]===3;}).map(function(l){return l[1];});if(n.length)o.push(['no',q(j)+'你標了不行：'+n.join('；')+'。先想清楚能不能接受，再談價錢。']);});
+  if(c>=0){var x=-1;os.forEach(function(k,j){if(k.in!==null&&(x<0||k.in>os[x].in))x=j;});o.push(['',T('只算室內，{0}一坪 {1}，{2}一坪 {3}。',q(c),wan(os[c].in),q(x),wan(os[x].in))]);}
+  hs.forEach(function(h,j){var n=LOOK.filter(function(_,k){return h.q[k]===3;}).map(function(l){return l[1];});if(n.length)o.push(['no',T('{0}你標了不行：{1}。先想清楚能不能接受，再談價錢。',q(j),n.map(function(x){return T(x);}).join('；'))]);});
   return o;
 }
 function asks(h){return LOOK.filter(function(_,k){return h.q[k]===2||h.q[k]===0;}).map(function(l){return l[3];});}
@@ -118,13 +121,13 @@ function asks(h){return LOOK.filter(function(_,k){return h.q[k]===2||h.q[k]===0;
 /* 傳出去的文字 */
 function text(){
   var hs=filled(S),plain=function(t){return t.replace(/<small>/g,'（').replace(/<\/small>/g,'）').replace(/<br>/g,'，').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&amp;/g,'&');};
-  var o=['房子比較表'];words(hs,name).forEach(function(w){o.push('・'+w[1]);});
+  var o=[T('房子比較表')];words(hs,name).forEach(function(w){o.push('・'+w[1]);});
   hs.forEach(function(h){
     var c=calc(h);o.push('','【'+name(h)+'】');
-    ROWS.forEach(function(r){if(r.length===1)return;var j=LOOK.map(function(l){return l[1];}).indexOf(r[0]);if(j>=0)return;var t=r[1](h,c);if(t)o.push(plain(r[0])+'：'+plain(t));});
-    [3,2,1].forEach(function(v){var n=LOOK.filter(function(_,k){return h.q[k]===v;}).map(function(l){return l[1];});if(n.length)o.push(MARK[v]+'：'+n.join('；'));});
+    ROWS.forEach(function(r){if(r.length===1)return;var j=LOOK.map(function(l){return l[1];}).indexOf(r[0]);if(j>=0)return;var t=r[1](h,c);if(t)o.push(plain(TH(r[0]))+'：'+plain(t));});
+    [3,2,1].forEach(function(v){var n=LOOK.filter(function(_,k){return h.q[k]===v;}).map(function(l){return l[1];});if(n.length)o.push(T(MARK[v])+'：'+n.map(function(x){return T(x);}).join('；'));});
   });
-  return o.concat('','打開看整張表：',link()).join('\n');
+  return o.concat('',T('打開看整張表：'),link()).join('\n');
 }
 
 /* 畫面 */
@@ -139,16 +142,16 @@ function fill(){
 }
 function draw(){
   tabs();
-  var hs=filled(S),eg=!hs.length,nm=eg?function(h){return h.n;}:name,show=eg?EG.map(clean):hs,w=words(show,nm);
+  var hs=filled(S),eg=!hs.length,nm=eg?function(h){return T(h.n);}:name,show=eg?EG.map(clean):hs,w=words(show,nm);
   $('out').innerHTML=(eg?'<p class="eg">這是範例，不是真的房子。你在上面填了第一間，這裡就換成你的。</p>':hs.length===1?'<p class="eg">現在只有一間，再加一間就能比。</p>':'')
    +(w.length?'<ul class="say">'+w.map(function(x){return '<li class="'+x[0]+'">'+esc(x[1])+'</li>';}).join('')+'</ul>':'')+table(show,nm);
   var bad=hs.filter(function(h){return h.i>0&&h.a>0&&h.i>h.a;}).map(name),car=hs.filter(function(h){return h.p!==''&&h.c>=h.p&&h.c>0;}).map(name);
-  if(bad.length||car.length)$('out').insertAdjacentHTML('afterbegin','<p class="chk">'+esc((bad.length?bad.join('、')+'的室內比權狀還大，坪數再看一下。':'')+(car.length?car.join('、')+'的車位比開價還高，再看一下。':''))+'</p>');
+  if(bad.length||car.length)$('out').insertAdjacentHTML('afterbegin','<p class="chk">'+esc((bad.length?T('{0}的室內比權狀還大，坪數再看一下。',bad.join('、')):'')+(car.length?T('{0}的車位比開價還高，再看一下。',car.join('、')):''))+'</p>');
   $('askbox').hidden=eg;
-  $('ls').textContent='房貸用 '+nf(S.l[0],1)+'%、利率 '+nf(S.l[1],3)+'%、'+nf(S.l[2],1)+' 年算，可以自己改';
+  $('ls').textContent=T('房貸用 {0}%、利率 {1}%、{2} 年算，可以自己改',nf(S.l[0],1),nf(S.l[1],3),nf(S.l[2],1));
   var was={};document.querySelectorAll('#asks details').forEach(function(d,j){was[j]=d.open;});
-  $('asks').innerHTML=hs.map(function(h,j){var a=asks(h);return '<details class="lawmore"'+((j in was?was[j]:j===0)?' open':'')+'><summary>'+esc(name(h))+'，'+(a.length?'還有 '+a.length+' 件':'都確認過了')+'</summary><div class="in">'+(a.length?'<ul class="ask">'+a.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>':'<p>現場的八件事你都有答案了。</p>')+'</div></details>';}).join('');
-  $('mini').innerHTML='<span>看比較表</span><b>'+hs.length+' 間並排</b>';$('mini').classList.toggle('none',hs.length<2);
+  $('asks').innerHTML=hs.map(function(h,j){var a=asks(h);return '<details class="lawmore"'+((j in was?was[j]:j===0)?' open':'')+'><summary>'+esc(a.length?T('{0}，還有 {1} 件',name(h),a.length):T('{0}，都確認過了',name(h)))+'</summary><div class="in">'+(a.length?'<ul class="ask">'+a.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>':'<p>現場的八件事你都有答案了。</p>')+'</div></details>';}).join('');
+  $('mini').innerHTML='<span>'+T('看比較表')+'</span><b>'+T('{0} 間並排',hs.length)+'</b>';$('mini').classList.toggle('none',hs.length<2);
   document.querySelectorAll('#acts .btn').forEach(function(b){b.hidden=eg;});$('none').hidden=!eg;$('tip').hidden=eg;$('lnmsg').hidden=eg;
 }
 function save(){
@@ -161,7 +164,7 @@ $('looks').addEventListener('click',function(e){var b=e.target.closest('button')
 NUM.forEach(function(k){$(k).addEventListener('input',function(){S.h[cur][k]=num(this.value);draw();save();});});
 Object.keys(TXT).forEach(function(k){$(k).addEventListener('input',function(){S.h[cur][k]=this.value.slice(0,TXT[k]);draw();save();});});
 [0,1,2].forEach(function(j){$('l'+j).value=S.l[j];$('l'+j).addEventListener('input',function(){var n=num(this.value);S.l[j]=n===''?LOAN[j]:n;draw();save();});});
-$('del').onclick=function(){var h=S.h[cur];if(used(h)&&!confirm('刪掉「'+name(h)+'」？刪了就找不回來。'))return;S.h.splice(cur,1);if(!S.h.length)S.h.push(blank());cur=Math.min(cur,S.h.length-1);fill();draw();save();};
+$('del').onclick=function(){var h=S.h[cur];if(used(h)&&!confirm(T('刪掉「{0}」？刪了就找不回來。',name(h))))return;S.h.splice(cur,1);if(!S.h.length)S.h.push(blank());cur=Math.min(cur,S.h.length-1);fill();draw();save();};
 
 /* 留一份、拿給人看 */
 (function(){
@@ -187,12 +190,12 @@ function open(){
   if(!filled(mine).length||pack(mine)===pack(x)){done(x);return;}
   sent=mine;S=x;cur=0;
   box.innerHTML='<div class="sent"><p>這是連結裡的比較表。你這支手機原本就有一張，還在，沒有被蓋掉。想改這張的內容，先按「改用這一張」。</p><div class="acts"><button type="button" class="btn">回到我原本的</button><button type="button" class="btn ghost">改用這一張</button></div></div>';
-  var b=box.querySelectorAll('button');b[0].onclick=function(){done(mine);};b[1].onclick=function(){if(confirm('改用這一張，你原本那張就會被換掉。'))done(S);};
+  var b=box.querySelectorAll('button');b[0].onclick=function(){done(mine);};b[1].onclick=function(){if(confirm(T('改用這一張，你原本那張就會被換掉。')))done(S);};
   $('saved').textContent='';refresh();
 }
 function refresh(){[0,1,2].forEach(function(j){$('l'+j).value=S.l[j];});fill();draw();}
 refresh();if(filled(S).length)save();
-open();addEventListener('hashchange',open);
+open();addEventListener('hashchange',open);document.addEventListener('i18n',draw);
 $('mini').onclick=function(e){e.preventDefault();$('cmp').scrollIntoView({behavior:'smooth',block:'start'});};
 if(window.IntersectionObserver)new IntersectionObserver(function(x){$('mini').classList.toggle('off',x[0].isIntersecting||x[0].boundingClientRect.top<0);}).observe($('cmp'));
 })();
