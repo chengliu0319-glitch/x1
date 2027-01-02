@@ -23,7 +23,7 @@
     var home=!!document.getElementById('hero'),list=$(home?HOME:SUB).filter(function(e){return !e.closest('.pn,dialog')&&!(e.parentElement&&e.parentElement.closest('[data-mo]'));});
     var io=new IntersectionObserver(function(es){es.forEach(function(x){
       var t=x.target;
-      if(x.isIntersecting){if(home)t.classList.add('mo-in');else for(var i=list.indexOf(t);i>=0&&!(list[i].classList.contains('mo-in')&&list[i]!==t&&list[i].moUp);i--){if(list[i].parentElement.closest('details:not([open])')&&list[i]!==t)continue;list[i].classList.add('mo-in');list[i].moUp=1;io.unobserve(list[i]);}}
+      if(x.isIntersecting){if(home)t.classList.add('mo-in');else for(var i=list.indexOf(t);i>=0&&!(list[i].classList.contains('mo-in')&&list[i]!==t&&list[i].moUp);i--){if(list[i].closest('details:not([open]) *')&&list[i]!==t)continue;list[i].classList.add('mo-in');list[i].moUp=1;io.unobserve(list[i]);}}
       else if(home&&t.classList.contains('mo-in')&&x.boundingClientRect.width){t.dataset.mo=x.boundingClientRect.top<0?'down':'up';t.classList.remove('mo-in');}
     });},{threshold:0});
     list.forEach(function(e){
