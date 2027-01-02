@@ -36,16 +36,73 @@
     addEventListener('hashchange',function(){list.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.classList.add('mo-in');});});
   }
 
-  /* 目錄搬到左邊的滑出面板。開關還是原本那顆 <details>,其他程式照舊 */
+  /* 目錄:從右邊滑進來,後面變暗變模糊;點下去那一格變酒紅,選單滑走,再換頁(2027-01-03)。
+     子頁原本沒有目錄,這裡幫它加一顆。項目的名稱八種語言都寫在 NAV,順序照「en、ja、ko、zh-CN、vi、fil、zh-HK」 */
+  var BASE=new URL('.',me).href,IDX=['zh-TW','en','ja','ko','zh-CN','vi','fil','zh-HK'],
+      NAV=[['','回首頁','Home','ホーム','홈','回首页','Trang chủ','Home','返首頁'],
+        ['global/','國外買房','Buying abroad','海外で家を買う','해외 부동산','国外买房','Mua nhà nước ngoài','Bumili sa abroad','海外買樓'],
+        ['tools/value.html','查附近賣多少錢','Nearby sale prices','近くの成約価格','근처 거래 가격','查附近卖多少钱','Giá bán quanh đó','Bentahan sa paligid','查附近賣幾多錢'],
+        ['tools/','算稅費','Tax calculators','税金の計算','세금 계산','算税费','Tính thuế, phí','Kuwenta ng tax','計稅費'],
+        ['estate.html','遺產規劃','Estate planning','相続の準備','상속 준비','遗产规划','Thừa kế','Pamana','遺產規劃'],
+        ['read/','慢慢看','Read more','じっくり読む','천천히 읽기','慢慢看','Đọc từ từ','Basahin','慢慢睇'],
+        ['news/','最新新聞','Latest news','最新ニュース','최신 소식','最新新闻','Tin mới','Balita','最新新聞'],
+        ['#about','關於我','About me','プロフィール','소개','关于我','Về tôi','Tungkol sa akin','關於我'],
+        ['#contact','聯絡我','Contact me','お問い合わせ','연락하기','联系我','Liên hệ tôi','Kontakin ako','聯絡我']],
+      WORD=['目錄','Menu','目次','목차','目录','Mục lục','Menu','目錄'],SHUT=['關閉','CLOSE','閉じる','닫기','关闭','ĐÓNG','ISARA','關閉'];
+  function lg(){return Math.max(0,IDX.indexOf(root.lang));}
   function panel(){
-    var nav=document.getElementById('siteNav'),menu=nav&&nav.querySelector('.nav-menu');if(!menu)return;
-    var sum=nav.querySelector('summary'),bars=document.createElement('span');bars.className='bars';bars.setAttribute('aria-hidden','true');bars.innerHTML='<i></i><i></i><i></i>';sum.insertBefore(bars,sum.firstChild);
-    var bg=el('div','pn-bg',document.body),p=el('div','pn',document.body),nm=el('p','pn-name',p),x=el('button','pn-x',p);
-    nm.textContent='何文正';x.type='button';x.setAttribute('aria-label','✕');p.appendChild(menu);
+    var nav=document.getElementById('siteNav'),menu=nav&&nav.querySelector('.nav-menu'),home=!!menu,top=document.querySelector('header.top'),word;
+    if(!home){
+      if(!top)return;
+      nav=document.createElement('details');nav.className='site-nav';nav.id='siteNav';nav.setAttribute('data-no-i18n','');
+      el('summary','',nav);menu=el('nav','nav-menu',nav);top.insertBefore(nav,top.firstChild);
+      /* 小手機放不下時,先收名字的字距,還是不夠才把「← 回首頁」縮成箭頭 */
+      var fit=function(){top.classList.remove('t1','t2');var w=innerWidth-8,over=function(){var l=top.lastElementChild;return l.getBoundingClientRect().right>w||top.scrollWidth>top.clientWidth+1;};
+        if(over()){top.classList.add('t1');if(over())top.classList.add('t2');}};
+      var late=function(){setTimeout(fit,60);};late();addEventListener('load',late);addEventListener('resize',late);if(document.fonts)document.fonts.ready.then(late);new MutationObserver(late).observe(top,{childList:true,subtree:true,characterData:true});
+    }
+    var sum=nav.querySelector('summary'),bars=document.createElement('span'),mine=[];bars.className='bars';bars.setAttribute('aria-hidden','true');bars.innerHTML='<i></i><i></i><i></i>';sum.insertBefore(bars,sum.firstChild);
+    /* 首頁原本的五格都留著,其他頁的入口接在第一格後面 */
+    var after=home?menu.children[1]:null;
+    NAV.forEach(function(n){
+      if(home&&(!n[0]||n[0].charAt(0)==='#'))return;
+      var a=document.createElement('a');a.href=BASE+n[0];a.setAttribute('data-no-i18n','');menu.insertBefore(a,after);mine.push([a,n]);
+      if(a.pathname.replace(/index\.html$/,'')===location.pathname.replace(/index\.html$/,'')&&!a.hash&&!home)a.setAttribute('aria-current','page');
+    });
+    var bg=el('div','pn-bg',document.body),p=el('div','pn',document.body),pic=el('img','pn-mk',p),x=el('button','pn-x',p),xt=el('span','',x);
+    p.setAttribute('data-no-i18n','');pic.src=BASE+'images/art/mark-swallow.svg';pic.alt='';pic.width=pic.height=400;x.type='button';p.appendChild(menu);
+    Array.prototype.forEach.call(menu.children,function(a,i){a.style.setProperty('--i',i);});
+    function names(){var k=lg();mine.forEach(function(m){m[0].textContent=m[1][k+1];});xt.textContent=SHUT[k];if(!home){sum.setAttribute('aria-label',WORD[k]);menu.setAttribute('aria-label',WORD[k]);}}
+    names();new MutationObserver(names).observe(root,{attributes:true,attributeFilter:['lang']});
     function shut(){nav.removeAttribute('open');}
     bg.onclick=shut;x.onclick=function(){shut();sum.focus();};
-    addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.open){shut();sum.focus();}});
+    addEventListener('keydown',function(e){if(!nav.open)return;if(e.key==='Escape'){shut();sum.focus();}
+      if(e.key==='Tab'){var f=[x].concat(Array.prototype.slice.call(menu.querySelectorAll('a'))),l=f.length-1;if(e.shiftKey&&document.activeElement===x){e.preventDefault();f[l].focus();}else if(!e.shiftKey&&document.activeElement===f[l]){e.preventDefault();x.focus();}}});
     nav.addEventListener('toggle',function(){root.classList.toggle('pn-on',nav.open);if(nav.open)x.focus({preventScroll:true});});
+    /* 掛在 window 的最前面:contact.js 會先攔下「聯絡我」,要在它打開小視窗前把選單收起來 */
+    addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('.pn .nav-menu a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+      a.classList.add('hit');setTimeout(function(){a.classList.remove('hit');},1200);shut();
+    },true);
+  }
+
+  /* 換頁:點站內連結,畫面先收成一片素色再過去,新頁的標題和內文由淡到濃浮上來(在 motion.css)。
+     只延後 0.2 秒(目錄 0.38 秒);新分頁、下載、同一頁的錨點都照瀏覽器原本的做法 */
+  function leave(){
+    if(calm)return;
+    document.addEventListener('click',function(e){
+      if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target&&a.target!=='_self'||a.hasAttribute('download'))return;
+      var u;try{u=new URL(a.href);}catch(x){return;}
+      if(u.origin!==location.origin||u.href.indexOf(BASE)!==0||/\/match\//.test(u.pathname)||u.pathname.search(/(\/|\.html)$/)<0)return;
+      if(u.pathname===location.pathname&&u.search===location.search&&(u.hash||u.href===location.href))return;
+      var inMenu=!!a.closest('.pn');e.preventDefault();root.classList.add(inMenu?'pg-menu':'pg-out');
+      setTimeout(function(){location.href=u.href;},inMenu?380:200);
+      setTimeout(back,4000);
+    });
+    /* 按上一頁回來時,畫面要是亮的 */
+    function back(){root.classList.remove('pg-out','pg-menu');}
+    addEventListener('pageshow',back);addEventListener('pagehide',function(e){if(e.persisted)back();});
   }
 
   /* 跑馬燈:第二組是為了接得起來,讀報軟體和鍵盤只會碰到第一組 */
@@ -77,7 +134,7 @@
 
   function start(){
     $('.path,.next-steps a,.card,.tcard,.rcard,.nday .nitem,.also a').forEach(function(e){if(getComputedStyle(e,'::after').content==='none')e.classList.add('mo-line');});
-    slides();cards();foot();panel();side();reveal();
+    slides();cards();foot();panel();leave();side();reveal();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
