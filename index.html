@@ -1187,6 +1187,23 @@ section.contact{background:linear-gradient(180deg,#0e1c2f,var(--navy))!important
 /* 中文介紹只有三行,上下多留一點白,深藍才跟他的截圖一樣高 */
 .ct-q{margin:0 0 1rem;font:600 1.3rem/1.6 var(--font-serif,'Noto Serif TC',serif);color:#fff}
 @media (min-width:385px) and (max-width:699px){html[lang^=zh] .hero-slogan{padding:.6rem 0 1.2rem!important}}
+
+/* 專屬圖案:叼鑰匙的燕子(2027-01-02) */
+.mk img{display:block;width:100%;height:auto}
+.brand-kicker{position:relative}
+.mk-hero{position:absolute;z-index:4;left:0;bottom:calc(100% + 10px);width:72px;height:72px;border-radius:50%;background:#f3ede3;box-shadow:0 0 0 1px #c2a46e}
+.mk-hero img{padding:13% 8% 6% 10%;box-sizing:border-box}
+.mk-big{width:min(46vw,210px);margin:3.2rem auto 2.6rem;transform-origin:50% 92%;animation:mk-nod 4s ease-in-out infinite alternate}
+.mk-foot{display:block;width:92px;height:auto;margin:0 auto 1rem}
+@media(min-width:1024px){.mk-hero{width:112px;height:112px;bottom:calc(100% + 22px)}}
+.hero-role{position:relative}.mk-hero.mk-m{top:calc(100% + 14px);bottom:auto;width:64px;height:64px}
+@media(max-width:1023px){.brand-kicker .mk-hero{display:none}}@media(min-width:1024px){.mk-hero.mk-m{display:none}}
+@keyframes mk-nod{0%,60%{transform:rotate(0)}100%{transform:rotate(-4deg)}}
+@media(prefers-reduced-motion:reduce){.mk-big{animation:none}}
+.about .about-text{background:none!important;border:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
+.about-text .say{font-family:"Noto Serif TC",serif;font-size:clamp(1.55rem,6.4vw,2.2rem);line-height:1.6;color:var(--wine);font-weight:600;margin:0 0 1rem;text-wrap:balance}
+.fold{margin-top:.7rem}.fold>summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--wine);border-bottom:1px solid currentColor;list-style:none;line-height:1.4;min-height:0;padding:.5rem 0 .2rem}
+.fold>summary::-webkit-details-marker{display:none}.fold[open]>summary{opacity:.55}.fold>p{margin-top:.8rem;white-space:pre-line}
 </style>
 <link rel="stylesheet" href="motion.css?v=20270102a"><script src="motion.js?v=20270102a"></script>
 </head>
@@ -1215,7 +1232,7 @@ section.contact{background:linear-gradient(180deg,#0e1c2f,var(--navy))!important
 
         <!-- Hero Section -->
         <section class="hero" id="hero">
-            <p class="brand-kicker" lang="en">HO WEN-CHENG</p>
+            <p class="brand-kicker" lang="en"><span class="mk mk-hero" aria-hidden="true"><img src="images/art/mark-bird.svg" width="400" height="400" alt=""></span>HO WEN-CHENG</p>
             <div class="hero-photo">
                 <!-- 首屏大照片,不使用 lazy loading -->
                 <div class="hs" aria-hidden="true"><i class="s1 on"></i><i class="s2"></i><i class="s3"></i></div>
@@ -1223,7 +1240,7 @@ section.contact{background:linear-gradient(180deg,#0e1c2f,var(--navy))!important
                 <div class="hs-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
             </div>
             <h1 class="hero-name slide-up delay-1">何文正</h1>
-            <h2 class="hero-role slide-up delay-1">Real Estate Consultant & Renovation Advisor</h2>
+            <h2 class="hero-role slide-up delay-1">Real Estate Consultant & Renovation Advisor<span class="mk mk-hero mk-m" aria-hidden="true"><img src="images/art/mark-bird.svg" width="400" height="400" alt=""></span></h2>
             <p class="hero-slogan slide-up delay-2"><span data-i18n="hero_slogan">我做不動產買賣 7 年，改室內格局 10 年。
 規定跟稅，你先自己看、自己算，不用留資料。
 真的碰到事情了，不用擔心，我在。</span></p>
@@ -1248,10 +1265,10 @@ section.contact{background:linear-gradient(180deg,#0e1c2f,var(--navy))!important
             <div class="section-subtitle fade-in"><span data-i18n="ask_h">你現在遇到什麼問題？</span></div>
             <!-- 先選一條路:直接問、國外買房、查行情,或往下慢慢看;最後都接到聯絡 -->
             <div class="paths">
-<a class="path path-ask" href="ask.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><h4><span data-i18n="pa_h">直接問</span></h4><p><span data-i18n="pa_d">不想看字，用講的也行。房子什麼狀況講出來，網站先回你。</span></p><b><span data-i18n="pa_b">開始問</span></b></a>
-<a class="path" href="global/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><h4><span data-i18n="pc_h">國外買房</span></h4><p><span data-i18n="pc_d">日本、泰國、馬來西亞都有，一共 12 國。外國人能買什麼、稅要繳多少、哪一區要小心，都寫在裡面。</span></p><b><span data-i18n="pc_b">選國家</span></b></a>
-<a class="path" href="tools/value.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><h4><span data-i18n="tw2">查附近賣多少錢</span></h4><p><span data-i18n="pd_d">打地址進去，看附近賣過多少。開價之前先查，出價之前也先查。</span></p><b><span data-i18n="pd_b">輸入地址</span></b></a>
-<a class="path path-read" href="read/"><h4><span data-i18n="pb_h">慢慢看、自己算</span></h4><p><span data-i18n="pb_d">賣 1,600 萬，為什麼只拿回 775 萬？這要花點時間才講得清楚。買房、賣房、留給孩子、國外、土地我都寫了，看到一半沒關係，下次接著看。</span></p><b><span data-i18n="pb_b">開始看</span></b></a>
+<a class="path path-ask" href="ask.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><h4><span data-i18n="pa_h">直接問</span></h4><p><span data-i18n="pa_d">不想看字，用講的也行。</span></p><b><span data-i18n="pa_b">開始問</span></b></a>
+<a class="path" href="global/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><h4><span data-i18n="pc_h">國外買房</span></h4><p><span data-i18n="pc_d">日本、泰國、馬來西亞，一共 12 國。能買什麼、稅多少，都寫在裡面。</span></p><b><span data-i18n="pc_b">選國家</span></b></a>
+<a class="path" href="tools/value.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><h4><span data-i18n="tw2">查附近賣多少錢</span></h4><p><span data-i18n="pd_d">開價、出價之前，先打地址查一下。</span></p><b><span data-i18n="pd_b">輸入地址</span></b></a>
+<a class="path path-read" href="read/"><h4><span data-i18n="pb_h">慢慢看、自己算</span></h4><p><span data-i18n="pb_d">賣 1,600 萬，為什麼只拿回 775 萬？看到一半沒關係，下次接著看。</span></p><b><span data-i18n="pb_b">開始看</span></b></a>
 <div class="path path-news"><h4><span data-i18n="nw_h">沒什麼想問的，想了解最新資訊</span></h4><div class="pick"><a href="news/"><span data-i18n="nw_tw">看台灣新聞</span></a><button type="button" id="newsGl" aria-expanded="false" aria-controls="newsList"><span data-i18n="nw_gl">看國外新聞</span></button></div>
 <ul id="newsList" hidden><li><a href="news/japan.html"><span data-i18n="n_japan">日本</span></a></li><li><a href="news/malaysia.html"><span data-i18n="n_malaysia">馬來西亞</span></a></li><li><a href="news/thailand.html"><span data-i18n="n_thailand">泰國</span></a></li><li><a href="news/vietnam.html"><span data-i18n="n_vietnam">越南</span></a></li><li><a href="news/philippines.html"><span data-i18n="n_philippines">菲律賓</span></a></li><li><a href="news/singapore.html"><span data-i18n="n_singapore">新加坡</span></a></li><li><a href="news/australia.html"><span data-i18n="n_australia">澳洲</span></a></li><li><a href="news/newzealand.html"><span data-i18n="n_newzealand">紐西蘭</span></a></li><li><a href="news/canada.html"><span data-i18n="n_canada">加拿大</span></a></li><li><a href="news/uk.html"><span data-i18n="n_uk">英國</span></a></li><li><a href="news/usa.html"><span data-i18n="n_usa">美國</span></a></li><li><a href="news/dubai.html"><span data-i18n="n_dubai">杜拜</span></a></li></ul></div>
 <a class="path path-calc" id="tools" href="tools/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg><h4><span data-i18n="sv4">算稅費</span></h4><p><span data-i18n="sd4">過戶、贈與、繼承、房屋稅</span></p><b><span data-i18n="ca_b">開始算</span></b></a>
@@ -1268,23 +1285,23 @@ section.contact{background:linear-gradient(180deg,#0e1c2f,var(--navy))!important
 <li><a href="renovation.html"><span data-i18n="sv7">裝修房子</span></a></li>
 <li><a href="tools/"><span data-i18n="sv4">算稅費</span></a></li>
             </ul>
-            <p class="ask-more"><span data-i18n="ask_f">找不到你要的，或看完還是霧煞煞，直接傳給我。</span> <a href="tel:+886970850319">0970-850-319</a><a href="https://line.me/ti/p/~cheng850319" target="_blank" rel="noopener noreferrer">LINE cheng850319</a></p>
+            <p class="ask-more"><span data-i18n="ask_f">找不到你要的，直接傳給我。</span> <a href="tel:+886970850319">0970-850-319</a><a href="https://line.me/ti/p/~cheng850319" target="_blank" rel="noopener noreferrer">LINE cheng850319</a></p>
             <!-- 12 國明信片,圖是自己畫的(scripts/make-art.py) -->
             <div class="pc"><div class="pc-in"><a href="global/japan.html"><img src="images/art/japan.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_japan">日本</span></span></a><a href="global/malaysia.html"><img src="images/art/malaysia.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_malaysia">馬來西亞</span></span></a><a href="global/thailand.html"><img src="images/art/thailand.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_thailand">泰國</span></span></a><a href="global/vietnam.html"><img src="images/art/vietnam.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_vietnam">越南</span></span></a><a href="global/philippines.html"><img src="images/art/philippines.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_philippines">菲律賓</span></span></a><a href="global/singapore.html"><img src="images/art/singapore.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_singapore">新加坡</span></span></a><a href="global/australia.html"><img src="images/art/australia.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_australia">澳洲</span></span></a><a href="global/newzealand.html"><img src="images/art/newzealand.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_newzealand">紐西蘭</span></span></a><a href="global/canada.html"><img src="images/art/canada.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_canada">加拿大</span></span></a><a href="global/uk.html"><img src="images/art/uk.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_uk">英國</span></span></a><a href="global/usa.html"><img src="images/art/usa.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_usa">美國</span></span></a><a href="global/dubai.html"><img src="images/art/dubai.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_dubai">杜拜</span></span></a></div></div>
         </section>
 
         <!-- About Section -->
         <section class="about" id="about">
+            <div class="mk mk-big" aria-hidden="true"><img src="images/art/mark-swallow.svg" width="400" height="400" alt="" loading="lazy"></div>
             <h3 class="section-title fade-in">About</h3>
             <div class="section-subtitle fade-in"><span data-i18n="about_sub">關於我</span></div>
-            <div class="about-row"><figure class="arch"><span class="in"><img src="images/about.jpg" width="800" height="1000" alt="何文正" loading="lazy"></span><figcaption lang="en">Ho Wen-Cheng</figcaption></figure><p class="about-text slide-up"><span data-i18n="about_text">客人問我房子該不該賣，我不會馬上回他。我會先問：你現在遇到什麼問題？三個月內要用錢，跟可以慢慢賣，做法差很多。
-買房子也一樣，會怕就先不要買。先聽懂我怎麼選房子、怎麼看價錢，隔一陣子想清楚了再來。
+            <div class="about-row"><figure class="arch"><span class="in"><img src="images/about.jpg" width="800" height="1000" alt="何文正" loading="lazy"></span><figcaption lang="en">Ho Wen-Cheng</figcaption></figure><div class="about-text slide-up"><p class="say"><span data-i18n="about_lead">客人問我房子該不該賣，我不會馬上回他。</span></p><p><span data-i18n="about_a">我會先問：你現在遇到什麼問題？三個月內要用錢，跟可以慢慢賣，做法差很多。</span></p><details class="fold"><summary><span data-i18n="more_read">看更多</span></summary><p><span data-i18n="about_text">買房子也一樣，會怕就先不要買。先聽懂我怎麼選房子、怎麼看價錢，隔一陣子想清楚了再來。
 不動產買賣我做了 7 年多，改格局 10 年，一路靠的是客人介紹客人。做錯一件，後面就沒有人介紹了。所以眼前的問題我幫你處理，你沒看到的，我也會先講。
-我的客人有好幾國的，他們的事我不會拿出來講。</span></p>
+我的客人有好幾國的，他們的事我不會拿出來講。</span></p></details></div>
             </div>
             <p class="iv"><a href="read/interview.html"><span data-i18n="iv">訪談紀錄：你會更懂我</span></a></p>
             <div class="team-box can-do slide-up"><h4><span data-i18n="services_sub">可以找我做的事</span></h4><ul><li><span data-i18n="s1">房屋、土地買賣</span></li><li><span data-i18n="s2">室內格局改造規劃</span></li><li><span data-i18n="s3">議價和談判</span></li><li><span data-i18n="s4">資產配置和傳承規劃</span></li></ul></div>
-            <div class="team-box slide-up"><h4><span data-i18n="team_h">我背後的團隊</span></h4><p><span data-i18n="team_a">很多事我一個人做不來。我後面有律師、代書跟顧問團隊，隨時找得到人。</span></p><p><span data-i18n="team_b">你的問題就是我的問題。我知道的馬上回你，不懂的不會亂講，第一時間去問他們，問到對的答案再跟你說。</span></p></div>
+            <div class="team-box slide-up"><h4><span data-i18n="team_h">我背後的團隊</span></h4><p><span data-i18n="team_a">很多事我一個人做不來。我後面有律師、代書跟顧問團隊，隨時找得到人。</span></p><details class="fold"><summary><span data-i18n="more_read">看更多</span></summary><p><span data-i18n="team_b">你的問題就是我的問題。我知道的馬上回你，不懂的不會亂講，第一時間去問他們，問到對的答案再跟你說。</span></p></details></div>
         </section>
 
         <!-- FAQ Section -->
@@ -1345,7 +1362,7 @@ section.contact{background:linear-gradient(180deg,#0e1c2f,var(--navy))!important
         <section class="portfolio" id="portfolio">
             <h3 class="section-title fade-in">Examples</h3>
             <div class="section-subtitle fade-in"><span data-i18n="pf_sub">常見情況</span></div>
-            <p class="sec-text"><span data-i18n="pf_note">這三個是我舉的例子，不是實際成交案例。跟你的狀況像的話，可以先看。</span></p>
+            <p class="sec-text"><span data-i18n="pf_note">這三個是我舉的例子，不是實際成交案例。</span></p>
             <details class="more"><summary><span data-i18n="mo_ex">看 3 個例子</span></summary><div class="portfolio-grid">
                 <a href="tools/buy.html" class="portfolio-card slide-up">
                     <div class="portfolio-content">
@@ -1378,8 +1395,8 @@ section.contact{background:linear-gradient(180deg,#0e1c2f,var(--navy))!important
             <div class="section-subtitle fade-in"><span data-i18n="contact_sub">聯絡我</span></div>
 
             <p class="ct-q"><span data-i18n="ct_q">不用有壓力，想到什麼就問我，我隨時都在。</span></p>
-            <p class="sec-text"><span data-i18n="ct_text">在國外有時差也沒關係，24 小時都可以找我。你醒著，我也醒著；你睡了，我還是醒著。</span>
-<span data-i18n="ct_tw">人就在台灣的話，上午打電話，我下午以前可以跟你碰面，不限地區。但如果是在東半部，要半天時間。</span></p>
+            <p class="sec-text"><span data-i18n="ct_text">有時差也沒關係，24 小時都可以找我。</span>
+<span data-i18n="ct_tw">人在台灣，上午打電話，我下午以前可以跟你碰面。東半部要半天時間。</span></p>
             <div class="contact-grid">
                 <a href="mailto:chengLiu0319@yahoo.com" class="contact-card btn slide-up">
                     <div class="contact-icon"><i class="ph ph-envelope-simple" aria-hidden="true"></i></div>
@@ -1428,7 +1445,8 @@ section.contact{background:linear-gradient(180deg,#0e1c2f,var(--navy))!important
 
         <!-- Footer -->
         <footer class="footer fade-in">
-            <p class="footer-privacy"><span data-i18n="privacy">這個網站沒有會員，也沒有追蹤程式，不收集你的個人資料。你在試算工具和需求表填的東西，只留在自己的手機或電腦，要你自己用 LINE 傳給我，我才看得到。用說的填需求，聲音是手機或瀏覽器的語音服務轉成文字，網站不錄音。</span></p>
+            <img class="mk-foot" src="images/art/mark-swallow.svg" width="400" height="400" alt="" loading="lazy">
+            <div class="footer-privacy"><span data-i18n="privacy_s">這個網站不收集你的個人資料。</span><details class="fold"><summary><span data-i18n="more_read">看更多</span></summary><p><span data-i18n="privacy">這個網站沒有會員，也沒有追蹤程式，不收集你的個人資料。你在試算工具和需求表填的東西，只留在自己的手機或電腦，要你自己用 LINE 傳給我，我才看得到。用說的填需求，聲音是手機或瀏覽器的語音服務轉成文字，網站不錄音。</span></p></details></div>
             <p class="copyright">© 2026 何文正. All rights reserved.</p>
         </footer>
 
