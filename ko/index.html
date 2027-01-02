@@ -1188,6 +1188,7 @@ section.contact{background:linear-gradient(180deg,#0e1c2f,var(--navy))!important
 .ct-q{margin:0 0 1rem;font:600 1.3rem/1.6 var(--font-serif,'Noto Serif TC',serif);color:#fff}
 @media (min-width:385px) and (max-width:699px){html[lang^=zh] .hero-slogan{padding:.6rem 0 1.2rem!important}}
 </style>
+<link rel="stylesheet" href="../motion.css?v=20270102a"><script src="../motion.js?v=20270102a"></script>
 </head>
 <body>
     <a class="skip-link" href="#main"><span data-i18n="skip">본문으로 건너뛰기</span></a>
@@ -1203,11 +1204,6 @@ section.contact{background:linear-gradient(180deg,#0e1c2f,var(--navy))!important
         <div class="lang-menu"><button type="button" data-lang="zh-Hant" lang="zh-TW">繁體中文</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-Hans" lang="zh-CN">简体中文</button><button type="button" data-lang="yue" lang="zh-HK">廣東話</button><button type="button" data-lang="ja" lang="ja">日本語</button><button type="button" data-lang="ko" lang="ko">한국어</button><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button><button type="button" data-lang="fil" lang="fil">Filipino</button></div>
     </details>
 
-    <!-- 頁面載入動畫 -->
-    <div class="loader-wrapper" id="loader">
-        <div class="loader"></div>
-    </div>
-
     <!-- 捲動進度條 -->
     <div class="scroll-progress">
         <div class="scroll-progress-bar" id="progressBar"></div>
@@ -1222,7 +1218,9 @@ section.contact{background:linear-gradient(180deg,#0e1c2f,var(--navy))!important
             <p class="brand-kicker" lang="en">HO WEN-CHENG</p>
             <div class="hero-photo">
                 <!-- 首屏大照片,不使用 lazy loading -->
-                <img src="../images/hero-portrait.jpg" width="1000" height="1150" alt="何文正" fetchpriority="high">
+                <div class="hs" aria-hidden="true"><i class="s1 on"></i><i class="s2"></i><i class="s3"></i></div>
+                <img src="../images/hero-cut.webp" width="1000" height="1150" alt="何文正" fetchpriority="high">
+                <div class="hs-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
             </div>
             <h1 class="hero-name slide-up delay-1">何文正</h1>
             <h2 class="hero-role slide-up delay-1">Real Estate Consultant & Renovation Advisor</h2>
@@ -1271,13 +1269,15 @@ section.contact{background:linear-gradient(180deg,#0e1c2f,var(--navy))!important
 <li><a href="../tools/"><span data-i18n="sv4">세금·비용 계산</span></a></li>
             </ul>
             <p class="ask-more"><span data-i18n="ask_f">여기에 없거나 읽어도 확실하지 않으면, 상황을 그대로 보내 주세요.</span> <a href="tel:+886970850319">0970-850-319</a><a href="https://line.me/ti/p/~cheng850319" target="_blank" rel="noopener noreferrer">LINE cheng850319</a></p>
+            <!-- 12 國明信片,圖是自己畫的(scripts/make-art.py) -->
+            <div class="pc"><div class="pc-in"><a href="../global/japan.html"><img src="../images/art/japan.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_japan">일본</span></span></a><a href="../global/malaysia.html"><img src="../images/art/malaysia.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_malaysia">말레이시아</span></span></a><a href="../global/thailand.html"><img src="../images/art/thailand.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_thailand">태국</span></span></a><a href="../global/vietnam.html"><img src="../images/art/vietnam.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_vietnam">베트남</span></span></a><a href="../global/philippines.html"><img src="../images/art/philippines.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_philippines">필리핀</span></span></a><a href="../global/singapore.html"><img src="../images/art/singapore.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_singapore">싱가포르</span></span></a><a href="../global/australia.html"><img src="../images/art/australia.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_australia">호주</span></span></a><a href="../global/newzealand.html"><img src="../images/art/newzealand.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_newzealand">뉴질랜드</span></span></a><a href="../global/canada.html"><img src="../images/art/canada.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_canada">캐나다</span></span></a><a href="../global/uk.html"><img src="../images/art/uk.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_uk">영국</span></span></a><a href="../global/usa.html"><img src="../images/art/usa.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_usa">미국</span></span></a><a href="../global/dubai.html"><img src="../images/art/dubai.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_dubai">두바이</span></span></a></div></div>
         </section>
 
         <!-- About Section -->
         <section class="about" id="about">
             <h3 class="section-title fade-in">About</h3>
             <div class="section-subtitle fade-in"><span data-i18n="about_sub">소개</span></div>
-            <div class="about-row"><img src="../images/about.jpg" width="800" height="1000" alt="何文正" loading="lazy"><p class="about-text slide-up"><span data-i18n="about_text">부동산 매매를 7년 넘게, 실내 구조 리모델링을 10년 해 왔습니다. 그래서 집을 볼 때 구조를 바꾼 뒤 살기 좋은지도 함께 봅니다.
+            <div class="about-row"><figure class="arch"><span class="in"><img src="../images/about.jpg" width="800" height="1000" alt="何文正" loading="lazy"></span><figcaption lang="en">Ho Wen-Cheng</figcaption></figure><p class="about-text slide-up"><span data-i18n="about_text">부동산 매매를 7년 넘게, 실내 구조 리모델링을 10년 해 왔습니다. 그래서 집을 볼 때 구조를 바꾼 뒤 살기 좋은지도 함께 봅니다.
 가격을 이야기하기 전에 시세를 확인하고, 계약과 매물에서 문제가 될 부분을 찾고, 한도를 함께 정한 뒤 협상에 동행합니다. 단계마다 먼저 설명드리고, 동의하셔야 다음으로 넘어갑니다.
 다양한 가정의 내 집 마련과 자산 이전 계획을 도왔습니다. 여러 나라의 고객이 계시지만, 고객의 일은 밖에서 말하지 않습니다.</span></p>
             </div>
@@ -1376,6 +1376,7 @@ section.contact{background:linear-gradient(180deg,#0e1c2f,var(--navy))!important
 
         <!-- Contact Section -->
         <section class="contact" id="contact">
+            <div class="deco" aria-hidden="true"><img src="../images/art/key.svg" width="150" height="300" alt="" loading="lazy"><b></b><b></b></div>
             <h3 class="section-title fade-in">Contact</h3>
             <div class="section-subtitle fade-in"><span data-i18n="contact_sub">연락처</span></div>
 
@@ -1457,15 +1458,6 @@ section.contact{background:linear-gradient(180deg,#0e1c2f,var(--navy))!important
     <!-- ================= JavaScript ================= -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-
-            // 1. Loading 動畫移除
-            const loader = document.getElementById('loader');
-            window.addEventListener('load', () => {
-                setTimeout(() => {
-                    loader.style.opacity = '0';
-                    loader.style.visibility = 'hidden';
-                }, 500);
-            });
 
             // 2. 頂部捲動進度條（加上除以 0 的保護）
             const progressBar = document.getElementById('progressBar');
@@ -1654,6 +1646,6 @@ section.contact{background:linear-gradient(180deg,#0e1c2f,var(--navy))!important
   window.addEventListener('pagehide', function () { if (m.open) m.close(); });
 })();
 </script>
-<script src="../tools/line.js?v=4"></script><script src="../contact.js?v=10"></script><script src="../search.js?v=20261228d" defer></script>
+<script src="../tools/line.js?v=4"></script><script src="../contact.js?v=11"></script><script src="../search.js?v=20261228d" defer></script>
 </body>
 </html>

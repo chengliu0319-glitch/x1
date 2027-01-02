@@ -1188,6 +1188,7 @@ section.contact{background:linear-gradient(180deg,#0e1c2f,var(--navy))!important
 .ct-q{margin:0 0 1rem;font:600 1.3rem/1.6 var(--font-serif,'Noto Serif TC',serif);color:#fff}
 @media (min-width:385px) and (max-width:699px){html[lang^=zh] .hero-slogan{padding:.6rem 0 1.2rem!important}}
 </style>
+<link rel="stylesheet" href="../motion.css?v=20270102a"><script src="../motion.js?v=20270102a"></script>
 </head>
 <body>
     <a class="skip-link" href="#main"><span data-i18n="skip">Pumunta sa pangunahing nilalaman</span></a>
@@ -1203,11 +1204,6 @@ section.contact{background:linear-gradient(180deg,#0e1c2f,var(--navy))!important
         <div class="lang-menu"><button type="button" data-lang="zh-Hant" lang="zh-TW">繁體中文</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-Hans" lang="zh-CN">简体中文</button><button type="button" data-lang="yue" lang="zh-HK">廣東話</button><button type="button" data-lang="ja" lang="ja">日本語</button><button type="button" data-lang="ko" lang="ko">한국어</button><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button><button type="button" data-lang="fil" lang="fil">Filipino</button></div>
     </details>
 
-    <!-- 頁面載入動畫 -->
-    <div class="loader-wrapper" id="loader">
-        <div class="loader"></div>
-    </div>
-
     <!-- 捲動進度條 -->
     <div class="scroll-progress">
         <div class="scroll-progress-bar" id="progressBar"></div>
@@ -1222,7 +1218,9 @@ section.contact{background:linear-gradient(180deg,#0e1c2f,var(--navy))!important
             <p class="brand-kicker" lang="en">HO WEN-CHENG</p>
             <div class="hero-photo">
                 <!-- 首屏大照片,不使用 lazy loading -->
-                <img src="../images/hero-portrait.jpg" width="1000" height="1150" alt="何文正" fetchpriority="high">
+                <div class="hs" aria-hidden="true"><i class="s1 on"></i><i class="s2"></i><i class="s3"></i></div>
+                <img src="../images/hero-cut.webp" width="1000" height="1150" alt="何文正" fetchpriority="high">
+                <div class="hs-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
             </div>
             <h1 class="hero-name slide-up delay-1">何文正</h1>
             <h2 class="hero-role slide-up delay-1">Real Estate Consultant & Renovation Advisor</h2>
@@ -1271,13 +1269,15 @@ Kapag may kailangan na talagang ayusin, huwag mag-alala, nandito ako.</span></p>
 <li><a href="../tools/"><span data-i18n="sv4">Kuwenta ng tax</span></a></li>
             </ul>
             <p class="ask-more"><span data-i18n="ask_f">Wala rito ang hinahanap, o malabo pa rin pagkabasa? I-message lang ako.</span> <a href="tel:+886970850319">0970-850-319</a><a href="https://line.me/ti/p/~cheng850319" target="_blank" rel="noopener noreferrer">LINE cheng850319</a></p>
+            <!-- 12 國明信片,圖是自己畫的(scripts/make-art.py) -->
+            <div class="pc"><div class="pc-in"><a href="../global/japan.html"><img src="../images/art/japan.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_japan">Japan</span></span></a><a href="../global/malaysia.html"><img src="../images/art/malaysia.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_malaysia">Malaysia</span></span></a><a href="../global/thailand.html"><img src="../images/art/thailand.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_thailand">Thailand</span></span></a><a href="../global/vietnam.html"><img src="../images/art/vietnam.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_vietnam">Vietnam</span></span></a><a href="../global/philippines.html"><img src="../images/art/philippines.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_philippines">Pilipinas</span></span></a><a href="../global/singapore.html"><img src="../images/art/singapore.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_singapore">Singapore</span></span></a><a href="../global/australia.html"><img src="../images/art/australia.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_australia">Australia</span></span></a><a href="../global/newzealand.html"><img src="../images/art/newzealand.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_newzealand">New Zealand</span></span></a><a href="../global/canada.html"><img src="../images/art/canada.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_canada">Canada</span></span></a><a href="../global/uk.html"><img src="../images/art/uk.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_uk">United Kingdom</span></span></a><a href="../global/usa.html"><img src="../images/art/usa.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_usa">United States</span></span></a><a href="../global/dubai.html"><img src="../images/art/dubai.svg" width="300" height="400" alt="" loading="lazy"><span><span data-i18n="n_dubai">Dubai</span></span></a></div></div>
         </section>
 
         <!-- About Section -->
         <section class="about" id="about">
             <h3 class="section-title fade-in">About</h3>
             <div class="section-subtitle fade-in"><span data-i18n="about_sub">Tungkol sa akin</span></div>
-            <div class="about-row"><img src="../images/about.jpg" width="800" height="1000" alt="何文正" loading="lazy"><p class="about-text slide-up"><span data-i18n="about_text">Kapag tinanong ako ng kliyente kung dapat na bang ibenta ang bahay, hindi ako sumasagot agad. Itatanong ko muna: ano ang pinagdadaanan ninyo ngayon? Magkaiba ang gagawin kung kailangan ang pera sa loob ng tatlong buwan at kung puwedeng dahan-dahan.
+            <div class="about-row"><figure class="arch"><span class="in"><img src="../images/about.jpg" width="800" height="1000" alt="何文正" loading="lazy"></span><figcaption lang="en">Ho Wen-Cheng</figcaption></figure><p class="about-text slide-up"><span data-i18n="about_text">Kapag tinanong ako ng kliyente kung dapat na bang ibenta ang bahay, hindi ako sumasagot agad. Itatanong ko muna: ano ang pinagdadaanan ninyo ngayon? Magkaiba ang gagawin kung kailangan ang pera sa loob ng tatlong buwan at kung puwedeng dahan-dahan.
 Ganoon din sa pagbili. Kung may takot pa, huwag munang bumili. Pakinggan muna kung paano ako pumili ng bahay at tumingin ng presyo, tapos bumalik kapag napag-isipan na.
 Mahigit 7 taon na ako sa bentahan ng property at 10 taon sa pagbabago ng layout, at ang mga kliyente ko ay galing sa rekomendasyon ng dati kong mga kliyente. Isang pagkakamali lang, wala nang magrerekomenda. Kaya tutulungan ko kayo sa problemang nasa harap ninyo, at sasabihin ko rin agad ang hindi pa ninyo nakikita.
 Galing sa iba't ibang bansa ang mga kliyente ko, at hindi ko ikinukuwento ang tungkol sa kanila.</span></p>
@@ -1373,6 +1373,7 @@ Puwedeng bumili kahit nasa ibang bansa. Kung Filipino citizen kayo, ayon sa list
 
         <!-- Contact Section -->
         <section class="contact" id="contact">
+            <div class="deco" aria-hidden="true"><img src="../images/art/key.svg" width="150" height="300" alt="" loading="lazy"><b></b><b></b></div>
             <h3 class="section-title fade-in">Contact</h3>
             <div class="section-subtitle fade-in"><span data-i18n="contact_sub">Kontakin ako</span></div>
 
@@ -1454,15 +1455,6 @@ Puwedeng bumili kahit nasa ibang bansa. Kung Filipino citizen kayo, ayon sa list
     <!-- ================= JavaScript ================= -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-
-            // 1. Loading 動畫移除
-            const loader = document.getElementById('loader');
-            window.addEventListener('load', () => {
-                setTimeout(() => {
-                    loader.style.opacity = '0';
-                    loader.style.visibility = 'hidden';
-                }, 500);
-            });
 
             // 2. 頂部捲動進度條（加上除以 0 的保護）
             const progressBar = document.getElementById('progressBar');
@@ -1651,6 +1643,6 @@ Puwedeng bumili kahit nasa ibang bansa. Kung Filipino citizen kayo, ayon sa list
   window.addEventListener('pagehide', function () { if (m.open) m.close(); });
 })();
 </script>
-<script src="../tools/line.js?v=4"></script><script src="../contact.js?v=10"></script><script src="../search.js?v=20261228d" defer></script>
+<script src="../tools/line.js?v=4"></script><script src="../contact.js?v=11"></script><script src="../search.js?v=20261228d" defer></script>
 </body>
 </html>

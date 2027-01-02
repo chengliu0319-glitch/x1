@@ -15,6 +15,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta property="og:type" content="article"><meta property="og:site_name" content="何文正"><meta property="og:title" content="英國買房資訊"><meta property="og:description" content="英國沒有禁止外國人買房，房子和土地都能買。但非居民要多繳印花稅，很多公寓是有年限的租賃產權(leasehold)，買之前要看清楚剩幾年。"><meta property="og:url" content="https://chengliu0319-glitch.github.io/x1/global/uk.html"><meta property="og:image" content="https://chengliu0319-glitch.github.io/x1/images/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="canonical" href="https://chengliu0319-glitch.github.io/x1/global/uk.html">
+<link rel="stylesheet" href="../motion.css?v=20270102a"><script src="../motion.js?v=20270102a"></script>
 </head>
 <body><a class="skip-link" href="#main">跳到主要內容</a><div class="page">
 <header class="top"><a class="home" href="../">何文正</a><a class="back" href="../">← 回首頁</a></header>
@@ -42,6 +43,6 @@ var sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_
 var g=L.featureGroup(),bb=null;z.forEach(function(d){var t=L.latLng(d.a,d.o).toBounds(d.r*2);bb=bb?bb.extend(t):t;var c=L.circle([d.a,d.o],{radius:d.r,color:C[d.l],weight:3,opacity:1,fillColor:C[d.l],fillOpacity:.3});
 c.bindTooltip(d.n);c.bindPopup('<b>'+d.n+'</b><br>'+T[d.l]+'<br><a href="'+d.u+'" target="_blank" rel="noopener">在 Google 地圖打開</a>');g.addLayer(c);});
 m.fitBounds(bb,{padding:[16,16]});g.addTo(m);}})();
-</script><script src="../tools/line.js?v=4"></script><script src="../contact.js?v=10"></script><script src="../search.js?v=20261228d" defer></script>
+</script><script src="../tools/line.js?v=4"></script><script src="../contact.js?v=11"></script><script src="../search.js?v=20261228d" defer></script>
 </body>
 </html>
