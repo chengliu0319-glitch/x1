@@ -48,8 +48,11 @@
    "zh-HK": {"sell": "我想賣樓，地址喺：", "rebuy": "我想賣咗舊樓再買，而家住喺：", "buy": "我睇中一間樓，總價大約：", "kids": "我想將層樓畀仔女，層樓喺：", "gone": "屋企人過咗身，留低嘅樓喺：", "tax": "我想問每年要交嘅稅，層樓喺：", "land": "我有塊地想問，喺：", "plan": "屋企有樓，想預先安排好，情況係："}};
   function first(){
     var say=SAY1[document.documentElement.lang]||{};
-    var c=/\/global\//.test(P)&&{japan:'日本',malaysia:'馬來西亞',thailand:'泰國',vietnam:'越南',philippines:'菲律賓',singapore:'新加坡',australia:'澳洲',newzealand:'紐西蘭',canada:'加拿大',uk:'英國',usa:'美國',dubai:'杜拜'}[page];
-    if(c)return /\/move\//.test(P)?'我想搬去'+c+'，想問：':'我想在'+c+'買房，想問：';
+    var c=/\/global\//.test(P)&&{japan:['日本','Japan','日本','일본','Nhật Bản','Japan'],malaysia:['馬來西亞','Malaysia','マレーシア','말레이시아','Malaysia','Malaysia'],thailand:['泰國','Thailand','タイ','태국','Thái Lan','Thailand'],vietnam:['越南','Vietnam','ベトナム','베트남','Việt Nam','Vietnam'],philippines:['菲律賓','the Philippines','フィリピン','필리핀','Philippines','Pilipinas'],singapore:['新加坡','Singapore','シンガポール','싱가포르','Singapore','Singapore'],australia:['澳洲','Australia','オーストラリア','호주','Úc','Australia'],newzealand:['紐西蘭','New Zealand','ニュージーランド','뉴질랜드','New Zealand','New Zealand'],canada:['加拿大','Canada','カナダ','캐나다','Canada','Canada'],uk:['英國','the UK','イギリス','영국','Anh','UK'],usa:['美國','the US','アメリカ','미국','Mỹ','US'],dubai:['杜拜','Dubai','ドバイ','두바이','Dubai','Dubai']}[page];
+    if(c){
+      var mv=/\/move\//.test(P),L={en:[1,'I would like to buy a home in {c}. My question: ','I would like to move to {c}. My question: '],ja:[2,'{c}で家を買いたいです。聞きたいことは：','{c}へ移り住みたいです。聞きたいことは：'],ko:[3,'{c}에서 집을 사고 싶습니다. 궁금한 점은: ','{c}(으)로 이주하고 싶습니다. 궁금한 점은: '],vi:[4,'Tôi muốn mua nhà ở {c}. Tôi muốn hỏi: ','Tôi muốn chuyển đến sống ở {c}. Tôi muốn hỏi: '],fil:[5,'Gusto kong bumili ng bahay sa {c}. Ang tanong ko: ','Gusto kong lumipat sa {c}. Ang tanong ko: ']}[document.documentElement.lang];
+      return L?L[mv?2:1].replace('{c}',c[L[0]]):mv?'我想搬去'+c[0]+'，想問：':'我想在'+c[0]+'買房，想問：';
+    }
     return (/\/tools\/compare/.test(P)?say.buy:say[PG[page]])||'';
   }
   function link(box,t,href,cls,out){var a=document.createElement('a');a.textContent=t;a.href=href;if(cls)a.className=cls;if(out){a.target='_blank';a.rel='noopener';}box.appendChild(a);return a;}
