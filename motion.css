@@ -15,13 +15,15 @@ html{scrollbar-width:thin;scrollbar-color:#b9a78f #ebe3d6}
 
 /* 標題升上來:1.5 秒,小標先、大標後 */
 @keyframes mo-top{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
-.hero>.brand-kicker,.page section.hero::before{animation:mo-top 1.5s .3s both}
-.hero>.hero-name,.page section.hero>h1{animation:mo-top 1.5s .6s both}
+.hero>.brand-kicker{animation:mo-top 1.5s .3s both}
+.hero>.hero-name{animation:mo-top 1.5s .6s both}
+.page section.hero::before{animation:mo-rise .8s var(--mo-ease) .15s both}
+.page section.hero>*{animation:mo-rise .8s var(--mo-ease) .4s both}
+.page section.hero>h1{animation-delay:.25s}
 .hero>.hero-role{animation:mo-top 1.5s .75s both}
 @keyframes mo-rise{from{opacity:0;translate:0 50px}to{opacity:1;translate:none}}
 .hero>.hero-slogan{animation:mo-rise .8s var(--mo-ease) .9s both}
 .hero>.hero-cta{animation:mo-rise .8s var(--mo-ease) 1.1s both}
-.page section.hero>.lead{animation:mo-rise .8s var(--mo-ease) .8s both}
 
 /* 首屏照片後面三張線稿:每 3 秒淡入換一張(1 秒),每次隨機一種移動 */
 .hero-photo{background:#efe9db!important}
@@ -119,25 +121,43 @@ html{scrollbar-width:thin;scrollbar-color:#b9a78f #ebe3d6}
 @keyframes mo-drift{50%{transform:translateX(-5%)}}
 #main>footer.mo-foot .mo-rule{display:none}
 
-/* 目錄:從左邊滑出來 1 秒,後面變暗、微微模糊 */
+/* 目錄:從右邊滑進來 0.6 秒,後面變暗、微微模糊;點下去那一格變酒紅,選單滑走 */
 .site-nav summary i.ph{display:none!important}
 .site-nav summary .bars{display:grid;gap:5px;width:20px;flex:none}
 .site-nav summary .bars i{display:block;height:1.5px;background:var(--mo-gold);transition:transform .5s}
 @media(hover:hover){.site-nav summary:hover .bars i:first-child{transform:translateX(-5px)}.site-nav summary:hover .bars i:last-child{transform:translateX(5px)}}
-.pn-bg{position:fixed;inset:0;z-index:1100;background:rgba(23,21,21,0);pointer-events:none;transition:background 1s ease-in-out,backdrop-filter 1s,-webkit-backdrop-filter 1s}
-.pn-on .pn-bg{background:rgba(23,21,21,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);pointer-events:auto}
-.pn{position:fixed;z-index:1101;top:0;bottom:0;left:0;width:min(80vw,360px);padding:30px 30px 40px;overflow:auto;background:#dfd5c8;transform:translateX(-102%);visibility:hidden;transition:transform 1s,visibility 0s 1s;overscroll-behavior:contain}
-.pn-on .pn{transform:none;visibility:visible;transition:transform 1s}
-.pn-name{margin:8px 0 26px;font:600 1.7rem/1.3 'Noto Serif TC',serif;letter-spacing:.24em;color:var(--mo-navy)}
-.pn-x{position:absolute;top:22px;right:18px;width:52px;height:52px;border:0;background:none;cursor:pointer}
-.pn-x::before,.pn-x::after{content:"";position:absolute;left:11px;top:25px;width:30px;height:2px;background:var(--mo-wine);transition:transform .5s}
+.top .site-nav{flex:none;margin-left:-10px}
+.top .site-nav summary{display:flex;align-items:center;justify-content:center;width:44px;height:44px;list-style:none;cursor:pointer}
+.top .site-nav summary::-webkit-details-marker{display:none}
+.top .site-nav summary .bars{width:24px;gap:6px}.top .site-nav summary .bars i{height:2px;background:var(--mo-wine)}
+.top .site-nav summary:focus-visible{outline:2px solid var(--mo-wine)}
+.mo .top:not(:has(.site-nav)) .home{margin-left:40px}
+.top .site-nav+.home{margin-right:auto}.top{gap:6px!important}
+.top>*,.top .right>*,.top .ss-tools>*{flex:none}.top .home{white-space:nowrap}
+.top.t1 .home{letter-spacing:.04em!important;font-size:16px!important}
+.top.t2 .back{width:44px;padding:0!important;justify-content:center;font-size:0!important}.top.t2 .back::before{content:"←";font-size:18px}
+.pn-bg{position:fixed;inset:0;z-index:1100;background:rgba(23,21,21,0);pointer-events:none;transition:background .5s ease-in-out,backdrop-filter .5s,-webkit-backdrop-filter .5s}
+.pn-on .pn-bg,.pg-menu .pn-bg{background:rgba(23,21,21,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);pointer-events:auto}
+.pn{position:fixed;z-index:1101;top:0;bottom:0;right:0;width:min(70vw,360px);padding:26px 24px 40px;overflow:auto;background:#dfd5c8;transform:translateX(102%);visibility:hidden;transition:transform .4s ease-in,visibility 0s .4s;overscroll-behavior:contain}
+.pn-on .pn{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.22,.8,.3,1)}
+.pn-mk{display:block;width:92px;height:auto;margin:0 auto 18px}
+.pn-x{position:absolute;top:14px;right:8px;width:64px;height:64px;padding:38px 0 0;border:0;background:none;color:var(--mo-navy);font:500 12px/1.3 'Noto Sans TC',sans-serif;letter-spacing:.08em;cursor:pointer}
+.pn-x::before,.pn-x::after{content:"";position:absolute;left:18px;top:22px;width:28px;height:2px;background:var(--mo-wine);transition:transform .5s}
 .pn-x::before{transform:rotate(45deg)}.pn-x::after{transform:rotate(-45deg)}
-.pn-x:hover::before{transform:rotate(20deg)}.pn-x:hover::after{transform:rotate(-20deg)}
-.pn .nav-menu{position:static!important;display:grid!important;gap:8px;min-width:0;padding:0;border:0;background:none;box-shadow:none}
-.pn .nav-menu a{justify-content:center;min-height:52px;padding:6px 12px;border-radius:0!important;background:#d3c6b5!important;color:var(--mo-navy)!important;font:400 17px/1.5 'Noto Serif TC',serif!important;letter-spacing:.12em;text-align:center;transition:background-color .5s,color .5s,letter-spacing .5s}
-.pn .nav-menu a:hover,.pn .nav-menu a[aria-current=true]{background:#56202a!important;color:#efe6da!important}
-@media(hover:hover){.pn .nav-menu a:hover{letter-spacing:.24em}}
+@media(hover:hover){.pn-x:hover::before{transform:rotate(20deg)}.pn-x:hover::after{transform:rotate(-20deg)}}
+.pn .nav-menu{position:static!important;display:grid!important;gap:6px;min-width:0;padding:0;border:0;background:none;box-shadow:none}
+.pn .nav-menu a{display:flex;align-items:center;justify-content:center;min-height:50px;padding:6px 10px;border-radius:0!important;background:#d3c6b5!important;color:var(--mo-navy)!important;font:500 18px/1.4 'Noto Serif TC',serif!important;letter-spacing:.1em;text-align:center;text-decoration:none;text-wrap:balance;-webkit-tap-highlight-color:transparent;transition:background-color .15s,color .15s,letter-spacing .5s}
+html:not([lang^=zh]) .pn .nav-menu a{font-size:16px!important;letter-spacing:.02em}
+.pn .nav-menu a::before{display:none!important}
+.pn .nav-menu a[aria-current]{box-shadow:inset 4px 0 0 var(--mo-wine)}
+@media(hover:hover){.pn .nav-menu a:hover{background:#56202a!important;color:#efe6da!important;letter-spacing:.2em}}
+.pn .nav-menu a:active,.pn .nav-menu a.hit{background:var(--mo-wine)!important;color:#fff!important}
 .pn a:focus-visible,.pn-x:focus-visible{outline:2px solid var(--mo-wine);outline-offset:2px}
+
+/* 換頁:舊頁收成素色,新頁的內容由淡到濃、從下面 50px 浮上來。只用 CSS,程式沒跑內容也會出現 */
+html::after{content:"";position:fixed;inset:0;z-index:1099;background:#efe7db;opacity:0;pointer-events:none}
+.pg-out::after{opacity:1;transition:opacity .2s}
+@media print{.pn,.pn-bg,.site-nav,html::after{display:none!important}}
 
 /* 小視窗:升上來,後面微微模糊 */
 dialog[open]{animation:mo-rise .8s var(--mo-ease) both}
