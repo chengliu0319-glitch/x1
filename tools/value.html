@@ -45,10 +45,10 @@ main p a,main li a{text-underline-offset:3px}
 .bl td,.bl th{padding:8px 4px}.bl td:last-child,.bl th:last-child{text-align:right}
 @media(min-width:700px){.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.look .btn{width:auto;min-width:180px}}
 @media(max-width:600px){.bl.tbl thead{display:table-header-group}.bl.tbl tr{display:table-row}.bl.tbl td,.bl.tbl td:first-child{display:table-cell;border-bottom:1px solid var(--line);font-size:15px;padding:8px 4px}.bl.tbl td:not(:first-child)::before{content:none}}
-</style>
+html:not([lang^="zh"]):not([lang="ja"]) .rows td:last-child{white-space:normal}</style>
 <meta property="og:type" content="article"><meta property="og:site_name" content="何文正"><meta property="og:title" content="自己查房屋行情"><meta property="og:description" content="輸入地址和坪數，直接看附近的實價登錄成交，扣掉車位後換算自己房子的參考行情。大樓、公寓、透天、土地都能查。"><meta property="og:url" content="https://chengliu0319-glitch.github.io/x1/tools/value.html"><meta property="og:image" content="https://chengliu0319-glitch.github.io/x1/images/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="canonical" href="https://chengliu0319-glitch.github.io/x1/tools/value.html">
-<link rel="stylesheet" href="../motion.css?v=20270102a"><script src="../motion.js?v=20270102a"></script><script src="../i18n.js?v=1"></script>
+<link rel="stylesheet" href="../motion.css?v=20270102a"><script src="../motion.js?v=20270102a"></script><script src="../i18n.js?v=2"></script>
 </head>
 <body><a class="skip-link" href="#main">跳到主要內容</a><div class="page">
 <header class="top"><a class="home" href="../">何文正</a><a class="back" href="./">← 稅費試算工具</a></header>
@@ -74,7 +74,7 @@ main p a,main li a{text-underline-offset:3px}
 <section id="hand"><details class="fold"><summary>手上已經有成交資料，想自己填來算</summary><h3 class="city">先挑 3 到 5 筆成交</h3><p>到內政部的 <a href="https://lvr.land.moi.gov.tw/jsp/index.jsp" target="_blank" rel="noopener">不動產交易實價查詢</a> 找。挑得準，比算得細更重要。</p><div class="zones"><div class="zone safe"><h4>優先挑這些</h4>同社區，或同一段路、走路幾分鐘內。最近 1 年成交。房屋類型相同，屋齡、坪數、樓層接近。</div><div class="zone care"><h4>這些不要拿來比</h4>備註寫親友、員工等特殊關係的交易。急賣、法拍、有瑕疵的。含增建，或只賣部分持分的。預售屋和成屋不要混在一起，一樓、頂樓和一般樓層也分開看。</div><div class="zone busy"><h4>車位要先扣掉</h4>車位的坪數大、單價低，混在一起算，每坪單價會變低。有車位但沒有單獨寫車位價格的那一筆，不要用。</div></div><h3 class="city">再算出參考區間</h3><p class="note" style="margin:0 0 14px">坪數請統一用權狀坪數，包含公設。實價登錄寫的是平方公尺時，乘以 0.3025 就是坪。數字只在你的手機或電腦上計算，不會傳出去。</p><div class="calc"><div class="form" id="form"></div><div class="rcol"><div class="result" id="out" aria-live="polite"></div></div></div>
 <details class="src"><summary>看一個例子</summary><ul><li>第 1 筆：總價 1,480 萬、車位 150 萬，45 坪、車位 10 坪。（1,480 － 150）÷（45 － 10）＝ 每坪 38 萬</li><li>第 2 筆：總價 1,350 萬、車位 150 萬，42 坪、車位 10 坪。每坪 37.5 萬</li><li>第 3 筆：總價 1,570 萬、車位 170 萬，45 坪、車位 10 坪。每坪 40 萬</li><li>自己的房子 44 坪、車位 10 坪、車位估 150 萬：房屋 34 坪。低的 34 × 37.5 ＋ 150 ＝ 1,425 萬，中間 1,442 萬，高的 1,510 萬</li></ul></details>
 </details></section>
-<section><aside class="me"><img src="../images/portrait-small.jpg" width="88" height="88" alt="何文正" loading="lazy"><div><p><span data-i18n="me_sell">委託不要急著簽，斡旋也不要急著收，這份結果傳給我看。你有多少時間也跟我說，只有三個月的話，就得好好討論了。</span></p><p class="team">你的問題就是我的問題。問倒我了，我硬著頭皮也會去問律師、代書、顧問，幫你找到答案。</p><p class="way"><a href="tel:+886970850319">0970-850-319</a><a href="https://line.me/ti/p/~cheng850319" target="_blank" rel="noopener">LINE cheng850319</a></p></div></aside></section>
+<section><aside class="me"><img src="../images/portrait-small.jpg" width="88" height="88" alt="何文正" loading="lazy"><div><p>委託不要急著簽，斡旋也不要急著收，這份結果傳給我看。你有多少時間也跟我說，只有三個月的話，就得好好討論了。</p><p class="team">你的問題就是我的問題。問倒我了，我硬著頭皮也會去問律師、代書、顧問，幫你找到答案。</p><p class="way"><a href="tel:+886970850319">0970-850-319</a><a href="https://line.me/ti/p/~cheng850319" target="_blank" rel="noopener">LINE cheng850319</a></p></div></aside></section>
 <section class="related"><h2>你可能也想看</h2><div class="rgrid"><a class="rcard" href="sell.html"><b>賣房稅費試算</b><span>用抓到的行情，算扣掉稅、費用和貸款後實際拿到多少。</span></a><a class="rcard" href="buy.html"><b>買房總花費與房貸</b><span>自備款、稅和費用要準備多少現金，每個月房貸繳多少。</span></a><a class="rcard" href="query.html"><b>查地號、公告現值、使用分區</b><span>政府查詢網站的入口。</span></a></div></section>
 </main>
 <footer><p>這裡算的是行情參考，不是估價報告，最後的價格還是由買賣雙方談定。想聊聊你家的狀況，隨時找我。</p><p><a class="btn" href="../#contact">跟我聯絡</a></p><p class="copy">© 2026 何文正</p></footer>
@@ -83,6 +83,7 @@ main p a,main li a{text-underline-offset:3px}
 <script src="cpi.js?v=12"></script>
 <script src="engine.js?v=15"></script>
 <script>
+/* i18n:extra */
 (function(){
   var $=function(i){return document.getElementById(i)},N=5,h='';
   function fd(id,t,u){return '<div class="field"><label for="'+id+'">'+t+'</label><div class="unit"><input id="'+id+'" type="number" inputmode="decimal" step="any" min="0"><span>'+u+'</span></div></div>'}
@@ -126,7 +127,7 @@ main p a,main li a{text-underline-offset:3px}
 })();
 </script>
 <script src="lookup.js?v=1"></script>
-<script src="lookup-ui.js?v=3"></script>
+<script src="lookup-ui.js?v=4"></script>
 <script src="../contact.js?v=11"></script><script src="../search.js?v=20261228d" defer></script>
 </body>
 </html>

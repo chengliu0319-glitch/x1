@@ -47,8 +47,8 @@ def strings(f):
     for s in d.find_all('script'):
         if 'mapdata' in (s.get('class') or []):
             for z in json.loads(s.string): add(z['n'])
-        elif not s.get('src') and s.get('type') != 'application/ld+json' and not own:
-            for x in lits(s.string or ''): add(x)
+        elif not s.get('src') and s.get('type') != 'application/ld+json' and not own and 'i18n:extra' not in (s.string or ''):
+            for x in lits(s.string or ''): add(x)   # 句子用程式拼起來的頁面,在 script 裡註明 i18n:extra,句型改寫在 i18n/extra.json
     ex = json.load(open('i18n/extra.json', encoding='utf8')) if os.path.exists('i18n/extra.json') else {}
     for k, v in ex.items():
         if k == '*' or f == k or (k.endswith('*') and f.startswith(k[:-1])):
